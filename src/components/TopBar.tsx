@@ -18,11 +18,11 @@ export function TopBar() {
       <Link href="/" className="brand" aria-label="TDST home">
         TDST
       </Link>
-      <nav className="tabs">
+      <nav className="tabs" aria-label="Main navigation">
         {TABS.map((t) => {
           const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
           return (
-            <Link key={t.href} href={t.href} className={`tab ${active ? "active" : ""}`}>
+            <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={`tab ${active ? "active" : ""}`}>
               {t.label}
             </Link>
           );
@@ -37,8 +37,8 @@ export function TopBar() {
             </button>
           </>
         ) : (
-          <button className="btn btn-primary" onClick={login} disabled={loading}>
-            Login
+          <button className="btn btn-login" onClick={login} disabled={loading}>
+            Log in
           </button>
         )}
       </div>

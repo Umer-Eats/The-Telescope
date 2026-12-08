@@ -32,7 +32,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   const [results, setResults] = useState<TaskResult[]>([]);
   const [current, setCurrent] = useState<TaskResult | null>(null);
   const [saved, setSaved] = useState<"idle" | "saved" | "guest" | "error">("idle");
-  const [width, setWidth] = useState(300);
+  const [width, setWidth] = useState(340);
   const [collapsed, setCollapsed] = useState(false);
 
   const mode = stage === 0 ? "drag" : stage === 1 ? "highlight" : "plain";
@@ -220,7 +220,9 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
 
   function startResize(e: React.PointerEvent) {
     e.preventDefault();
-    const move = (ev: PointerEvent) => setWidth(Math.max(220, Math.min(520, ev.clientX)));
+    const startX = e.clientX;
+    const startWidth = width;
+    const move = (ev: PointerEvent) => setWidth(Math.max(220, Math.min(520, startWidth + startX - ev.clientX)));
     const up = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -256,9 +258,39 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
       />
 
       <div className="game-body">
+        <section className="paper-area">
+          <div className="doc-switch" role="tablist" aria-label="Document">
+            <div className="thumb" style={{ transform: activeDoc === "A" ? "translateX(0)" : "translateX(100%)" }} />
+            {paper.documents.map((d) => (
+              <button key={d.id} role="tab" aria-selected={activeDoc === d.id} onClick={() => setActiveDoc(d.id)}>
+                {d.label}
+              </button>
+            ))}
+          </div>
+          <div className="paper-scroll">
+            <DocViewer
+              doc={doc}
+              mode={mode}
+              picked={pickedIds}
+              highlights={highlights}
+              reveal={reveal}
+              locked={locked}
+              onSentenceClick={clickSentence}
+              onHighlight={addHighlights}
+            />
+          </div>
+        </section>
+
+        {!collapsed && <div className="resizer" role="separator" aria-label="Resize task panel" aria-orientation="vertical" aria-valuenow={width} aria-valuemin={220} aria-valuemax={520} tabIndex={0} onPointerDown={startResize} onKeyDown={(e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          const next = Math.max(220, Math.min(520, width + (e.key === "ArrowLeft" ? 20 : -20)));
+          setWidth(next);
+          localStorage.setItem("tdst.panelW", String(next));
+        }} title="Drag to resize, or use arrow keys" />}
         <aside className="panel" style={{ width: collapsed ? 46 : width }}>
           <button className="collapse" onClick={() => setCollapsed((c) => !c)} aria-label="Toggle task bar">
-            {collapsed ? "»" : "«"}
+            {collapsed ? "«" : "»"}
           </button>
           {!collapsed && (
             <div className="panel-inner">
@@ -324,30 +356,6 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
           )}
         </aside>
 
-        {!collapsed && <div className="resizer" onPointerDown={startResize} title="Drag to resize" />}
-
-        <section className="paper-area">
-          <div className="doc-switch" role="tablist" aria-label="Document">
-            <div className="thumb" style={{ transform: activeDoc === "A" ? "translateX(0)" : "translateX(100%)" }} />
-            {paper.documents.map((d) => (
-              <button key={d.id} role="tab" aria-selected={activeDoc === d.id} onClick={() => setActiveDoc(d.id)}>
-                {d.label}
-              </button>
-            ))}
-          </div>
-          <div className="paper-scroll">
-            <DocViewer
-              doc={doc}
-              mode={mode}
-              picked={pickedIds}
-              highlights={highlights}
-              reveal={reveal}
-              locked={locked}
-              onSentenceClick={clickSentence}
-              onHighlight={addHighlights}
-            />
-          </div>
-        </section>
       </div>
 
       {phase === "jumping" && (

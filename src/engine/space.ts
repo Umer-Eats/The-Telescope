@@ -3,7 +3,7 @@ import { makeSprite, SPRITE_SIZE } from "./sprites";
 
 export type Mode = "idle" | "cruise" | "boost" | "hyper";
 
-const SPEED: Record<Mode, number> = { idle: 14, cruise: 30, boost: 150, hyper: 560 };
+const SPEED: Record<Mode, number> = { idle: 3, cruise: 18, boost: 150, hyper: 560 };
 /** The canvas is rendered at 1/PIXEL of the screen size and scaled up for a chunky pixel look. */
 const PIXEL = 4;
 
@@ -25,6 +25,7 @@ export class SpaceEngine {
   private ambient: Formation[] = [];
   private boostTimer: ReturnType<typeof setTimeout> | undefined;
   private reduced = false;
+  private background: CanvasGradient | undefined;
   onPass?: (name: string) => void;
 
   constructor(private canvas: HTMLCanvasElement) {
@@ -32,22 +33,33 @@ export class SpaceEngine {
     this.reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     this.resize();
     window.addEventListener("resize", this.resize);
+    document.addEventListener("visibilitychange", this.visibility);
     this.raf = requestAnimationFrame(this.frame);
   }
 
   destroy() {
     cancelAnimationFrame(this.raf);
     window.removeEventListener("resize", this.resize);
+    document.removeEventListener("visibilitychange", this.visibility);
     if (this.boostTimer) clearTimeout(this.boostTimer);
   }
+
+  private visibility = () => {
+    cancelAnimationFrame(this.raf);
+    this.last = 0;
+    if (!document.hidden) this.raf = requestAnimationFrame(this.frame);
+  };
 
   private resize = () => {
     this.w = Math.ceil(window.innerWidth / PIXEL);
     this.h = Math.ceil(window.innerHeight / PIXEL);
     this.canvas.width = this.w;
     this.canvas.height = this.h;
-    const count = Math.floor((this.w * this.h) / 55);
-    const cols = ["#ffffff", "#cfe8ff", "#ffe9b8", "#9fb8ff"];
+    const count = Math.min(700, Math.floor((this.w * this.h) / 130));
+    const cols = ["#ffffff", "#9be8ec", "#ffe9b8", "#b8a5eb", "#ed8acb"];
+    this.background = this.ctx.createLinearGradient(0, 0, 0, this.h);
+    this.background.addColorStop(0, "#04050d");
+    this.background.addColorStop(1, "#080714");
     this.stars = Array.from({ length: count }, () => {
       const l = [0.25, 0.5, 1][Math.floor(Math.random() * 3)];
       return { x: Math.random() * this.w, y: Math.random() * this.h, l, c: cols[Math.floor(Math.random() * cols.length)] };
@@ -82,7 +94,7 @@ export class SpaceEngine {
   private frame = (t: number) => {
     const dt = Math.min(0.05, (t - (this.last || t)) / 1000);
     this.last = t;
-    const motion = this.reduced ? 0.25 : 1;
+    const motion = this.reduced ? 0 : 1;
     const target = SPEED[this.mode] * motion;
     this.speed += (target - this.speed) * Math.min(1, dt * (this.mode === "hyper" ? 1.6 : 2.2));
     this.draw(dt);
@@ -95,10 +107,7 @@ export class SpaceEngine {
 
     ctx.fillStyle = "#04050d";
     ctx.fillRect(0, 0, w, h);
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "rgba(40,20,90,0.35)");
-    g.addColorStop(1, "rgba(5,30,70,0.25)");
-    ctx.fillStyle = g;
+    ctx.fillStyle = this.background ?? "#04050d";
     ctx.fillRect(0, 0, w, h);
 
     // distant formations / ambient spawns
