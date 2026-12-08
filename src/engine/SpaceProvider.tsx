@@ -18,6 +18,9 @@ export const useSpace = () => useContext(Ctx);
 export function SpaceProvider({ children }: { children: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engine = useRef<SpaceEngine | null>(null);
+  const desiredMode = useRef<Mode>("idle");
+  const desiredGalaxy = useRef<Galaxy | null>(null);
+  const queuedSpawn = useRef<{ formation: Formation; big?: boolean } | null>(null);
   const [mode, setModeState] = useState<Mode>("idle");
   const [passing, setPassing] = useState("");
 
@@ -25,6 +28,9 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
     const e = new SpaceEngine(canvasRef.current!);
     e.onPass = setPassing;
     engine.current = e;
+    if (desiredGalaxy.current) e.setGalaxy(desiredGalaxy.current);
+    e.setMode(desiredMode.current);
+    if (queuedSpawn.current) e.spawn(queuedSpawn.current.formation, queuedSpawn.current.big);
     return () => {
       e.destroy();
       engine.current = null;
@@ -32,6 +38,8 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setMode = useCallback((m: Mode) => {
+    desiredMode.current = m;
+    if (m === "idle") { desiredGalaxy.current = null; queuedSpawn.current = null; }
     engine.current?.setMode(m);
     setModeState(m);
   }, []);
@@ -40,8 +48,8 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
     () => ({
       setMode,
       boost: (ms) => engine.current?.boost(ms),
-      setGalaxy: (g) => engine.current?.setGalaxy(g),
-      spawn: (f, big) => engine.current?.spawn(f, big),
+      setGalaxy: (g) => { desiredGalaxy.current = g; engine.current?.setGalaxy(g); },
+      spawn: (f, big) => { queuedSpawn.current = { formation: f, big }; engine.current?.spawn(f, big); },
     }),
     [setMode]
   );

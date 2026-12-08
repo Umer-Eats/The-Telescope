@@ -7,7 +7,7 @@ spaceship through real galaxies while working through the exam's source-based qu
 - **Galaxy 2 – Andromeda Galaxy:** highlight the answers yourself.
 - **Galaxy 3 – Large Magellanic Cloud:** type answers from scratch; Questions 2 and 3 are marked by Gemini against a mark-scheme rubric.
 
-Tabs: **Today's Mission** (the daily game) · **Deepest in Space** (all-time Stardust ranking) · **Old Launches** (saved results, answers and keys).
+Routes: **Home** (`/`, the observatory landing page) · **Today's Mission** (`/todays-mission`, the daily game) · **Deepest in Space** (all-time Stardust ranking) · **Old Launches** (saved results, answers and keys) · **Atlas** (`/field-guide`, 50 real objects grouped by host galaxy).
 
 ## Stack
 
@@ -90,3 +90,20 @@ are an approximation; replace them with the official mark scheme text for faithf
 
 The example paper ("Medical ethics and priorities") is Cambridge-style exam material supplied for personal study use.
 Pixel art is generated in code; no third-party image assets are bundled.
+
+
+## Guest progress
+
+Mission progress saves automatically on the current browser, including the current stage and task, document selection, selected evidence, essay drafts, and results. Refreshing or returning to `/todays-mission` resumes the same dated paper. Different papers and dates have separate saves.
+
+The `tdst_guest_progress` cookie contains only a small mission marker (30 days, SameSite=Lax, Secure on HTTPS). Full answers remain in localStorage so essays can exceed the cookie size limit. Signing in is optional; it enables the existing server-side result history and rankings. Browser saves do not sync between devices and are removed when the visitor clears site data. If storage is blocked or full, the mission remains usable and displays a save warning.
+
+Run persistence checks with `node --test tests/mission-progress.test.cjs`.
+
+## Natural-color field atlas
+
+The field atlas at `/field-guide` contains 50 distinct illustrated objects: 30 in the Milky Way, 5 in Andromeda and 15 in the Large Magellanic Cloud. Mission waypoints and ambient objects use this same host-scoped catalog, so unrelated galaxies do not share formations. Every object has a unique artwork cell, description, color-basis note and astronomy reference.
+
+Planetary colors approximate reflected sunlight. Deep-space illustrations interpret optical emission and starlight; they are not calibrated photographs or naked-eye views. The home galaxy is labeled as an artist reconstruction. Full references and generation prompts are in `design/FORMATION-REFERENCES.md` and `design/formation-prompts.json`.
+
+Run all catalog, sprite and guest-save checks with `node --test tests/*.test.cjs`.

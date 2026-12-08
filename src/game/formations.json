@@ -1,0 +1,752 @@
+[
+  {
+    "id": "mercury",
+    "name": "Mercury",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Cratered gray rock with bright impact rays.",
+    "appearance": "Neutral charcoal-gray cratered sphere; small bright impact rays, no invented blue terrain.",
+    "sourceUrl": "https://science.nasa.gov/mercury/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 0
+    }
+  },
+  {
+    "id": "venus",
+    "name": "Venus",
+    "galaxyId": "milky-way",
+    "kind": "gas",
+    "blurb": "An opaque blanket of pale cream clouds hides the surface.",
+    "appearance": "Pale cream-yellow cloud-covered sphere; smooth opaque atmosphere with very subtle cloud bands, no exposed surface.",
+    "sourceUrl": "https://science.nasa.gov/venus/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 1
+    }
+  },
+  {
+    "id": "earth",
+    "name": "Earth",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Blue oceans, brown-green continents and white clouds.",
+    "appearance": "Blue oceans, recognizable green-brown continents, white swirling clouds and polar ice.",
+    "sourceUrl": "https://science.nasa.gov/earth/facts/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 2
+    }
+  },
+  {
+    "id": "moon",
+    "name": "The Moon",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Dark basalt plains interrupt a gray cratered surface.",
+    "appearance": "Gray lunar disk with dark basalt maria and bright crater ejecta; no atmosphere.",
+    "sourceUrl": "https://science.nasa.gov/moon/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 3
+    }
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Rust-colored dust, dark terrain and polar ice.",
+    "appearance": "Dusty ochre and rust-red sphere with dark surface markings and a small white polar cap.",
+    "sourceUrl": "https://science.nasa.gov/mars/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 4
+    }
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "galaxyId": "milky-way",
+    "kind": "gas",
+    "blurb": "Cream and brown cloud belts surround the Great Red Spot.",
+    "appearance": "Cream, tan and brown horizontal cloud belts; unmistakable muted brick-red Great Red Spot in southern hemisphere.",
+    "sourceUrl": "https://science.nasa.gov/jupiter/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 5
+    }
+  },
+  {
+    "id": "saturn",
+    "name": "Saturn",
+    "galaxyId": "milky-way",
+    "kind": "ringed",
+    "blurb": "A pale gold globe inside broad icy rings.",
+    "appearance": "Pale straw-gold planet, very broad thin gray-cream ring system with visible dark Cassini division, rings in front and behind planet.",
+    "sourceUrl": "https://science.nasa.gov/saturn/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 6
+    }
+  },
+  {
+    "id": "uranus",
+    "name": "Uranus",
+    "galaxyId": "milky-way",
+    "kind": "ringed",
+    "blurb": "A pale cyan ice giant with a strongly tilted ring system.",
+    "appearance": "Very pale blue-green cyan globe with subtle bands; faint narrow dark rings nearly vertical, strong axial tilt.",
+    "sourceUrl": "https://science.nasa.gov/uranus/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 7
+    }
+  },
+  {
+    "id": "neptune",
+    "name": "Neptune",
+    "galaxyId": "milky-way",
+    "kind": "gas",
+    "blurb": "A pale green-blue ice giant, slightly bluer than Uranus.",
+    "appearance": "Moderately pale blue-cyan globe, close to Uranus in hue but slightly bluer, subtle white cloud streaks; NOT deep saturated cobalt Voyager false-color.",
+    "sourceUrl": "https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look-0",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 1,
+      "slot": 8
+    }
+  },
+  {
+    "id": "pluto",
+    "name": "Pluto",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Tombaugh Regio forms the familiar pale heart on this dwarf planet.",
+    "appearance": "Small tan-gray dwarf planet with prominent pale heart-shaped Tombaugh Regio and reddish-brown darker terrain.",
+    "sourceUrl": "https://science.nasa.gov/dwarf-planets/pluto/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 0
+    }
+  },
+  {
+    "id": "ceres",
+    "name": "Ceres",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "A cratered dwarf planet with bright salt deposits in Occator crater.",
+    "appearance": "Dark neutral-gray cratered dwarf planet with tiny bright salt deposits in Occator crater; a single body, not an asteroid belt.",
+    "sourceUrl": "https://science.nasa.gov/dwarf-planets/ceres/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 1
+    }
+  },
+  {
+    "id": "io",
+    "name": "Io",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Sulfurous volcanic terrain gives this moon its yellow and brown appearance.",
+    "appearance": "Sulfur-yellow volcanic moon, orange-brown terrain, scattered dark volcanic calderas and small white patches.",
+    "sourceUrl": "https://science.nasa.gov/jupiter/moons/io/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 2
+    }
+  },
+  {
+    "id": "europa",
+    "name": "Europa",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "An icy moon marked by a network of reddish-brown fractures.",
+    "appearance": "Ivory icy moon crossed by thin reddish-brown cracks, few large craters; strongly different from Io.",
+    "sourceUrl": "https://science.nasa.gov/jupiter/moons/europa/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 3
+    }
+  },
+  {
+    "id": "enceladus",
+    "name": "Enceladus",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "Bright ice and south-polar plumes distinguish this small Saturnian moon.",
+    "appearance": "Brilliant white icy moon, faint pale-gray surface fractures and subtle south-polar water-ice plume.",
+    "sourceUrl": "https://science.nasa.gov/saturn/moons/enceladus/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 4
+    }
+  },
+  {
+    "id": "halley",
+    "name": "Halley's Comet",
+    "galaxyId": "milky-way",
+    "kind": "comet",
+    "blurb": "A periodic comet with a dust tail and a straighter ion tail.",
+    "appearance": "Tiny dark elongated nucleus in a pale diffuse coma, broad curved white dust tail and fainter straight pale-blue ion tail.",
+    "sourceUrl": "https://science.nasa.gov/solar-system/comets/1p-halley/",
+    "colorBasis": "natural-approximation",
+    "colorNote": "Approximate natural color in reflected sunlight. Brightness and scale are adjusted for pixel-art legibility.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 5
+    }
+  },
+  {
+    "id": "orion-nebula",
+    "name": "Orion Nebula · M42",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "The Trapezium stars illuminate a stellar nursery split by dark dust.",
+    "appearance": "Irregular winged rose-red and gray emission cloud, bright white-blue Trapezium center, dark central dust cleft; optical long-exposure interpretation.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 6
+    }
+  },
+  {
+    "id": "lagoon",
+    "name": "Lagoon Nebula · M8",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "A dark dust lane divides a broad glowing star-forming cloud.",
+    "appearance": "Wide dusty rose-red emission nebula split by a dark lagoon-like lane, one compact bright hourglass core and scattered white stars.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 7
+    }
+  },
+  {
+    "id": "trifid",
+    "name": "Trifid Nebula · M20",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "Three dust lanes divide its emission nebula, beside a blue reflection region.",
+    "appearance": "Distinct pink-red three-lobed emission region divided by three dark dust lanes, adjacent soft blue reflection patch.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 2,
+      "slot": 8
+    }
+  },
+  {
+    "id": "eagle",
+    "name": "Eagle Nebula · M16",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "Dark pillars of interstellar dust rise through ionized gas.",
+    "appearance": "Three recognizable tall dark brown dust pillars against muted pink hydrogen emission and white stars; NO Hubble-palette green or gold background.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 0
+    }
+  },
+  {
+    "id": "omega",
+    "name": "Omega Nebula · M17",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "A curved bright ridge gives this star-forming cloud its swan-like shape.",
+    "appearance": "Bright pale-pink swan or omega-shaped emission ridge with dark curved dust hollow and fainter red cloud beyond.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-17/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 1
+    }
+  },
+  {
+    "id": "ring",
+    "name": "Ring Nebula · M57",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "An oval shell of gas surrounds the remains of a Sun-like star.",
+    "appearance": "Small inclined oval smoke-ring: muted reddish outer rim, blue-green oxygen inner ring, dark central hole with tiny white central star.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 2
+    }
+  },
+  {
+    "id": "dumbbell",
+    "name": "Dumbbell Nebula · M27",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "A double-lobed planetary nebula with a distinctive apple-core shape.",
+    "appearance": "Blue-green double-lobed apple-core gas cloud with faint red outer envelope and tiny central star; not a circular ring.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-27/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 3
+    }
+  },
+  {
+    "id": "helix",
+    "name": "Helix Nebula · NGC 7293",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "A nearby planetary nebula with a large hollow shell and radial knots.",
+    "appearance": "Large roughly circular diffuse shell, blue-green inner glow, reddish outer ring and little radial dark knots; clear central cavity.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 4
+    }
+  },
+  {
+    "id": "crab",
+    "name": "Crab Nebula · M1",
+    "galaxyId": "milky-way",
+    "kind": "supernova",
+    "blurb": "Branching filaments trace the debris of the supernova observed in 1054.",
+    "appearance": "Oval irregular supernova remnant: delicate red-orange branching filaments over faint blue-gray synchrotron haze, no neat explosion ring.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 5
+    }
+  },
+  {
+    "id": "pleiades",
+    "name": "Pleiades · M45",
+    "galaxyId": "milky-way",
+    "kind": "cluster",
+    "blurb": "A loose group of bright blue-white stars surrounded by reflection dust.",
+    "appearance": "Loose recognizable seven-bright-star group with pale-blue reflection wisps and smaller white stars; not a dense globular cluster.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 6
+    }
+  },
+  {
+    "id": "m13",
+    "name": "Hercules Cluster · M13",
+    "galaxyId": "milky-way",
+    "kind": "cluster",
+    "blurb": "A dense globular cluster in the constellation Hercules.",
+    "appearance": "Round dense old star cluster, creamy white core, many individual ivory and warm gold stars thinning outward, subtle irregular dark lanes.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 7
+    }
+  },
+  {
+    "id": "omega-cen",
+    "name": "Omega Centauri",
+    "galaxyId": "milky-way",
+    "kind": "cluster",
+    "blurb": "A broad, slightly flattened globular cluster with many stellar populations.",
+    "appearance": "Very broad slightly flattened globular cluster of dense white-yellow stars and scattered orange-red giants; more extended than M13.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-80/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 3,
+      "slot": 8
+    }
+  },
+  {
+    "id": "47-tuc",
+    "name": "47 Tucanae",
+    "galaxyId": "milky-way",
+    "kind": "cluster",
+    "blurb": "A concentrated Milky Way globular cluster seen near the Small Magellanic Cloud.",
+    "appearance": "Strongly centrally concentrated globular cluster, compact creamy core with warm orange giant stars and broad sparse halo. Milky Way foreground, NOT inside the Small Magellanic Cloud.",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-106/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 0
+    }
+  },
+  {
+    "id": "horsehead",
+    "name": "Horsehead Nebula · Barnard 33",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "A dark horse-shaped dust cloud is silhouetted against IC 434.",
+    "appearance": "Dark brown-black horse-head silhouette with unmistakable protruding muzzle, backlit by muted pink-red IC434 hydrogen emission.",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/the-horsehead-nebula/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 1
+    }
+  },
+  {
+    "id": "rosette",
+    "name": "Rosette Nebula",
+    "galaxyId": "milky-way",
+    "kind": "nebula",
+    "blurb": "A ring of ionized gas surrounds the young stars of NGC 2244.",
+    "appearance": "Large red-pink flower-like gas ring, ragged petals and central cleared cavity containing a loose cluster of white-blue stars.",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/rosette-nebula-context-image/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 2
+    }
+  },
+  {
+    "id": "mayall-ii",
+    "name": "Mayall II · G1",
+    "galaxyId": "andromeda",
+    "kind": "cluster",
+    "blurb": "A luminous, compact globular cluster in Andromeda’s halo.",
+    "appearance": "Bright compact slightly elliptical cream-white globular cluster with a tight core and softly resolved warm-white peripheral stars.",
+    "sourceUrl": "https://esahubble.org/images/opo9611a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 3
+    }
+  },
+  {
+    "id": "ngc-206",
+    "name": "NGC 206",
+    "galaxyId": "andromeda",
+    "kind": "cluster",
+    "blurb": "An elongated association of young stars in Andromeda’s disk.",
+    "appearance": "Elongated loose irregular association of young blue-white stars embedded in faint diffuse stellar haze; NO round globular core.",
+    "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 4
+    }
+  },
+  {
+    "id": "b023-g078",
+    "name": "B023-G078",
+    "galaxyId": "andromeda",
+    "kind": "cluster",
+    "blurb": "A massive star cluster interpreted as a stripped galactic nucleus.",
+    "appearance": "Massive slightly flattened compact star cluster: dense pale ivory center with a visibly elongated diffuse warm-gray outer stellar envelope; no visible black-hole disk.",
+    "sourceUrl": "https://attheu.utah.edu/science-technology/extraordinary-black-hole/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 5
+    }
+  },
+  {
+    "id": "m31-nucleus",
+    "name": "Andromeda's Double Nucleus",
+    "galaxyId": "andromeda",
+    "kind": "cluster",
+    "blurb": "Two apparent brightness peaks trace stars orbiting Andromeda’s central black hole.",
+    "appearance": "Close-up optical starfield of Andromeda's nucleus: two distinct unequal cream-white brightness peaks within a compact oval amber-gray stellar bulge, no imaginary glowing black-hole ring.",
+    "sourceUrl": "https://science.nasa.gov/missions/hubble/hubble-zooms-in-on-double-nucleus-in-andromeda-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 6
+    }
+  },
+  {
+    "id": "m31-ring",
+    "name": "Andromeda's Star-forming Ring",
+    "galaxyId": "andromeda",
+    "kind": "nebula",
+    "blurb": "Star-forming regions trace a broad ring in Andromeda’s disk.",
+    "appearance": "Wide highly inclined broken elliptical ring tracing Andromeda's disk, dusty brown lanes, tiny pink-red HII knots and blue-white associations around a softer cream bulge; optical interpretation, no infrared neon ring.",
+    "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 7
+    }
+  },
+  {
+    "id": "ngc-1850",
+    "name": "NGC 1850",
+    "galaxyId": "lmc",
+    "kind": "cluster",
+    "blurb": "A young double star cluster with a smaller neighboring component.",
+    "appearance": "Distinct double young star cluster: bright dense blue-white main group and much smaller secondary group offset lower left, sparse red giants and faint pink background filaments.",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/double-cluster-ngc-1850-second-brightest-star-cluster-in-the-large-magellanic-cloud/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 4,
+      "slot": 8
+    }
+  },
+  {
+    "id": "tarantula",
+    "name": "Tarantula Nebula · 30 Doradus",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A vast network of star-forming gas and dust surrounding hot young stars.",
+    "appearance": "Large intricate spidery web of muted red-pink hydrogen-emission filaments and dark dusty cavities around a bright blue-white central star cluster; no rainbow mapped palette.",
+    "sourceUrl": "https://www.eso.org/public/news/eso1816/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 0
+    }
+  },
+  {
+    "id": "r136",
+    "name": "R136",
+    "galaxyId": "lmc",
+    "kind": "cluster",
+    "blurb": "A compact concentration of massive young stars inside the Tarantula Nebula.",
+    "appearance": "Close-up densely packed hot blue-white star cluster in a faint asymmetric red hydrogen haze, a few very bright white massive stars; distinctly tighter than the whole Tarantula nebula.",
+    "sourceUrl": "https://esahubble.org/images/heic1605a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 1
+    }
+  },
+  {
+    "id": "sn1987a",
+    "name": "SN 1987A",
+    "galaxyId": "lmc",
+    "kind": "supernova",
+    "blurb": "The debris of a 1987 supernova interacts with a distinctive ring of material.",
+    "appearance": "Recognizable small tilted red-pink equatorial ring dotted with bright beads, faint two larger opposing outer loops, tiny elongated central ejecta; three-ring hourglass geometry.",
+    "sourceUrl": "https://esahubble.org/images/opo9422a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 2
+    }
+  },
+  {
+    "id": "n11",
+    "name": "N11 · Bean Nebula",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A complex of ionized gas clouds and young star groups.",
+    "appearance": "Large asymmetrical red-pink bean-shaped emission shell with an open cavity and several little blue-white star groups; dusty dark edge.",
+    "sourceUrl": "https://esahubble.org/images/heic1011a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 3
+    }
+  },
+  {
+    "id": "n44",
+    "name": "N44 Superbubble",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A large hollow superbubble shaped by massive stars and supernovae.",
+    "appearance": "Very large irregular hollow gas superbubble: red-pink scalloped rim, big dark central cavity and adjacent smaller emission knots and white stars.",
+    "sourceUrl": "https://esahubble.org/images/potm2608a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 4
+    }
+  },
+  {
+    "id": "n49",
+    "name": "N49 Supernova Remnant",
+    "galaxyId": "lmc",
+    "kind": "supernova",
+    "blurb": "A bright supernova remnant made of tangled, asymmetric filaments.",
+    "appearance": "Asymmetric shredded supernova debris, bright tangled red filaments concentrated on one edge, faint gray-blue inner haze, clearly noncircular.",
+    "sourceUrl": "https://esahubble.org/images/potw2248a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 5
+    }
+  },
+  {
+    "id": "n63a",
+    "name": "N63A Supernova Remnant",
+    "galaxyId": "lmc",
+    "kind": "supernova",
+    "blurb": "A clumpy supernova remnant interacting with surrounding gas clouds.",
+    "appearance": "Compact three-lobed clover-shaped optical remnant with knotted muted red and faint oxygen blue-green filaments; no large blue X-ray halo.",
+    "sourceUrl": "https://esahubble.org/images/heic0507f/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 6
+    }
+  },
+  {
+    "id": "n70",
+    "name": "N70 Superbubble",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A luminous interstellar gas bubble shaped by winds and supernovae.",
+    "appearance": "Near-circular thin translucent pale-pink gas bubble, brighter curved rim and sparse white-blue stars inside; much rounder and more delicate than N44.",
+    "sourceUrl": "https://www.eso.org/public/images/eso9948d/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 7
+    }
+  },
+  {
+    "id": "n180b",
+    "name": "N180B",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "An ionized star-forming region containing young stars and dusty clouds.",
+    "appearance": "Broad asymmetric red-pink ionized cloud crossed by a sharp dark dusty wedge, little white-blue stars along edge, irregular open wings.",
+    "sourceUrl": "https://www.eso.org/public/images/eso1903a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 5,
+      "slot": 8
+    }
+  },
+  {
+    "id": "n159",
+    "name": "N159 Star-forming Complex",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A large star-forming complex with dark dust and bright gas.",
+    "appearance": "Two connected compact rose-red emission clouds with an intricate branching dark dust lane, several blue-white stellar knots and a small butterfly-shaped bright patch.",
+    "sourceUrl": "https://esahubble.org/images/potw2552a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 6,
+      "slot": 0
+    }
+  },
+  {
+    "id": "ngc-1818",
+    "name": "NGC 1818",
+    "galaxyId": "lmc",
+    "kind": "cluster",
+    "blurb": "A youthful cluster containing blue-white stars and evolved stellar members.",
+    "appearance": "Young round open-looking jewel-box cluster with abundant blue-white stars, scattered orange-red stars and a diffuse loose halo, no opaque smooth sphere.",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/hot-white-dwarf-shines-in-young-star-cluster-ngc-1818/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 6,
+      "slot": 1
+    }
+  },
+  {
+    "id": "ngc-1866",
+    "name": "NGC 1866",
+    "galaxyId": "lmc",
+    "kind": "cluster",
+    "blurb": "A rich cluster whose stars record multiple stages of stellar evolution.",
+    "appearance": "Bright resolved star cluster with a denser circular white core and numerous obvious warm orange-red evolved stars against blue-white younger stars.",
+    "sourceUrl": "https://esahubble.org/images/potw1847a/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 6,
+      "slot": 2
+    }
+  },
+  {
+    "id": "ngc-2014",
+    "name": "NGC 2014",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A branching emission nebula sculpted by the winds of hot young stars.",
+    "appearance": "Large red coral-like branching emission cloud with blue-white stars and dark dusty channels; NO green Hubble false-color emission.",
+    "sourceUrl": "https://esahubble.org/images/heic2007b/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 6,
+      "slot": 3
+    }
+  },
+  {
+    "id": "ngc-2020",
+    "name": "NGC 2020",
+    "galaxyId": "lmc",
+    "kind": "nebula",
+    "blurb": "A bubble of ionized gas surrounding a hot Wolf–Rayet star.",
+    "appearance": "Distinct nearly circular faint blue-green oxygen-emission bubble blown by a hot Wolf-Rayet star, thin ragged shell and central bright white star.",
+    "sourceUrl": "https://esahubble.org/images/heic2007b/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Visible-light interpretation: stellar color, emission lines and dust inform the colors. This is an illustration, not calibrated photometry or a naked-eye view.",
+    "sprite": {
+      "sheet": 6,
+      "slot": 4
+    }
+  }
+]

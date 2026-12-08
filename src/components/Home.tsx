@@ -1,54 +1,34 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import Link from "next/link";
 import type { Paper } from "@/game/types";
 import type { Difficulty } from "@/lib/difficulty";
 import { useSpace } from "@/engine/SpaceProvider";
-import { Game } from "./Game";
+
 import { GalaxyArt } from "./GalaxyArt";
+import { Telescope } from "./Telescope";
 
 export function Home({ date, paper, difficulty }: { date: string; paper: Paper; difficulty: Difficulty }) {
-  const [playing, setPlaying] = useState(false);
+
   const space = useSpace();
-
-  useEffect(() => {
-    if (!playing) space.setMode("idle");
-  }, [playing, space]);
-
-  if (playing) return <Game paper={paper} date={date} onExit={() => setPlaying(false)} />;
+  useEffect(() => { space.setMode("idle"); }, [space]);
 
   return (
     <section className="hero" aria-label="Today's mission">
+      <div className="hero-coordinate">EST. EARTH<br/><span>YOUR NEXT FRONTIER AWAITS</span></div>
       <div className="hero-content">
-        <div className="galaxy-art" aria-hidden="true">
-          <GalaxyArt />
-        </div>
-        <div className="hero-eyebrow"><span className="signal-dot" /> DAILY GLOBAL PERSPECTIVES EXPEDITION</div>
-        <h1 className="title">The Darrin Schwartz Telescope</h1>
+        <div className="hero-eyebrow"><span className="signal-dot" /> THE DAILY GLOBAL PERSPECTIVES EXPEDITION</div>
+        <h1 className="title"><span>The Darrin Schwartz</span> Telescope<span className="title-star">✦</span></h1>
         <p className="sub">A little further into space. A little closer to exam-ready.</p>
+        <div className="galaxy-art" aria-hidden="true"><GalaxyArt /><span className="galaxy-caption">FIG. 001 <i /> MILKY WAY · ARTIST’S RECONSTRUCTION</span></div>
         <div className="mission-card">
-        <div className="difficulty" title={difficulty.reasons.join(" · ")}>
-          <span className="diff-pips" aria-label={`Difficulty ${difficulty.level} of 5`}>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <i key={n} className={n <= difficulty.level ? "on" : ""} />
-            ))}
-          </span>
-          <span className="diff-label">DIFFICULTY:</span>
-          <span className="diff-name">{difficulty.name}</span>
+          <div className="mission-meta"><span>TODAY’S FLIGHT PLAN</span><span>{date}</span></div>
+          <div className="mission-details"><div><h2>{paper.theme}</h2><div className="difficulty" title={difficulty.reasons.join(" · ")}><span className="diff-pips" aria-label={`Difficulty ${difficulty.level} of 5`}>{[1,2,3,4,5].map(n => <i key={n} className={n <= difficulty.level ? "on" : ""} />)}</span>{difficulty.name} difficulty <span className="meta-divider">/</span> 3 stages · 9 tasks</div></div><Link className="btn btn-play" href="/todays-mission">Launch mission <span aria-hidden="true">↗</span></Link></div>
         </div>
-        <button className="btn btn-play" onClick={() => setPlaying(true)}>
-          <span aria-hidden="true">▶</span> Play <span className="play-arrow" aria-hidden="true">↗</span>
-        </button>
-        <div className="mission-date">{paper.theme} <span> / </span> {date}</div>
-        </div>
-        <div className="mission-skills" aria-label="Three ways to study">
-          <span><i /> Identify</span><b>·</b><span><i /> Evaluate</span><b>·</b><span><i /> Write</span>
-        </div>
+        <div className="mission-skills"><span><b>01</b> Identify</span><i /><span><b>02</b> Evaluate</span><i /><span><b>03</b> Write</span></div>
       </div>
-      <footer className="observatory-footer">
-        <span>RA 17h 45m / DEC −29° 00′ <span className="footer-location"> / MILKY WAY</span></span>
-        <span className="observatory-status"><span className="signal-dot" /> OBSERVATORY ONLINE</span>
-      </footer>
+      <Telescope />
+      <footer className="observatory-footer"><span>RA 17h 45m <span className="footer-location"> / DEC −29° 00′</span></span><span className="observatory-status"><span className="signal-dot" /> ALL SYSTEMS READY</span><Link href="/field-guide" className="footer-location atlas-home-link">EXPLORE 50 REAL OBJECTS ↗</Link></footer>
     </section>
   );
 }

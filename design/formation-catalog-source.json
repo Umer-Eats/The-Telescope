@@ -1,0 +1,402 @@
+[
+  [
+    "mercury",
+    "Mercury",
+    "milky-way",
+    "rocky",
+    "Neutral charcoal-gray cratered sphere; small bright impact rays, no invented blue terrain.",
+    "https://science.nasa.gov/mercury/"
+  ],
+  [
+    "venus",
+    "Venus",
+    "milky-way",
+    "gas",
+    "Pale cream-yellow cloud-covered sphere; smooth opaque atmosphere with very subtle cloud bands, no exposed surface.",
+    "https://science.nasa.gov/venus/"
+  ],
+  [
+    "earth",
+    "Earth",
+    "milky-way",
+    "rocky",
+    "Blue oceans, recognizable green-brown continents, white swirling clouds and polar ice.",
+    "https://science.nasa.gov/earth/facts/"
+  ],
+  [
+    "moon",
+    "The Moon",
+    "milky-way",
+    "rocky",
+    "Gray lunar disk with dark basalt maria and bright crater ejecta; no atmosphere.",
+    "https://science.nasa.gov/moon/"
+  ],
+  [
+    "mars",
+    "Mars",
+    "milky-way",
+    "rocky",
+    "Dusty ochre and rust-red sphere with dark surface markings and a small white polar cap.",
+    "https://science.nasa.gov/mars/"
+  ],
+  [
+    "jupiter",
+    "Jupiter",
+    "milky-way",
+    "gas",
+    "Cream, tan and brown horizontal cloud belts; unmistakable muted brick-red Great Red Spot in southern hemisphere.",
+    "https://science.nasa.gov/jupiter/"
+  ],
+  [
+    "saturn",
+    "Saturn",
+    "milky-way",
+    "ringed",
+    "Pale straw-gold planet, very broad thin gray-cream ring system with visible dark Cassini division, rings in front and behind planet.",
+    "https://science.nasa.gov/saturn/"
+  ],
+  [
+    "uranus",
+    "Uranus",
+    "milky-way",
+    "ringed",
+    "Very pale blue-green cyan globe with subtle bands; faint narrow dark rings nearly vertical, strong axial tilt.",
+    "https://science.nasa.gov/uranus/"
+  ],
+  [
+    "neptune",
+    "Neptune",
+    "milky-way",
+    "gas",
+    "Moderately pale blue-cyan globe, close to Uranus in hue but slightly bluer, subtle white cloud streaks; NOT deep saturated cobalt Voyager false-color.",
+    "https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look-0"
+  ],
+  [
+    "pluto",
+    "Pluto",
+    "milky-way",
+    "rocky",
+    "Small tan-gray dwarf planet with prominent pale heart-shaped Tombaugh Regio and reddish-brown darker terrain.",
+    "https://science.nasa.gov/dwarf-planets/pluto/"
+  ],
+  [
+    "ceres",
+    "Ceres",
+    "milky-way",
+    "rocky",
+    "Dark neutral-gray cratered dwarf planet with tiny bright salt deposits in Occator crater; a single body, not an asteroid belt.",
+    "https://science.nasa.gov/dwarf-planets/ceres/"
+  ],
+  [
+    "io",
+    "Io",
+    "milky-way",
+    "rocky",
+    "Sulfur-yellow volcanic moon, orange-brown terrain, scattered dark volcanic calderas and small white patches.",
+    "https://science.nasa.gov/jupiter/moons/io/"
+  ],
+  [
+    "europa",
+    "Europa",
+    "milky-way",
+    "rocky",
+    "Ivory icy moon crossed by thin reddish-brown cracks, few large craters; strongly different from Io.",
+    "https://science.nasa.gov/jupiter/moons/europa/"
+  ],
+  [
+    "enceladus",
+    "Enceladus",
+    "milky-way",
+    "rocky",
+    "Brilliant white icy moon, faint pale-gray surface fractures and subtle south-polar water-ice plume.",
+    "https://science.nasa.gov/saturn/moons/enceladus/"
+  ],
+  [
+    "halley",
+    "Halley's Comet",
+    "milky-way",
+    "comet",
+    "Tiny dark elongated nucleus in a pale diffuse coma, broad curved white dust tail and fainter straight pale-blue ion tail.",
+    "https://science.nasa.gov/solar-system/comets/1p-halley/"
+  ],
+  [
+    "orion-nebula",
+    "Orion Nebula · M42",
+    "milky-way",
+    "nebula",
+    "Irregular winged rose-red and gray emission cloud, bright white-blue Trapezium center, dark central dust cleft; optical long-exposure interpretation.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+  ],
+  [
+    "lagoon",
+    "Lagoon Nebula · M8",
+    "milky-way",
+    "nebula",
+    "Wide dusty rose-red emission nebula split by a dark lagoon-like lane, one compact bright hourglass core and scattered white stars.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/"
+  ],
+  [
+    "trifid",
+    "Trifid Nebula · M20",
+    "milky-way",
+    "nebula",
+    "Distinct pink-red three-lobed emission region divided by three dark dust lanes, adjacent soft blue reflection patch.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/"
+  ],
+  [
+    "eagle",
+    "Eagle Nebula · M16",
+    "milky-way",
+    "nebula",
+    "Three recognizable tall dark brown dust pillars against muted pink hydrogen emission and white stars; NO Hubble-palette green or gold background.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/"
+  ],
+  [
+    "omega",
+    "Omega Nebula · M17",
+    "milky-way",
+    "nebula",
+    "Bright pale-pink swan or omega-shaped emission ridge with dark curved dust hollow and fainter red cloud beyond.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-17/"
+  ],
+  [
+    "ring",
+    "Ring Nebula · M57",
+    "milky-way",
+    "nebula",
+    "Small inclined oval smoke-ring: muted reddish outer rim, blue-green oxygen inner ring, dark central hole with tiny white central star.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/"
+  ],
+  [
+    "dumbbell",
+    "Dumbbell Nebula · M27",
+    "milky-way",
+    "nebula",
+    "Blue-green double-lobed apple-core gas cloud with faint red outer envelope and tiny central star; not a circular ring.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-27/"
+  ],
+  [
+    "helix",
+    "Helix Nebula · NGC 7293",
+    "milky-way",
+    "nebula",
+    "Large roughly circular diffuse shell, blue-green inner glow, reddish outer ring and little radial dark knots; clear central cavity.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/"
+  ],
+  [
+    "crab",
+    "Crab Nebula · M1",
+    "milky-way",
+    "supernova",
+    "Oval irregular supernova remnant: delicate red-orange branching filaments over faint blue-gray synchrotron haze, no neat explosion ring.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/"
+  ],
+  [
+    "pleiades",
+    "Pleiades · M45",
+    "milky-way",
+    "cluster",
+    "Loose recognizable seven-bright-star group with pale-blue reflection wisps and smaller white stars; not a dense globular cluster.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/"
+  ],
+  [
+    "m13",
+    "Hercules Cluster · M13",
+    "milky-way",
+    "cluster",
+    "Round dense old star cluster, creamy white core, many individual ivory and warm gold stars thinning outward, subtle irregular dark lanes.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/"
+  ],
+  [
+    "omega-cen",
+    "Omega Centauri",
+    "milky-way",
+    "cluster",
+    "Very broad slightly flattened globular cluster of dense white-yellow stars and scattered orange-red giants; more extended than M13.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-80/"
+  ],
+  [
+    "47-tuc",
+    "47 Tucanae",
+    "milky-way",
+    "cluster",
+    "Strongly centrally concentrated globular cluster, compact creamy core with warm orange giant stars and broad sparse halo. Milky Way foreground, NOT inside the Small Magellanic Cloud.",
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-106/"
+  ],
+  [
+    "horsehead",
+    "Horsehead Nebula · Barnard 33",
+    "milky-way",
+    "nebula",
+    "Dark brown-black horse-head silhouette with unmistakable protruding muzzle, backlit by muted pink-red IC434 hydrogen emission.",
+    "https://science.nasa.gov/asset/hubble/the-horsehead-nebula/"
+  ],
+  [
+    "rosette",
+    "Rosette Nebula",
+    "milky-way",
+    "nebula",
+    "Large red-pink flower-like gas ring, ragged petals and central cleared cavity containing a loose cluster of white-blue stars.",
+    "https://science.nasa.gov/asset/hubble/rosette-nebula-context-image/"
+  ],
+  [
+    "mayall-ii",
+    "Mayall II · G1",
+    "andromeda",
+    "cluster",
+    "Bright compact slightly elliptical cream-white globular cluster with a tight core and softly resolved warm-white peripheral stars.",
+    "https://esahubble.org/images/opo9611a/"
+  ],
+  [
+    "ngc-206",
+    "NGC 206",
+    "andromeda",
+    "cluster",
+    "Elongated loose irregular association of young blue-white stars embedded in faint diffuse stellar haze; NO round globular core.",
+    "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/"
+  ],
+  [
+    "b023-g078",
+    "B023-G078",
+    "andromeda",
+    "cluster",
+    "Massive slightly flattened compact star cluster: dense pale ivory center with a visibly elongated diffuse warm-gray outer stellar envelope; no visible black-hole disk.",
+    "https://attheu.utah.edu/science-technology/extraordinary-black-hole/"
+  ],
+  [
+    "m31-nucleus",
+    "Andromeda's Double Nucleus",
+    "andromeda",
+    "cluster",
+    "Close-up optical starfield of Andromeda's nucleus: two distinct unequal cream-white brightness peaks within a compact oval amber-gray stellar bulge, no imaginary glowing black-hole ring.",
+    "https://science.nasa.gov/missions/hubble/hubble-zooms-in-on-double-nucleus-in-andromeda-galaxy/"
+  ],
+  [
+    "m31-ring",
+    "Andromeda's Star-forming Ring",
+    "andromeda",
+    "nebula",
+    "Wide highly inclined broken elliptical ring tracing Andromeda's disk, dusty brown lanes, tiny pink-red HII knots and blue-white associations around a softer cream bulge; optical interpretation, no infrared neon ring.",
+    "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/"
+  ],
+  [
+    "ngc-1850",
+    "NGC 1850",
+    "lmc",
+    "cluster",
+    "Distinct double young star cluster: bright dense blue-white main group and much smaller secondary group offset lower left, sparse red giants and faint pink background filaments.",
+    "https://science.nasa.gov/asset/hubble/double-cluster-ngc-1850-second-brightest-star-cluster-in-the-large-magellanic-cloud/"
+  ],
+  [
+    "tarantula",
+    "Tarantula Nebula · 30 Doradus",
+    "lmc",
+    "nebula",
+    "Large intricate spidery web of muted red-pink hydrogen-emission filaments and dark dusty cavities around a bright blue-white central star cluster; no rainbow mapped palette.",
+    "https://www.eso.org/public/news/eso1816/"
+  ],
+  [
+    "r136",
+    "R136",
+    "lmc",
+    "cluster",
+    "Close-up densely packed hot blue-white star cluster in a faint asymmetric red hydrogen haze, a few very bright white massive stars; distinctly tighter than the whole Tarantula nebula.",
+    "https://esahubble.org/images/heic1605a/"
+  ],
+  [
+    "sn1987a",
+    "SN 1987A",
+    "lmc",
+    "supernova",
+    "Recognizable small tilted red-pink equatorial ring dotted with bright beads, faint two larger opposing outer loops, tiny elongated central ejecta; three-ring hourglass geometry.",
+    "https://esahubble.org/images/opo9422a/"
+  ],
+  [
+    "n11",
+    "N11 · Bean Nebula",
+    "lmc",
+    "nebula",
+    "Large asymmetrical red-pink bean-shaped emission shell with an open cavity and several little blue-white star groups; dusty dark edge.",
+    "https://esahubble.org/images/heic1011a/"
+  ],
+  [
+    "n44",
+    "N44 Superbubble",
+    "lmc",
+    "nebula",
+    "Very large irregular hollow gas superbubble: red-pink scalloped rim, big dark central cavity and adjacent smaller emission knots and white stars.",
+    "https://esahubble.org/images/potm2608a/"
+  ],
+  [
+    "n49",
+    "N49 Supernova Remnant",
+    "lmc",
+    "supernova",
+    "Asymmetric shredded supernova debris, bright tangled red filaments concentrated on one edge, faint gray-blue inner haze, clearly noncircular.",
+    "https://esahubble.org/images/potw2248a/"
+  ],
+  [
+    "n63a",
+    "N63A Supernova Remnant",
+    "lmc",
+    "supernova",
+    "Compact three-lobed clover-shaped optical remnant with knotted muted red and faint oxygen blue-green filaments; no large blue X-ray halo.",
+    "https://esahubble.org/images/heic0507f/"
+  ],
+  [
+    "n70",
+    "N70 Superbubble",
+    "lmc",
+    "nebula",
+    "Near-circular thin translucent pale-pink gas bubble, brighter curved rim and sparse white-blue stars inside; much rounder and more delicate than N44.",
+    "https://www.eso.org/public/images/eso9948d/"
+  ],
+  [
+    "n180b",
+    "N180B",
+    "lmc",
+    "nebula",
+    "Broad asymmetric red-pink ionized cloud crossed by a sharp dark dusty wedge, little white-blue stars along edge, irregular open wings.",
+    "https://www.eso.org/public/images/eso1903a/"
+  ],
+  [
+    "n159",
+    "N159 Star-forming Complex",
+    "lmc",
+    "nebula",
+    "Two connected compact rose-red emission clouds with an intricate branching dark dust lane, several blue-white stellar knots and a small butterfly-shaped bright patch.",
+    "https://esahubble.org/images/potw2552a/"
+  ],
+  [
+    "ngc-1818",
+    "NGC 1818",
+    "lmc",
+    "cluster",
+    "Young round open-looking jewel-box cluster with abundant blue-white stars, scattered orange-red stars and a diffuse loose halo, no opaque smooth sphere.",
+    "https://science.nasa.gov/asset/hubble/hot-white-dwarf-shines-in-young-star-cluster-ngc-1818/"
+  ],
+  [
+    "ngc-1866",
+    "NGC 1866",
+    "lmc",
+    "cluster",
+    "Bright resolved star cluster with a denser circular white core and numerous obvious warm orange-red evolved stars against blue-white younger stars.",
+    "https://esahubble.org/images/potw1847a/"
+  ],
+  [
+    "ngc-2014",
+    "NGC 2014",
+    "lmc",
+    "nebula",
+    "Large red coral-like branching emission cloud with blue-white stars and dark dusty channels; NO green Hubble false-color emission.",
+    "https://esahubble.org/images/heic2007b/"
+  ],
+  [
+    "ngc-2020",
+    "NGC 2020",
+    "lmc",
+    "nebula",
+    "Distinct nearly circular faint blue-green oxygen-emission bubble blown by a hot Wolf-Rayet star, thin ragged shell and central bright white star.",
+    "https://esahubble.org/images/heic2007b/"
+  ]
+]

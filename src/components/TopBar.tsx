@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthProvider";
 
 const TABS = [
-  { href: "/", label: "Today's Mission" },
+  { href: "/todays-mission", label: "Today's Mission" },
   { href: "/deepest-in-space", label: "Deepest in Space" },
   { href: "/old-launches", label: "Old Launches" },
+  { href: "/field-guide", label: "Atlas" },
 ];
 
 export function TopBar() {

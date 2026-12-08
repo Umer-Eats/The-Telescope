@@ -9,3 +9,4 @@ local.db-*
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+.next-preview

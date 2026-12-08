@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Grade, Paper, Pick, TaskResult } from "@/game/types";
 import { GALAXIES } from "@/game/galaxies";
 import { buildTasks } from "@/game/tasks";
@@ -12,6 +12,7 @@ import { DocViewer, type Hl, type NewHl } from "./DocViewer";
 import { FlightLane } from "./FlightLane";
 import { PickPanel, WritePanel } from "./TaskPanel";
 import { ResultPanel } from "./ResultPanel";
+import { readMissionDraft, saveMissionDraft } from "@/lib/mission-progress";
 
 type Phase = "work" | "grading" | "result" | "jumping" | "done";
 
@@ -32,8 +33,11 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   const [results, setResults] = useState<TaskResult[]>([]);
   const [current, setCurrent] = useState<TaskResult | null>(null);
   const [saved, setSaved] = useState<"idle" | "saved" | "guest" | "error">("idle");
-  const [width, setWidth] = useState(340);
+  const [width, setWidth] = useState(390);
   const [collapsed, setCollapsed] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [localSave, setLocalSave] = useState<"saved" | "unavailable">("saved");
+  const restoredTask = useRef<string | null>(null);
 
   const mode = stage === 0 ? "drag" : stage === 1 ? "highlight" : "plain";
   const galaxy = GALAXIES[stage];
@@ -42,7 +46,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
 
   // restore panel width
   useEffect(() => {
-    const w = Number(localStorage.getItem("tdst.panelW"));
+    let w = 0; try { w = Number(localStorage.getItem("tdst.panelW")); } catch { /* Browser storage is optional. */ }
     if (w >= 220 && w <= 520) setWidth(w);
   }, []);
 
@@ -51,11 +55,33 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
     space.setGalaxy(galaxy);
     space.setMode("cruise");
     space.spawn(galaxy.tasks[task], true);
+    if (restoredTask.current === `${stage}:${task}`) return;
+    restoredTask.current = null;
     setPicks({});
     setActiveBox(tasks[task].boxes[0].id);
     setActiveDoc(stage < 2 ? tasks[task].boxes[0].doc : "A");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, task]);
+
+  useEffect(() => {
+    const draft = readMissionDraft(date, paper.id);
+    if (draft) {
+      restoredTask.current = `${draft.stage}:${draft.task}`;
+      setStage(draft.stage); setTask(draft.task); setPhase(draft.phase);
+      setActiveDoc(draft.activeDoc); setActiveBox(draft.activeBox);
+      setPicks(draft.picks); setWrites(draft.writes);
+      setResults(draft.results); setCurrent(draft.current);
+    }
+    setDraftReady(true);
+  }, [date, paper.id]);
+
+  useEffect(() => {
+    if (!draftReady || phase === "grading" || phase === "jumping") return;
+    const ok = saveMissionDraft(date, paper.id, {
+      version: 1, stage, task, phase, activeDoc, activeBox, picks, writes, results, current,
+    });
+    setLocalSave(ok ? "saved" : "unavailable");
+  }, [draftReady, date, paper.id, stage, task, phase, activeDoc, activeBox, picks, writes, results, current]);
 
   useEffect(() => () => space.setMode("idle"), [space]);
 
@@ -258,8 +284,8 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
       />
 
       <div className="game-body">
-        <section className="paper-area">
-          <div className="doc-switch" role="tablist" aria-label="Document">
+        <section className="paper-area" aria-label="Source documents">
+          <div className="reading-label">SOURCE MATERIAL <span>Read, select, discover.</span></div><div className="doc-switch" role="tablist" aria-label="Document">
             <div className="thumb" style={{ transform: activeDoc === "A" ? "translateX(0)" : "translateX(100%)" }} />
             {paper.documents.map((d) => (
               <button key={d.id} role="tab" aria-selected={activeDoc === d.id} onClick={() => setActiveDoc(d.id)}>
@@ -288,25 +314,31 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
           setWidth(next);
           localStorage.setItem("tdst.panelW", String(next));
         }} title="Drag to resize, or use arrow keys" />}
-        <aside className="panel" style={{ width: collapsed ? 46 : width }}>
-          <button className="collapse" onClick={() => setCollapsed((c) => !c)} aria-label="Toggle task bar">
+        <aside className="panel" data-collapsed={collapsed} style={{ width: collapsed ? 46 : width }} aria-label="Mission tasks">
+          <button className="collapse" onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? "Expand tasks" : "Collapse tasks"} aria-expanded={!collapsed}>
             {collapsed ? "«" : "»"}
           </button>
           {!collapsed && (
             <div className="panel-inner">
               <div className="panel-head">
-                <div className="task-name">{galaxy.tasks[task].name}</div>
+                <div className="workspace-eyebrow">YOUR MISSION · TASK {task + 1} OF 3</div><div className="task-name">{galaxy.tasks[task].name}</div>
                 <div className="task-sub">
                   {taskDef.verb} · {galaxy.tasks[task].blurb}
                 </div>
               </div>
+
+              <details className="formation-task-reference">
+                <summary>About this formation</summary>
+                <p>{galaxy.tasks[task].colorNote}</p>
+                <a href={galaxy.tasks[task].sourceUrl} target="_blank" rel="noreferrer">Astronomy reference ↗</a>
+              </details>
 
               {phase === "result" && current ? (
                 <>
                   <ResultPanel paper={paper} result={current} />
                   <div className="save-note">
                     {saved === "saved" && "Saved to your Old Launches ✓"}
-                    {saved === "guest" && "Log in to save this launch and join the rankings."}
+                    {saved === "guest" && "Progress saved on this device. Log in to sync results and join the rankings."}
                     {saved === "error" && "Could not save this result."}
                   </div>
                 </>
@@ -342,7 +374,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
             </div>
           )}
           {!collapsed && (
-            <div className="panel-foot">
+            <div className="panel-foot"><div className="local-save" role="status">{localSave === "saved" ? "✓ Progress saved on this device" : "Browser storage unavailable · keep this tab open"}</div>
               {phase === "work" || phase === "grading" ? (
                 <button className="btn btn-boost" disabled={!ready || phase === "grading"} onClick={boost}>
                   {phase === "grading" ? "Scanning transmission…" : "🚀 BOOST"}
