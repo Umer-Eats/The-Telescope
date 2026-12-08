@@ -1,0 +1,21 @@
+import type { Paper } from "@/game/types";
+import { robotsInHealthcare } from "./papers/robots-in-healthcare";
+
+/**
+ * Add new papers here. One paper is published per UTC day, rotating through this list.
+ * See README.md ("Adding a daily paper") for the content format.
+ */
+export const PAPERS: Paper[] = [robotsInHealthcare];
+
+export function getPaper(id: string): Paper | undefined {
+  return PAPERS.find((p) => p.id === id);
+}
+
+export function todayUTC(d = new Date()): string {
+  return d.toISOString().slice(0, 10);
+}
+
+export function paperForDate(date: string): Paper {
+  const day = Math.floor(Date.parse(date + "T00:00:00Z") / 86_400_000);
+  return PAPERS[((day % PAPERS.length) + PAPERS.length) % PAPERS.length];
+}

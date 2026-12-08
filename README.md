@@ -1,0 +1,92 @@
+# The Darrin Schwartz Telescope (TDST)
+
+A space-themed study game for the **AICE Global Perspectives** written exam (Paper 1 style). Students fly a pixel-art
+spaceship through real galaxies while working through the exam's source-based questions in three escalating stages.
+
+- **Galaxy 1 – Milky Way:** drag pre-highlighted sentences into answer boxes.
+- **Galaxy 2 – Andromeda Galaxy:** highlight the answers yourself.
+- **Galaxy 3 – Large Magellanic Cloud:** type answers from scratch; Questions 2 and 3 are marked by Gemini against a mark-scheme rubric.
+
+Tabs: **Today's Mission** (the daily game) · **Deepest in Space** (all-time Stardust ranking) · **Old Launches** (saved results, answers and keys).
+
+## Stack
+
+Next.js 15 (App Router, TypeScript) · Canvas 2D pixel engine · Firebase Auth (Google sign-in) · Turso (libSQL) · Google Gemini · Vercel
+
+## Quick start
+
+```powershell
+npm install
+copy .env.example .env.local   # then fill in the keys (all optional for a first look)
+npm run dev                    # http://localhost:3000
+```
+
+The game plays without any keys. Without Firebase you can't log in; without Turso a local `local.db` SQLite file is
+used; without a Gemini key, Stage 3 essays show "ungraded".
+
+## Environment variables
+
+| Variable | Used for |
+|---|---|
+| `NEXT_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_APP_ID` | Firebase web login (client) |
+| `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` | Server-side verification of login tokens |
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Database (blank = local SQLite file) |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Stage 3 grading (default model `gemini-2.5-flash`) |
+
+Setup notes:
+
+1. **Firebase:** create a project, enable *Authentication → Google*, add your domain (and `localhost`) to authorized domains,
+   register a Web app for the `NEXT_PUBLIC_*` values, and generate a service-account key for the `FIREBASE_*` values.
+2. **Turso:** `turso db create tdst`, `turso db show tdst --url`, `turso db tokens create tdst`. Tables are created
+   automatically on first use; `db/schema.sql` documents them.
+3. **Gemini:** create a key in Google AI Studio.
+
+## Deploying to Vercel
+
+Import the repo, add the environment variables above in *Project Settings → Environment Variables* (use real Turso
+credentials; Vercel's filesystem can't persist a local SQLite file), and deploy. No cron job is needed: the daily
+launch is chosen from the UTC date.
+
+## Project layout
+
+```
+src/app                 routes: Today's Mission (/), /deepest-in-space, /old-launches[/date], api/*
+src/components          Home, Game (orchestrator), DocViewer, TaskPanel, FlightLane, ResultPanel, TopBar, AuthProvider
+src/engine              canvas space renderer (space.ts), pixel sprite generator (sprites.ts), SpaceProvider
+src/game                types, galaxies/formations, task definitions, scoring
+src/content             daily papers (src/content/papers/*) and the date → paper rotation
+src/lib                 db (Turso), auth (Firebase Admin), gemini + rubric, difficulty
+db/schema.sql           database schema reference
+```
+
+## How it works
+
+- **Daily launch:** `paperForDate(todayUTC())` rotates through `PAPERS` in `src/content/index.ts`.
+- **Difficulty:** `src/lib/difficulty.ts` scores reading grade, long-word ratio and the density of figures to weigh, on a
+  1–5 scale (Cadet → Admiral). Level 1 is the standard AICE level; it is never easier than that.
+- **Scoring:** each task is scored 0–1 from fixed answer keys (galaxies 1–2) or keywords/Gemini (galaxy 3). Stardust =
+  score × the galaxy's base (100 / 150 / 250 per task). The server recomputes Stardust from the score; clients can't set it.
+- **Ship progress:** the flight lane moves the ship by the task score, so weaker answers travel less far. Finishing all
+  three tasks turns the button into **HYPER JUMP**, which warps to the next galaxy.
+- **Space art:** formations are drawn as procedural pixel art (`src/engine/sprites.ts`), deterministic per formation.
+  Real objects per galaxy are listed in `src/game/galaxies.ts`.
+
+## Adding a daily paper
+
+Copy `src/content/papers/robots-in-healthcare.ts`, then:
+
+1. Split each document into sentences with unique ids (`A1…`, `B1…`).
+2. Fill the `key`: Q1(a)/(b) items and the sentences that evidence them (a sentence listing several items can answer a whole
+   box), Q2 strong/weak evidence, and Q3 argument sentences. Mark extra acceptable answers with `alt: true`; they appear as
+   "Other acceptable answers".
+3. Add it to `PAPERS` in `src/content/index.ts`.
+
+## Grading rubric
+
+`src/lib/rubric.ts` contains the Q2 (15) and Q3 (25) level descriptors sent to Gemini. They follow the AICE structure but
+are an approximation; replace them with the official mark scheme text for faithful marking.
+
+## Credits / notes
+
+The example paper ("Medical ethics and priorities") is Cambridge-style exam material supplied for personal study use.
+Pixel art is generated in code; no third-party image assets are bundled.

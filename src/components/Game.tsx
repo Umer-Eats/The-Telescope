@@ -1,0 +1,361 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import type { Grade, Paper, Pick, TaskResult } from "@/game/types";
+import { GALAXIES } from "@/game/galaxies";
+import { buildTasks } from "@/game/tasks";
+import { boxReady, keywordScore, scoreBox, STAGE_BASE } from "@/game/score";
+import { RUBRICS } from "@/lib/rubric";
+import { useSpace } from "@/engine/SpaceProvider";
+import { useAuth } from "./AuthProvider";
+import { DocViewer, type Hl, type NewHl } from "./DocViewer";
+import { FlightLane } from "./FlightLane";
+import { PickPanel, WritePanel } from "./TaskPanel";
+import { ResultPanel } from "./ResultPanel";
+
+type Phase = "work" | "grading" | "result" | "jumping" | "done";
+
+const words = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+
+export function Game({ paper, date, onExit }: { paper: Paper; date: string; onExit: () => void }) {
+  const space = useSpace();
+  const { getToken } = useAuth();
+  const tasks = useMemo(() => buildTasks(paper), [paper]);
+
+  const [stage, setStage] = useState(0);
+  const [task, setTask] = useState(0);
+  const [phase, setPhase] = useState<Phase>("work");
+  const [activeDoc, setActiveDoc] = useState<"A" | "B">("A");
+  const [picks, setPicks] = useState<Record<string, Pick[]>>({});
+  const [activeBox, setActiveBox] = useState("");
+  const [writes, setWrites] = useState<Record<string, string>>({});
+  const [results, setResults] = useState<TaskResult[]>([]);
+  const [current, setCurrent] = useState<TaskResult | null>(null);
+  const [saved, setSaved] = useState<"idle" | "saved" | "guest" | "error">("idle");
+  const [width, setWidth] = useState(300);
+  const [collapsed, setCollapsed] = useState(false);
+
+  const mode = stage === 0 ? "drag" : stage === 1 ? "highlight" : "plain";
+  const galaxy = GALAXIES[stage];
+  const taskDef = tasks[task];
+  const locked = phase !== "work";
+
+  // restore panel width
+  useEffect(() => {
+    const w = Number(localStorage.getItem("tdst.panelW"));
+    if (w >= 220 && w <= 520) setWidth(w);
+  }, []);
+
+  // enter a new task: set the scene
+  useEffect(() => {
+    space.setGalaxy(galaxy);
+    space.setMode("cruise");
+    space.spawn(galaxy.tasks[task], true);
+    setPicks({});
+    setActiveBox(tasks[task].boxes[0].id);
+    setActiveDoc(stage < 2 ? tasks[task].boxes[0].doc : "A");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, task]);
+
+  useEffect(() => () => space.setMode("idle"), [space]);
+
+  const pickedIds = useMemo(() => new Set(Object.values(picks).flat().map((p) => p.sid)), [picks]);
+
+  const highlights = useMemo<Hl[]>(() => {
+    if (mode !== "highlight") return [];
+    return taskDef.boxes.flatMap((b, bi) =>
+      (picks[b.id] ?? []).filter((p) => p.start !== undefined).map((p) => ({ sid: p.sid, start: p.start!, end: p.end!, color: bi }))
+    );
+  }, [mode, taskDef, picks]);
+
+  const reveal = useMemo(() => {
+    if (phase !== "result" || stage > 1) return new Set<string>();
+    return new Set(taskDef.boxes.flatMap((b) => b.key.map((k) => k.id)));
+  }, [phase, stage, taskDef]);
+
+  function addPick(boxId: string, p: Pick) {
+    const box = taskDef.boxes.find((b) => b.id === boxId);
+    if (!box || locked) return;
+    setPicks((prev) => {
+      const next = { ...prev };
+      if (mode === "drag") for (const k of Object.keys(next)) next[k] = next[k].filter((x) => x.sid !== p.sid);
+      const cur = next[boxId] ?? [];
+      if (cur.length >= box.max) return prev;
+      next[boxId] = [...cur, p];
+      return next;
+    });
+  }
+
+  function addHighlights(list: NewHl[]) {
+    const box = taskDef.boxes.find((b) => b.id === activeBox);
+    if (!box || locked) return;
+    setPicks((prev) => {
+      const arr = [...(prev[box.id] ?? [])];
+      for (const h of list) if (arr.length < box.max) arr.push({ sid: h.sid, start: h.start, end: h.end, text: h.text });
+      return { ...prev, [box.id]: arr };
+    });
+  }
+
+  function removePick(boxId: string, i: number) {
+    setPicks((prev) => ({ ...prev, [boxId]: (prev[boxId] ?? []).filter((_, j) => j !== i) }));
+  }
+
+  function clickSentence(sid: string) {
+    if (pickedIds.has(sid)) {
+      const boxId = Object.keys(picks).find((k) => picks[k].some((p) => p.sid === sid));
+      if (boxId) removePick(boxId, picks[boxId].findIndex((p) => p.sid === sid));
+    } else addPick(activeBox, { sid });
+  }
+
+  const ready =
+    stage < 2
+      ? taskDef.boxes.every((b) => boxReady(b, picks[b.id] ?? []))
+      : task === 0
+        ? words(writes.q1a ?? "") >= 1 && words(writes.q1b ?? "") >= 1
+        : words(writes[task === 1 ? "q2" : "q3"] ?? "") >= 15;
+
+  async function grade(qid: "q2" | "q3"): Promise<Grade> {
+    const fail = (error: string): Grade => ({ mark: 0, max: RUBRICS[qid].max, level: "Ungraded", summary: "", strengths: [], improvements: [], error });
+    try {
+      const r = await fetch("/api/grade", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paperId: paper.id, qid, answer: writes[qid] ?? "" }),
+      });
+      const j = await r.json();
+      return j.grade ?? fail(j.error ?? "Grading failed.");
+    } catch {
+      return fail("Could not reach the grading service.");
+    }
+  }
+
+  async function boost() {
+    if (!ready || phase !== "work") return;
+    setPhase("grading");
+    const title = galaxy.tasks[task].name;
+    let result: TaskResult;
+
+    if (stage < 2) {
+      const boxes = taskDef.boxes.map((b) => scoreBox(paper, b, picks[b.id] ?? [], mode === "drag" ? "drag" : "highlight"));
+      const score = boxes.reduce((a, b) => a + b.score, 0) / boxes.length;
+      result = { stage, task, title, score, stardust: Math.round(score * STAGE_BASE[stage]), boxes, answers: picks };
+    } else if (task === 0) {
+      const a = keywordScore(paper.key.q1a.items, writes.q1a ?? "", 2);
+      const b = keywordScore(paper.key.q1b.items, writes.q1b ?? "", 3);
+      const score = (a.score + b.score) / 2;
+      result = {
+        stage,
+        task,
+        title,
+        score,
+        stardust: Math.round(score * STAGE_BASE[stage]),
+        answers: { q1a: writes.q1a ?? "", q1b: writes.q1b ?? "" },
+        written: [
+          { id: "q1a", label: "Question 1(a)", items: a.matched, matched: a.matched, max: 2, got: Math.min(2, a.matched.length) },
+          { id: "q1b", label: "Question 1(b)", items: b.matched, matched: b.matched, max: 3, got: Math.min(3, b.matched.length) },
+        ],
+      };
+    } else {
+      const qid = task === 1 ? "q2" : "q3";
+      const g = await grade(qid);
+      const score = g.max ? g.mark / g.max : 0;
+      result = {
+        stage,
+        task,
+        title,
+        score,
+        stardust: Math.round(score * STAGE_BASE[stage]),
+        answers: { [qid]: writes[qid] ?? "" },
+        grades: { [qid]: g },
+        written: [{ id: qid, label: qid === "q2" ? "Question 2" : "Question 3", max: g.max, got: g.mark }],
+      };
+    }
+
+    setCurrent(result);
+    setResults((r) => [...r, result]);
+    space.boost();
+    setPhase("result");
+    void save(result);
+  }
+
+  async function save(r: TaskResult) {
+    const token = await getToken();
+    if (!token) return setSaved("guest");
+    try {
+      const res = await fetch("/api/attempts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          launchDate: date,
+          paperId: paper.id,
+          stage: r.stage,
+          task: r.task,
+          score: r.score,
+          answers: r.answers,
+          feedback: { title: r.title, boxes: r.boxes, grades: r.grades, written: r.written },
+        }),
+      });
+      setSaved(res.ok ? "saved" : "error");
+    } catch {
+      setSaved("error");
+    }
+  }
+
+  function next() {
+    setCurrent(null);
+    if (task < 2) {
+      setTask(task + 1);
+      setPhase("work");
+    } else if (stage < 2) {
+      setPhase("jumping");
+      space.setMode("hyper");
+      setTimeout(() => {
+        setStage((s) => s + 1);
+        setTask(0);
+        setPhase("work");
+        space.setMode("cruise");
+      }, 4200);
+    } else setPhase("done");
+  }
+
+  function startResize(e: React.PointerEvent) {
+    e.preventDefault();
+    const move = (ev: PointerEvent) => setWidth(Math.max(220, Math.min(520, ev.clientX)));
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      setWidth((w) => {
+        localStorage.setItem("tdst.panelW", String(w));
+        return w;
+      });
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
+
+  const totalStardust = results.reduce((a, r) => a + r.stardust, 0);
+  const stageResults = results.filter((r) => r.stage === stage);
+  const progress = stageResults.reduce((a, r) => a + r.score, 0) / 3;
+  const lastOfStage = task === 2;
+  const finalTask = lastOfStage && stage === 2;
+  const doc = paper.documents.find((d) => d.id === activeDoc)!;
+
+  const nextLabel = !lastOfStage ? `Next: ${galaxy.tasks[task + 1].name} →` : finalTask ? "Finish mission" : "HYPER JUMP";
+
+  return (
+    <div className="game">
+      <FlightLane
+        galaxy={galaxy}
+        stage={stage}
+        task={task}
+        progress={progress}
+        completed={stageResults.length}
+        stardust={totalStardust}
+        hyper={phase === "jumping"}
+        onExit={onExit}
+      />
+
+      <div className="game-body">
+        <aside className="panel" style={{ width: collapsed ? 46 : width }}>
+          <button className="collapse" onClick={() => setCollapsed((c) => !c)} aria-label="Toggle task bar">
+            {collapsed ? "»" : "«"}
+          </button>
+          {!collapsed && (
+            <div className="panel-inner">
+              <div className="panel-head">
+                <div className="task-name">{galaxy.tasks[task].name}</div>
+                <div className="task-sub">
+                  {taskDef.verb} · {galaxy.tasks[task].blurb}
+                </div>
+              </div>
+
+              {phase === "result" && current ? (
+                <>
+                  <ResultPanel paper={paper} result={current} />
+                  <div className="save-note">
+                    {saved === "saved" && "Saved to your Old Launches ✓"}
+                    {saved === "guest" && "Log in to save this launch and join the rankings."}
+                    {saved === "error" && "Could not save this result."}
+                  </div>
+                </>
+              ) : phase === "done" ? (
+                <div className="result">
+                  <div className="result-score">
+                    <strong>Mission complete!</strong>
+                  </div>
+                  <p>Total Stardust collected: ✦ {totalStardust}</p>
+                  <button className="btn btn-primary" onClick={onExit}>
+                    Back to base
+                  </button>
+                </div>
+              ) : stage < 2 ? (
+                <PickPanel
+                  paper={paper}
+                  task={taskDef}
+                  mode={mode as "drag" | "highlight"}
+                  picks={picks}
+                  activeBox={activeBox}
+                  setActiveBox={(id) => {
+                    setActiveBox(id);
+                    const b = taskDef.boxes.find((x) => x.id === id);
+                    if (b && stage < 2) setActiveDoc(b.doc);
+                  }}
+                  onDrop={(boxId, sid) => addPick(boxId, { sid })}
+                  onRemove={removePick}
+                  disabled={locked}
+                />
+              ) : (
+                <WritePanel paper={paper} task={task} values={writes} onChange={(id, v) => setWrites((w) => ({ ...w, [id]: v }))} disabled={locked} />
+              )}
+            </div>
+          )}
+          {!collapsed && (
+            <div className="panel-foot">
+              {phase === "work" || phase === "grading" ? (
+                <button className="btn btn-boost" disabled={!ready || phase === "grading"} onClick={boost}>
+                  {phase === "grading" ? "Scanning transmission…" : "🚀 BOOST"}
+                </button>
+              ) : phase === "result" ? (
+                <button className={`btn ${lastOfStage && !finalTask ? "btn-hyper" : "btn-boost"}`} onClick={next}>
+                  {nextLabel}
+                </button>
+              ) : null}
+            </div>
+          )}
+        </aside>
+
+        {!collapsed && <div className="resizer" onPointerDown={startResize} title="Drag to resize" />}
+
+        <section className="paper-area">
+          <div className="doc-switch" role="tablist" aria-label="Document">
+            <div className="thumb" style={{ transform: activeDoc === "A" ? "translateX(0)" : "translateX(100%)" }} />
+            {paper.documents.map((d) => (
+              <button key={d.id} role="tab" aria-selected={activeDoc === d.id} onClick={() => setActiveDoc(d.id)}>
+                {d.label}
+              </button>
+            ))}
+          </div>
+          <div className="paper-scroll">
+            <DocViewer
+              doc={doc}
+              mode={mode}
+              picked={pickedIds}
+              highlights={highlights}
+              reveal={reveal}
+              locked={locked}
+              onSentenceClick={clickSentence}
+              onHighlight={addHighlights}
+            />
+          </div>
+        </section>
+      </div>
+
+      {phase === "jumping" && (
+        <div className="jump-banner">
+          <div>ENGAGING HYPERDRIVE</div>
+          <small>Destination: {GALAXIES[stage + 1].name}</small>
+        </div>
+      )}
+    </div>
+  );
+}
