@@ -40,7 +40,7 @@ test('every referenced artwork cell contains actual visible image data',async()=
 test('sprite loading shares each sheet but draws different objects from different source cells',async()=>{
   let imageLoads=0;const drawn=[];
   class ImageMock{naturalWidth=1254;naturalHeight=1254;set src(value){this.url=value;imageLoads++;queueMicrotask(()=>this.onload());}}
-  const context={exports:{},Image:ImageMock,document:{createElement:()=>({width:0,height:0,getContext:()=>({clearRect(){},drawImage(...args){drawn.push(args);}})})}};
+  const context={exports:{},require:()=>({}),Image:ImageMock,document:{createElement:()=>({width:0,height:0,getContext:()=>({clearRect(){},drawImage(...args){drawn.push(args);}})})}};
   const output=ts.transpileModule(fs.readFileSync('src/engine/sprites.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
   vm.runInNewContext(output,context);
   const api=context.exports,mercury=formations[0],earth=formations[2];

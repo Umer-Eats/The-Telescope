@@ -1,10 +1,11 @@
 import type { Formation, Galaxy } from "@/game/galaxies";
-import { makeSprite, SPRITE_SIZE } from "./sprites";
+import { makeSprite, watchSprite } from "./sprites";
+import { advanceVertical } from "./space-motion";
 
 export type Mode = "idle" | "cruise" | "boost" | "hyper";
-const SPEED: Record<Mode, number> = { idle: 5, cruise: 12, boost: 55, hyper: 160 };
+const SPEED: Record<Mode, number> = { idle: 19, cruise: 30, boost: 85, hyper: 210 };
 type Star = { x: number; y: number; depth: number; phase: number; size: number };
-type Obj = { sprite: HTMLCanvasElement; x: number; y: number; size: number; phase: number };
+type Obj = { sprite: HTMLCanvasElement; x: number; y: number; size: number; phase: number; release: () => void };
 
 /** Subpixel currents at native resolution; all expensive artwork is cached. */
 export class SpaceEngine {
@@ -35,6 +36,7 @@ export class SpaceEngine {
   }
   destroy() {
     cancelAnimationFrame(this.raf);
+    this.objs.forEach(o => o.release());
     window.removeEventListener("resize", this.resize);
     document.removeEventListener("visibilitychange", this.visibility);
     this.media.removeEventListener("change", this.visibility);
@@ -63,6 +65,7 @@ export class SpaceEngine {
     this.mode = this.baseMode = m;
     if (m === "idle") {
       if (this.boostTimer) clearTimeout(this.boostTimer);
+      this.objs.forEach(o => o.release());
       this.objs = [];
       this.ambient = [];
       this.ambientIn = 12;
@@ -75,13 +78,13 @@ export class SpaceEngine {
     this.mode = "boost";
     this.boostTimer = setTimeout(() => { this.mode = this.baseMode; }, ms);
   }
-  setGalaxy(g: Galaxy) { this.ambient = [...g.ambient]; this.objs = []; this.ambientIn = 12; }
+  setGalaxy(g: Galaxy) { this.ambient = [...g.ambient]; this.objs.forEach(o => o.release()); this.objs = []; this.ambientIn = 12; }
   spawn(f: Formation, big = true) {
     if (this.baseMode === "idle") return;
     const size = big ? 140 : 80;
     // Formations stay at the edges of the workspace, away from the reading surface.
-    this.objs.push({ sprite: makeSprite(f), x: Math.random() < .5 ? -size * .4 : this.w - size * .6, y: -size, size, phase: Math.random() * 6 });
-    this.objs = this.objs.slice(-4);
+    this.objs.push({ release: watchSprite(f, () => {}), sprite: makeSprite(f), x: Math.random() < .5 ? -size * .4 : this.w - size * .6, y: -size, size, phase: Math.random() * 6 });
+    while (this.objs.length > 4) this.objs.shift()!.release();
     this.onPass?.(f.name);
   }
   private frame = (t: number) => {
@@ -105,13 +108,11 @@ export class SpaceEngine {
     for (const o of this.objs) {
       o.y += this.speed * dt * .4;
       ctx.globalAlpha = .35;
-      ctx.drawImage(o.sprite, o.x + Math.sin(this.elapsed * .1 + o.phase) * 12, o.y, o.size, o.size);
+      ctx.drawImage(o.sprite, o.x, o.y, o.size, o.size);
     }
-    this.objs = this.objs.filter(o => o.y < h + o.size);
+    this.objs = this.objs.filter(o => { if (o.y < h + o.size) return true; o.release(); return false; });
     for (const s of this.stars) {
-      s.x += this.speed * s.depth * dt * .65;
-      s.y += Math.sin(this.elapsed * .12 + s.phase) * dt * 1.8;
-      if (s.x > w + 4) s.x = -4;
+      s.y = advanceVertical(s.y, this.speed * s.depth * dt, h);
       ctx.globalAlpha = (.18 + s.depth * .4) * (.85 + .15 * Math.sin(this.elapsed * .4 + s.phase));
       ctx.fillStyle = s.depth > .7 ? "#eee6d7" : "#c5ced4";
       ctx.fillRect(s.x, s.y, s.size, s.size);

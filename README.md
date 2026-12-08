@@ -107,3 +107,13 @@ The field atlas at `/field-guide` contains 50 distinct illustrated objects: 30 i
 Planetary colors approximate reflected sunlight. Deep-space illustrations interpret optical emission and starlight; they are not calibrated photographs or naked-eye views. The home galaxy is labeled as an artist reconstruction. Full references and generation prompts are in `design/FORMATION-REFERENCES.md` and `design/formation-prompts.json`.
 
 Run all catalog, sprite and guest-save checks with `node --test tests/*.test.cjs`.
+
+## Live pixel animation
+
+All 50 formation entries now use a shared live material renderer. Planet surfaces rotate, gas bands and Earth clouds have separate currents, ring glints move, cluster stars scintillate, nebula gas and dust deform internally, comet tails stream, and supernova knots brighten along expanding fronts. The home galaxy uses differential rotation instead of a translated or CSS-rotated image. The existing astronomy artwork supplies texture and morphology; it is no longer displayed as a floating static image.
+
+The renderer shares one WebGL context and one 24fps animation clock, caches same-object frames, and pauses offscreen cards and hidden pages. A 96px sprite surface, color quantization and dither add a slightly grainier game-art finish. Reduced-motion settings freeze the animation. If WebGL is unavailable, the original artwork remains visible as a static fallback.
+
+The new Webb-inspired foreground is drawn from geometric pixel primitives every frame, including 18 mirror segments, five sunshield layers, the secondary mirror supports, spacecraft bus and solar array. Its projected optical axis points toward the center of the page. Structural reference: [NASA spacecraft diagram](https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/).
+
+The starfield moves vertically downward with fractional coordinates and continuous wrapping. Buttons, panels and tabs use a raised pixel-game HUD treatment.

@@ -13,7 +13,7 @@ export function FieldGuide() {
         <div className="workspace-eyebrow">THE OBSERVATORY / FIELD ATLAS</div>
         <h1 className="page-title">A universe worth knowing.</h1>
         <p className="muted">50 real objects. Three real galaxies. Every formation has its own pixel artwork, host galaxy, and reference.</p>
-        <p className="atlas-color-note">Planets use approximate natural colors. Deep-space artwork interprets visible starlight, gas emission and dust; it is not a naked-eye view or a calibrated photograph. Objects are shown at different scales.</p>
+        <p className="atlas-color-note">Planets use approximate natural colors. Deep-space artwork interprets visible starlight, gas emission and dust; it is not a naked-eye view or a calibrated photograph. Objects are shown at different scales. Motion is stylized and time-compressed.</p>
       </header>
       <div className="atlas-toolbar">
         <div className="atlas-filters" aria-label="Filter by host galaxy">

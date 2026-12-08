@@ -1,11 +1,14 @@
 import type { Formation } from "@/game/galaxies";
+import { subscribeAnimation, motionTime } from "./animation-clock";
+import { renderPixelArt } from "./art-renderer";
 
-export const SPRITE_SIZE = 192;
+/** 96 native pixels become crisp two-pixel clusters in the 192px atlas cards. */
+export const SPRITE_SIZE = 96;
 const sheets = new Map<number, Promise<HTMLImageElement | null>>();
 const loaded = new Map<number, HTMLImageElement>();
-const cache = new Map<string, { canvas: HTMLCanvasElement; formation: Formation }>();
+const cache = new Map<string, { canvas: HTMLCanvasElement; formation: Formation; frame: number }>();
+const KIND = { gas: 0, rocky: 1, ringed: 2, nebula: 3, cluster: 4, supernova: 5, comet: 6 };
 
-/** Each named formation has its own artwork cell, never a hue-shifted generic sprite. */
 export function prepareSprites(formation: Formation): Promise<HTMLImageElement | null> {
   const sheet = formation.sprite.sheet;
   const existing = sheets.get(sheet);
@@ -14,7 +17,7 @@ export function prepareSprites(formation: Formation): Promise<HTMLImageElement |
     const image = new Image();
     image.onload = () => {
       loaded.set(sheet, image);
-      for (const entry of cache.values()) if (entry.formation.sprite.sheet === sheet) paint(entry.canvas, entry.formation, image);
+      for (const entry of cache.values()) if (entry.formation.sprite.sheet === sheet) paintPoster(entry.canvas, entry.formation, image);
       resolve(image);
     };
     image.onerror = () => { sheets.delete(sheet); resolve(null); };
@@ -23,7 +26,7 @@ export function prepareSprites(formation: Formation): Promise<HTMLImageElement |
   sheets.set(sheet, promise);
   return promise;
 }
-function paint(canvas: HTMLCanvasElement, formation: Formation, image: HTMLImageElement) {
+function paintPoster(canvas: HTMLCanvasElement, formation: Formation, image: HTMLImageElement) {
   const ctx = canvas.getContext("2d")!;
   const cellW = image.naturalWidth / 3, cellH = image.naturalHeight / 3;
   const slot = formation.sprite.slot;
@@ -36,9 +39,30 @@ export function makeSprite(formation: Formation): HTMLCanvasElement {
   if (hit) return hit.canvas;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = SPRITE_SIZE;
-  cache.set(formation.id, { canvas, formation });
+  cache.set(formation.id, { canvas, formation, frame: -1 });
   const image = loaded.get(formation.sprite.sheet);
-  if (image) paint(canvas, formation, image);
+  if (image) paintPoster(canvas, formation, image);
   else void prepareSprites(formation);
   return canvas;
+}
+/** Shared by the atlas, waypoints and stage background; one render per object per tick. */
+export function watchSprite(formation: Formation, onFrame: (canvas: HTMLCanvasElement) => void): () => void {
+  const canvas = makeSprite(formation);
+  let alive = true;
+  let unsubscribe: (() => void) | undefined;
+  void prepareSprites(formation).then(image => {
+    if (!alive || !image) return;
+    unsubscribe = subscribeAnimation(seconds => {
+      const time = motionTime(seconds);
+      const entry = cache.get(formation.id)!;
+      const frame = Math.floor(time * 24);
+      if (entry.frame !== frame) {
+        const { slot, sheet } = formation.sprite;
+        renderPixelArt(image, [(slot % 3) / 3, Math.floor(slot / 3) / 3, 1 / 3, 1 / 3], KIND[formation.kind], (sheet - 1) * 9 + slot + 1, time, canvas);
+        entry.frame = frame;
+      }
+      onFrame(canvas);
+    });
+  });
+  return () => { alive = false; unsubscribe?.(); };
 }

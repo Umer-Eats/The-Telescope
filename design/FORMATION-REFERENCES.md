@@ -62,3 +62,9 @@ The Milky Way hero is an exterior artist reconstruction, explicitly labeled in t
 | NGC 1866 | lmc | [Source](https://esahubble.org/images/potw1847a/) |
 | NGC 2014 | lmc | [Source](https://esahubble.org/images/heic2007b/) |
 | NGC 2020 | lmc | [Source](https://esahubble.org/images/heic2007b/) |
+
+## Animated display
+
+The six source atlases now act as texture/material inputs to live shader animation, rather than being moved as whole images. The shader varies by formation kind and object identity; visible shapes and source colors remain grounded in the catalog above. A grainier 96px render surface and limited-color dithering give a less polished pixel-game finish. Animation speeds are illustrative and time-compressed.
+
+The foreground Webb-inspired observatory is generated in code from scratch in `src/engine/webb-model.ts`, with 18 gold mirror segments, five shield layers and an optical axis directed up-left toward the central art. Structural reference: [NASA Webb spacecraft diagram](https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/).

@@ -1768,3 +1768,67 @@ body::before {
     font-size:33px;
   }
 }
+/* Game HUD: flat panels, visible pixels, raised arcade controls, no glass styling. */
+:root{--font-pixel:ui-monospace,'Cascadia Mono','Courier New',monospace;--line:#525247}
+.topbar{background:#0b0c0e;border-bottom:2px solid #4b4a3e;box-shadow:0 2px 0 #000}
+.brand{font-family:var(--font-pixel);font-size:17px;letter-spacing:2px}
+.brand::before{content:'✦';font-size:24px}
+.tab{font-family:var(--font-pixel);font-weight:700;font-size:11px}
+.tab.active::after{height:4px;background:var(--gold)}
+.btn{font-family:var(--font-pixel);font-weight:700;text-transform:uppercase;letter-spacing:.6px;border:2px solid #8b8875;border-radius:0;background:#30312b;box-shadow:inset 2px 2px #ffffff18,inset -2px -2px #0005,3px 3px 0 #000;padding:9px 16px;transition:background .12s,transform .08s,box-shadow .08s}
+.btn:hover:not(:disabled){background:#454638;border-color:#d4c9a4}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:inset 2px 2px #0004,1px 1px 0 #000}
+.btn-primary,.btn-play,.btn-boost,.btn-hyper{background:#d4b866;border-color:#f2dfa1;color:#211e15;box-shadow:inset 2px 2px #fff4c4,inset -3px -3px #9c7939,4px 4px 0 #000}
+.btn-play:hover:not(:disabled),.btn-boost:hover:not(:disabled){background:#ebcd7c;border-color:#fff0b6}
+.btn-play{font-size:12px;padding:13px 18px;gap:14px}
+.btn-play>span{font-size:18px}
+.btn-login{font-size:10px;padding:7px 14px}
+.btn-small{font-size:10px;padding:5px 10px}
+.btn:disabled{filter:saturate(.3);opacity:.5;box-shadow:inset 2px 2px #ffffff0c,inset -2px -2px #0005,2px 2px #000}
+.mission-card,.panel,.lane,.card,.formation-card{border:2px solid #535448;background:#171914;border-radius:0;box-shadow:inset 2px 2px #ffffff09,4px 4px 0 #0008}
+.mission-card{padding:15px 20px 18px}
+.mission-meta,.workspace-eyebrow,.hero-eyebrow,.formation-host,.reading-label{font-family:var(--font-pixel);font-weight:700}
+.mission-details h2{font-family:var(--font-pixel);font-weight:700;font-size:15px}
+.difficulty,.mission-skills,.task-name,.lane-galaxy,.box-title,.node-name{font-family:var(--font-pixel)}
+.hero-eyebrow{font-size:10px;letter-spacing:1px}
+.title{font-family:var(--font-pixel);font-weight:900;text-shadow:3px 3px 0 #5b504035;letter-spacing:-2px}
+.title>span:first-child{font-weight:700}
+.hero-coordinate{font-family:var(--font-pixel);color:#8f9184}
+.hero-coordinate span{color:#666b64}
+.mission-skills{font-size:10px}
+.mission-skills b{color:#d1b96e}
+.box{border:2px dashed #5f6253;background:#20231c;border-radius:0}
+.box.active{border:2px solid #b2a276;background:#292b21;box-shadow:inset 3px 0 #d1b96e}
+.box.over{border-color:#eddb9e;background:#3e4130}
+.slot,.slot.empty,.answer,.result-box,.grade,.paper-area,.doc-switch{border-radius:0}
+.slot.empty{border:2px dashed #666e57;background:#12160e}
+.doc-switch{border:2px solid #666b59}
+.doc-switch .thumb{background:#555845}
+.doc-switch button{font-family:var(--font-pixel);font-size:11px;font-weight:700}
+.doc-switch button[aria-selected=true]{color:#fff5d8}
+.lane{background:#171914}
+.lane-line{border-top:2px dashed #5c604c}
+.lane-fill{height:2px;background:var(--gold)}
+.node.current::before{border-radius:0;border:1px dashed #d9c78f;transform:rotate(45deg);width:40px;height:40px;top:2px}
+.panel-foot{background:#11140f;border-top:2px solid #4b4f3d}
+.collapse{color:#dcc585;font-family:var(--font-pixel)}
+.task-name{font-size:22px;letter-spacing:-1px}
+.page-title{font-family:var(--font-pixel);font-weight:700;letter-spacing:-1px}
+.atlas-filters .btn{background:#24271e;border-radius:0;font-size:10px}
+.atlas-filters .btn.selected{background:#d4b866;color:#211e15;border-color:#eddb9e}
+.formation-art{background:#080a0b;border-bottom:2px solid #363b2c}
+.formation-card h2{font-family:var(--font-pixel);font-weight:700}
+.atlas-toolbar{border-bottom:2px dashed #454d39}
+.living-galaxy{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;animation:none;transform:none}
+.pixel-galaxy-image,.pixel-spark{animation:none}
+.webb-telescope{position:absolute;right:-5%;bottom:-12%;width:clamp(300px,35vw,540px);aspect-ratio:252/300;z-index:1;pointer-events:none}
+.webb-canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.webb-label{position:absolute;bottom:19%;left:24%;font:8px var(--font-pixel);letter-spacing:1px;color:#9c957d;transform:rotate(-8deg)}
+.warp-overlay{animation:sky-fall 30s linear infinite;background:repeating-linear-gradient(0deg,transparent 0,transparent 180px,#a8a39a05 220px,transparent 260px);inset:-100% -20%;opacity:.5}
+@keyframes sky-fall{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(0,10%,0)}}
+@media(max-width:1000px){.tab{font-size:10px}.tabs{gap:20px}.webb-telescope{right:-10%;width:370px;bottom:-11%}}
+@media(max-width:760px){.tab{font-size:9px}.tabs{gap:12px}.webb-telescope{width:280px;right:-140px;bottom:-70px;opacity:.8}.webb-label{display:none}.hero-eyebrow{font-size:8px}.btn-play{font-size:10px;padding:12px;gap:10px}.title{font-size:42px}.task-name{font-size:20px}.mission-details h2{font-size:13px}.mission-card{padding:12px 15px 15px}}
+@media(max-width:440px){.tab{font-size:8px}.tabs{gap:8px}.btn-login{font-size:9px;padding:6px 9px}.title{font-size:36px}.hero-eyebrow{font-size:7px;letter-spacing:.6px}.btn-play{font-size:9px;padding:10px 8px}.mission-details h2{font-size:12px}.btn{letter-spacing:.1px}.mission-meta{font-size:8px}}
+@media(max-height:570px){.title{font-size:31px}.webb-telescope{bottom:-36%;width:330px}.mission-card{padding:8px 12px}.hero-eyebrow{font-size:7px}.btn-play{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.warp-overlay{animation:none}}
+@keyframes sky-fall{from{transform:translate3d(0,-260px,0)}to{transform:translate3d(0,0,0)}}
