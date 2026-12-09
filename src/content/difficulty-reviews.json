@@ -1,0 +1,72 @@
+{
+  "reviewedOn": "2026-12-09",
+  "method": "Editorial comparison within this catalogue, based on the documents, questions and marking guidance. Not an official Cambridge rating or a prediction from student performance.",
+  "papers": {
+    "robots-healthcare-2013": {
+      "reading": { "score": 2, "reason": "Concrete care-home examples make the technical and ethical vocabulary manageable." },
+      "extraction": { "score": 3, "reason": "Question 1 requires separating robots already in use from proposals, and ethical issues from legal or safety issues." },
+      "evidence": { "score": 2, "reason": "Government forecasts and first-hand care-home reports offer relatively clear strengths and limitations." },
+      "comparison": { "score": 2, "reason": "The benefits and ethical reservations are explicit, giving the comparison a clear structure." }
+    },
+    "9239-s23-11": {
+      "reading": { "score": 2, "reason": "The justice-system examples are concrete, with a clear rehabilitation theme." },
+      "extraction": { "score": 3, "reason": "Similar benefits and harms must be distinguished without counting overlapping ideas twice." },
+      "evidence": { "score": 2, "reason": "Named research and census figures provide accessible examples of relevance and generalisation problems." },
+      "comparison": { "score": 3, "reason": "Both authors favour reform, so comparing their scope and reasoning matters more than presenting a simple disagreement." }
+    },
+    "9239-s23-12": {
+      "reading": { "score": 4, "reason": "Universal coverage, pandemic management and medical-education funding create several linked policy concepts." },
+      "extraction": { "score": 3, "reason": "The questions narrow the search to safe access for uninfected patients and financial effects on doctors." },
+      "evidence": { "score": 4, "reason": "Case totals and policy outcomes need careful evaluation of confounding factors and the limits of causal claims." },
+      "comparison": { "score": 4, "reason": "The authors discuss different countries, stakeholders and outcomes; a judgement must address that mismatch." }
+    },
+    "9239-s23-13": {
+      "reading": { "score": 4, "reason": "Debt, sanctions, bailout conditions and donor accountability require substantial conceptual interpretation despite fairly short sentences." },
+      "extraction": { "score": 2, "reason": "The immediate costs and community outcomes are stated fairly directly." },
+      "evidence": { "score": 5, "reason": "Currency figures, historical comparisons and political explanations must be separated from speculation and unsupported causation." },
+      "comparison": { "score": 5, "reason": "National debt bailouts and community-led projects operate at different scales; comparing their perspectives on control and accountability is demanding." }
+    },
+    "9239-w24-12": {
+      "reading": { "score": 3, "reason": "Several tourism statistics and economic effects must be followed, but the examples remain concrete." },
+      "extraction": { "score": 2, "reason": "Government actions and proposed regulations are explicit once they are distinguished from general effects." },
+      "evidence": { "score": 3, "reason": "Sources, reporting periods and stakeholder interests need checking when comparing tourism figures." },
+      "comparison": { "score": 4, "reason": "Recovery in Cambodia and overtourism in Venice call for different policies; the evaluation must account for context." }
+    },
+    "9239-s25-13": {
+      "reading": { "score": 3, "reason": "Extraction methods, employment and environmental rights introduce several connected concepts." },
+      "extraction": { "score": 1, "reason": "The employment problems and proposed changes are concentrated in a few clearly signposted passages." },
+      "evidence": { "score": 4, "reason": "Company forecasts, anonymous testimony and community claims require careful assessment of interests and representativeness." },
+      "comparison": { "score": 5, "reason": "Projected development in Cornwall and existing extraction in Chile differ in method, timing and local circumstances, complicating direct comparison." }
+    },
+    "9239-m23-12": {
+      "reading": { "score": 4, "reason": "Fertility, migration, workforce size and economic growth interact through long chains of conditional reasoning." },
+      "extraction": { "score": 3, "reason": "Past contributions must be separated from predicted future effects, and proposed approaches from their consequences." },
+      "evidence": { "score": 5, "reason": "Competing forecasts depend on assumptions, time horizons and uncertain pandemic conditions; official provenance alone cannot settle their reliability." },
+      "comparison": { "score": 5, "reason": "A national economic forecast must be compared with a global health and migration perspective, including alternatives and qualified conclusions." }
+    },
+    "9239-w23-12": {
+      "reading": { "score": 2, "reason": "Familiar sporting examples make the financial and community arguments accessible." },
+      "extraction": { "score": 2, "reason": "Reasons for a permanent host and the groups paying for a bid are stated directly, with some overlapping references." },
+      "evidence": { "score": 2, "reason": "Organisers' estimates, audit forecasts and past host-city examples offer recognisable evaluation opportunities." },
+      "comparison": { "score": 3, "reason": "The comparison balances measurable costs against less measurable community benefits and different hosting proposals." }
+    },
+    "9239-m24-12": {
+      "reading": { "score": 3, "reason": "Supply chains, pricing agreements and climate pressures require more economic interpretation than the familiar topic first suggests." },
+      "extraction": { "score": 1, "reason": "The proposed solutions and named countries are directly identifiable in compact passages." },
+      "evidence": { "score": 5, "reason": "Market prices, farmer incomes, production shares and climate projections refer to different measures and require careful causal evaluation." },
+      "comparison": { "score": 4, "reason": "Rising market prices and falling returns to farmers are not automatically contradictory; the authors' different positions in the supply chain matter." }
+    },
+    "9239-m25-12": {
+      "reading": { "score": 2, "reason": "Some long organisation names raise the reading formula, but the hunting and tourism examples are concrete." },
+      "extraction": { "score": 1, "reason": "Question 1 asks for explicitly named surveys and organisations." },
+      "evidence": { "score": 2, "reason": "Survey size, sample diversity and commissioning interests provide clear evaluation points; stated opinions still need distinguishing from actual behaviour." },
+      "comparison": { "score": 2, "reason": "The opposing positions are explicit; country differences and regulated hunting still need consideration." }
+    },
+    "9239-w25-12": {
+      "reading": { "score": 3, "reason": "Scientific claims, quotations and media rhetoric shift the argument between several voices." },
+      "extraction": { "score": 1, "reason": "The requested scientists and newspapers are explicitly named." },
+      "evidence": { "score": 4, "reason": "Evidence that climate change is serious must be distinguished from evidence that civil disobedience produces useful results." },
+      "comparison": { "score": 3, "reason": "Both authors support action, so the judgement must compare tactics, effectiveness and rhetorical choices rather than assume opposing positions." }
+    }
+  }
+}

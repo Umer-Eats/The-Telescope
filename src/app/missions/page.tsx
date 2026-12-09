@@ -17,7 +17,12 @@ export default function MissionsPage() {
           <div className="mission-option-body">
             <div className="mission-object"><PixelSprite formation={galaxy.tasks[0]} size={100} /><span>{galaxy.name}</span></div>
             <h2>{paper.theme}</h2><p className="muted">{paper.title}</p>
-            <div className="difficulty" title={difficulty.reasons.join(" · ")}><span className="diff-pips" aria-label={`Difficulty ${difficulty.level} of 5`}>{[1,2,3,4,5].map(n => <i key={n} className={n <= difficulty.level ? "on" : ""} />)}</span>{difficulty.name} difficulty</div>
+            <div className="difficulty" title={difficulty.reasons.join(" · ")}><span className="diff-pips" aria-label={`Difficulty ${difficulty.level} of 5`}>{[1,2,3,4,5].map(n => <i key={n} className={n <= difficulty.level ? "on" : ""} />)}</span>{difficulty.name} difficulty{difficulty.basis === "provisional" ? " (provisional)" : ""}</div>
+            <details className="mission-difficulty">
+              <summary>Why this difficulty?</summary>
+              <ul>{difficulty.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
+              <p className="muted">Relative practice estimate across this catalogue. All missions use the full AICE exam standard.</p>
+            </details>
             <p>{paper.exam}<br />2 documents · 3 stages · 9 tasks<br />Exam: 45 marks · 1 hour 30 minutes</p>
             <p className="muted">Drag sentences → highlight evidence → write exam answers. Explore {galaxy.name} through all three stages.</p>
             <Link href={`/missions/${paper.id}`} className="btn btn-primary">Launch · {paper.theme}</Link>

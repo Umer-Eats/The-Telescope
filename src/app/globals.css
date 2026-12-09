@@ -1953,6 +1953,10 @@ input,select,textarea{border-radius:0}
 .mission-option{overflow:hidden;display:flex;flex-direction:column}
 .mission-option-body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
 .mission-option h2,.mission-option p{margin:0}.mission-option .btn{margin-top:auto;white-space:normal}
+.mission-difficulty{font-size:12px;line-height:1.7}
+.mission-difficulty summary{cursor:pointer;color:var(--accent);font-family:var(--font-pixel);font-size:10px}
+.mission-difficulty ul{padding-left:18px;margin:12px 0}
+.mission-difficulty li{margin-bottom:10px}
 .mission-object{display:flex;align-items:center;gap:16px;min-height:110px;color:var(--gold)}
 .mission-placeholder{opacity:.72;border-style:dashed}
 .mission-review{display:grid;gap:14px;margin:24px 0}.mission-review summary{cursor:pointer;padding:16px}

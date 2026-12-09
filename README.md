@@ -62,8 +62,7 @@ db/schema.sql           database schema reference
 ## How it works
 
 - **Mission selection:** `/missions` lists eleven playable papers from `PAPERS` in `src/content/index.ts`, with question paper, documents and mark scheme links. Each paper opens at `/missions/[id]`. The old `/todays-mission` route redirects to the catalogue.
-- **Difficulty:** `src/lib/difficulty.ts` scores reading grade, long-word ratio and the density of figures to weigh, on a
-  1–5 scale (Cadet → Admiral). Level 1 is the standard AICE level; it is never easier than that.
+- **Difficulty:** all eleven missions have an editorial comparison in `src/content/difficulty-reviews.json`, based on their documents, questions and marking guidance. `src/lib/difficulty.ts` weights reading/concepts (20%), answer extraction (15%), evidence evaluation (35%) and argument comparison (30%). Weighted scores up to 2 / 2.7 / 3.4 / 4.2 / 5 map to Cadet / Pilot / Navigator / Commander / Admiral. The mission cards explain each rating. These are relative practice estimates, not official Cambridge ratings or student-performance predictions; Cadet still requires the full AICE standard. Unreviewed future papers receive an explicitly provisional reading-only estimate. Run regression checks with `node --test tests/difficulty.test.cjs`.
 - **Scoring:** each task is scored 0–1 from fixed answer keys (galaxies 1–2) or keywords/Gemini (galaxy 3). Stardust =
   score × the galaxy's base (100 / 150 / 250 per task). The server recomputes Stardust from the score; clients can't set it.
 - **Ship progress:** the flight lane moves the ship by the task score, so weaker answers travel less far. Finishing all

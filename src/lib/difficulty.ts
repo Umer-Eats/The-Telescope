@@ -1,6 +1,7 @@
 import type { Paper } from "@/game/types";
+import reviews from "@/content/difficulty-reviews.json";
 
-export type Difficulty = { level: 1 | 2 | 3 | 4 | 5; name: string; reasons: string[] };
+export type Difficulty = { level: 1 | 2 | 3 | 4 | 5; name: string; reasons: string[]; basis: "reviewed" | "provisional" };
 
 const NAMES = ["Cadet", "Pilot", "Navigator", "Commander", "Admiral"];
 
@@ -13,10 +14,29 @@ function syllables(word: string): number {
 }
 
 /**
- * Relative difficulty of a paper's English and information extraction.
- * Level 1 is the standard AICE Global Perspectives level; it never goes below it.
+ * Relative practice difficulty within this catalogue, not an official exam grade.
+ * Reviewed documents and question demands take precedence over reading formulas.
+ * Q2/Q3 account for 40 of 45 exam marks, so evaluation and comparison dominate.
+ * Level 1 still requires the full AICE standard; it is the most accessible tier here.
  */
 export function computeDifficulty(paper: Paper): Difficulty {
+  const review = reviews.papers[paper.id as keyof typeof reviews.papers];
+  if (review) {
+    const score = review.reading.score * .20 + review.extraction.score * .15
+      + review.evidence.score * .35 + review.comparison.score * .30;
+    const level = (score <= 2 ? 1 : score <= 2.7 ? 2 : score <= 3.4 ? 3 : score <= 4.2 ? 4 : 5) as Difficulty["level"];
+    return {
+      level, name: NAMES[level - 1], basis: "reviewed",
+      reasons: [
+        `Reading and concepts (${review.reading.score}/5): ${review.reading.reason}`,
+        `Answer extraction (${review.extraction.score}/5): ${review.extraction.reason}`,
+        `Evidence evaluation (${review.evidence.score}/5): ${review.evidence.reason}`,
+        `Argument comparison (${review.comparison.score}/5): ${review.comparison.reason}`,
+      ],
+    };
+  }
+
+  // New, unreviewed papers receive an explicitly provisional reading estimate.
   const sentences = paper.documents.flatMap((d) => d.paragraphs.flat().map((s) => s.text));
   const words = sentences.join(" ").split(/\s+/).filter(Boolean);
   const nW = words.length || 1;
@@ -36,7 +56,9 @@ export function computeDifficulty(paper: Paper): Difficulty {
   return {
     level: level as Difficulty["level"],
     name: NAMES[level - 1],
+    basis: "provisional",
     reasons: [
+      "Provisional reading-only estimate; question demands have not yet been reviewed.",
       `Reading grade ≈ ${fk.toFixed(1)}`,
       `${(longRatio * 100).toFixed(0)}% long words`,
       `${figures} figures / statistics to weigh`,
