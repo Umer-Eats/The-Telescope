@@ -1,14 +1,8 @@
 import { APP_NAME } from "./brand";
 
-/**
- * Canonical origin of the deployed site. Set NEXT_PUBLIC_SITE_URL in Vercel
- * (e.g. https://thetelescope.app) so canonical URLs, Open Graph URLs, robots.txt
- * and sitemap.xml all point at your real domain.
- */
+/** Canonical origin (override with NEXT_PUBLIC_SITE_URL, e.g. for a staging deploy). */
 function resolveSiteUrl(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  const raw = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.thetelescope.app";
   return raw.replace(/\/+$/, "");
 }
 
