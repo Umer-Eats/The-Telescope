@@ -1,12 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PAPERS } from "@/content";
 import { computeDifficulty } from "@/lib/difficulty";
 import { GamePageHeader, WindowBar } from "@/components/GameUI";
 import { PixelSprite } from "@/components/PixelSprite";
 import { missionGalaxy } from "@/game/galaxies";
-export const metadata = { title: "Missions" };
+import { JsonLd, breadcrumbs } from "@/lib/structured-data";
+import { absoluteUrl } from "@/lib/site";
+export const metadata: Metadata = {
+  title: "AICE Global Perspectives Past Paper Missions",
+  description: "Practise AICE Global Perspectives (9239) with past paper missions: youth justice, universal healthcare, climate activism, trophy hunting and more. Free source-based exam practice with mark schemes.",
+  alternates: { canonical: "/missions" },
+  openGraph: { url: "/missions", title: "AICE Global Perspectives Past Paper Missions | The Telescope" },
+};
 export default function MissionsPage() {
   return <section className="page game-page">
+    <JsonLd data={breadcrumbs([{ name: "The Telescope", path: "/" }, { name: "Missions", path: "/missions" }])} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "AICE Global Perspectives past paper missions", itemListElement: PAPERS.map((paper, i) => ({ "@type": "ListItem", position: i + 1, name: paper.theme, url: absoluteUrl(`/missions/${paper.id}`) })) }} />
     <GamePageHeader code="MISSION CONTROL" title="Missions" description="Choose your paper. Explore space as you identify, assess evidence, and compare arguments." icon="rocket" />
     <div className="mission-grid">
       {PAPERS.map((paper, i) => {
