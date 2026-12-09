@@ -4,6 +4,7 @@ out
 .env
 .env.local
 .env.*.local
+*-firebase-adminsdk-*.json
 local.db
 local.db-*
 *.tsbuildinfo

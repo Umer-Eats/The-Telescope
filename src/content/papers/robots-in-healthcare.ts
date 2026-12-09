@@ -14,6 +14,10 @@ export const robotsInHealthcare: Paper = {
   theme: "Robots in healthcare",
   marking,
   exam: "Cambridge 9239/01 · 2023 specimen",
+  q1Guidance: {
+    q1a: "Do not accept practical robots still being developed (carrying, flushing, tracking).",
+    q1b: "Do not accept legal responsibility or safety standards: these are not ethical issues in this mark scheme.",
+  },
   markSchemeUrl: "/papers/9239-2023/mark-scheme.pdf",
   questionPaperUrl: "/papers/9239-2023/question-paper.pdf",
   documentsUrl: "/papers/9239-2023/documents.pdf",

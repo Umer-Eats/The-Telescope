@@ -3,6 +3,15 @@ import type { Box, BoxResult, KeyItem, Paper, Pick, PickResult } from "./types";
 /** Base Stardust available per task in each galaxy (stage). */
 export const STAGE_BASE = [100, 150, 250];
 
+// Printed exam inserts use several Unicode hyphens; typed answers usually use ASCII.
+function normalise(text: string): string {
+  return text.toLowerCase().replace(/[\u2010-\u2015]/g, "-");
+}
+
+function containsKeyword(text: string, keyword: string): boolean {
+  return normalise(text).includes(normalise(keyword));
+}
+
 export function sentenceText(paper: Paper, sid: string): string {
   for (const d of paper.documents) for (const p of d.paragraphs) for (const s of p) if (s.id === sid) return s.text;
   return "";
@@ -16,7 +25,7 @@ export function boxReady(box: Box, picks: Pick[]): boolean {
   if (!box.items) return false;
   const covered = new Set(valid.flatMap(p => {
     const key = box.key.find(k => k.id === p.sid);
-    return (key?.items ?? []).filter(label => !p.text || box.items!.find(i => i.label === label)?.keywords.some(k => p.text!.toLowerCase().includes(k.toLowerCase())));
+    return (key?.items ?? []).filter(label => !p.text || box.items!.find(i => i.label === label)?.keywords.some(k => containsKeyword(p.text!, k)));
   }));
   return covered.size >= box.min;
 }
@@ -40,9 +49,9 @@ export function scoreBox(paper: Paper, box: Box, picks: Pick[], mode: "drag" | "
           credit = cov >= 0.35 ? 1 : 0.5;
         }
       }
-      if (mode === "highlight" && box.items && !(k.items ?? []).some(it => box.items!.find(i => i.label === it)?.keywords.some(word => p.text?.toLowerCase().includes(word.toLowerCase())))) credit = 0;
+      if (mode === "highlight" && box.items && !(k.items ?? []).some(it => box.items!.find(i => i.label === it)?.keywords.some(word => containsKeyword(p.text ?? "", word)))) credit = 0;
       for (const it of k.items ?? []) {
-        if (mode === "highlight" && !box.items?.find(i => i.label === it)?.keywords.some(word => p.text?.toLowerCase().includes(word.toLowerCase()))) continue;
+        if (mode === "highlight" && !box.items?.find(i => i.label === it)?.keywords.some(word => containsKeyword(p.text ?? "", word))) continue;
         covered.set(it, Math.max(covered.get(it) ?? 0, credit));
       }
     }
@@ -63,7 +72,6 @@ export function scoreBox(paper: Paper, box: Box, picks: Pick[], mode: "drag" | "
 
 /** Stage 3 short answers: count how many expected items the text mentions. */
 export function keywordScore(items: KeyItem[], text: string, need: number) {
-  const t = text.toLowerCase();
-  const matched = items.filter((it) => it.keywords.some((k) => t.includes(k.toLowerCase()))).map((i) => i.label);
+  const matched = items.filter((it) => it.keywords.some((k) => containsKeyword(text, k))).map((i) => i.label);
   return { matched, score: Math.min(1, matched.length / need) };
 }

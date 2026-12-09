@@ -189,8 +189,10 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
       const score = boxes.reduce((a, b) => a + b.score, 0) / boxes.length;
       result = { stage, task, title, score, stardust: Math.round(score * STAGE_BASE[stage]), boxes, answers: picks };
     } else if (task === 0) {
-      const a = keywordScore(paper.key.q1a.items, writes.q1a ?? "", 2);
-      const b = keywordScore(paper.key.q1b.items, writes.q1b ?? "", 3);
+      const aMax = paper.q1Marks?.q1a ?? 2;
+      const bMax = paper.q1Marks?.q1b ?? 3;
+      const a = keywordScore(paper.key.q1a.items, writes.q1a ?? "", aMax);
+      const b = keywordScore(paper.key.q1b.items, writes.q1b ?? "", bMax);
       const score = (a.score + b.score) / 2;
       result = {
         stage,
@@ -200,8 +202,8 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
         stardust: Math.round(score * STAGE_BASE[stage]),
         answers: { q1a: writes.q1a ?? "", q1b: writes.q1b ?? "" },
         written: [
-          { id: "q1a", label: "Question 1(a)", items: a.matched, matched: a.matched, max: 2, got: Math.min(2, a.matched.length) },
-          { id: "q1b", label: "Question 1(b)", items: b.matched, matched: b.matched, max: 3, got: Math.min(3, b.matched.length) },
+          { id: "q1a", label: "Question 1(a)", items: a.matched, matched: a.matched, max: aMax, got: Math.min(aMax, a.matched.length) },
+          { id: "q1b", label: "Question 1(b)", items: b.matched, matched: b.matched, max: bMax, got: Math.min(bMax, b.matched.length) },
         ],
       };
     } else {

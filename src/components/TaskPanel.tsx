@@ -95,8 +95,8 @@ export function WritePanel({ paper, task, values, onChange, disabled }: WritePro
   const fields =
     task === 0
       ? [
-          { id: "q1a", label: "Question 1(a) · Document A [2]", prompt: q.q1a, rows: 3 },
-          { id: "q1b", label: "Question 1(b) · Document B [3]", prompt: q.q1b, rows: 4 },
+          { id: "q1a", label: `Question 1(a) · Document A [${paper.q1Marks?.q1a ?? 2}]`, prompt: q.q1a, rows: 3 },
+          { id: "q1b", label: `Question 1(b) · Document B [${paper.q1Marks?.q1b ?? 3}]`, prompt: q.q1b, rows: 4 },
         ]
       : task === 1
         ? [{ id: "q2", label: "Question 2 [15]", prompt: `${q.q2} ${q.q2extra}`, rows: 14 }]

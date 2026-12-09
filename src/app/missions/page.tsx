@@ -20,15 +20,14 @@ export default function MissionsPage() {
             <p>{paper.exam}<br />2 documents · 3 stages · 9 tasks<br />Exam: 45 marks · 1 hour 30 minutes</p>
             <p className="muted">Drag sentences → highlight evidence → write exam answers. Travel through the Milky Way, Andromeda, and the Large Magellanic Cloud.</p>
             <Link href={`/missions/${paper.id}`} className="btn btn-primary">Launch · {paper.theme}</Link>
+            <div className="mission-resources" aria-label={`${paper.theme} exam resources`}>
+              <a href={paper.questionPaperUrl} target="_blank" rel="noreferrer">Question paper</a>{" · "}
+              <a href={paper.documentsUrl} target="_blank" rel="noreferrer">Documents</a>{" · "}
+              <a href={paper.markSchemeUrl} target="_blank" rel="noreferrer">Mark scheme</a>
+            </div>
           </div>
         </article>;
       })}
-      {[1,2].map(slot => <article key={slot} className="game-window mission-option mission-placeholder">
-        <WindowBar label={`RESERVED SLOT ${slot}`} detail="COMING SOON" />
-        <div className="mission-option-body"><div className="mission-object"><PixelSprite formation={GALAXIES[slot].tasks[slot]} size={100} /><span>{GALAXIES[slot].name} · {GALAXIES[slot].tasks[slot].name}</span></div>
-          <h2>Next mission incoming</h2><p className="muted">A new paper and destination await.</p><p>Topic, difficulty, and exam details will appear when the question paper, documents, and mark scheme are added.</p><button className="btn" disabled>Awaiting paper</button>
-        </div>
-      </article>)}
     </div>
   </section>;
 }

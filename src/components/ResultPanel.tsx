@@ -35,7 +35,7 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
         <div className="score-pips" role="img" aria-label={`Score: ${Math.round(result.score * 100)} percent`}>{Array.from({length:12},(_,i)=><i key={i} className={i < Math.round(Math.max(0,Math.min(1,result.score))*12) ? "filled" : ""} />)}</div>
       </div>
 
-      {paper.markSchemeUrl && <a className="btn" href={paper.markSchemeUrl} target="_blank" rel="noreferrer">Official mark scheme · 9239/01</a>}
+      {paper.markSchemeUrl && <a className="btn" href={paper.markSchemeUrl} target="_blank" rel="noreferrer">Official mark scheme · {paper.exam}</a>}
       {result.stage < 2 && <p className="hint">Selection practice based on the mark scheme. Essay questions also require analysis and evaluation; selecting a sentence alone is not a full exam answer.</p>}
       {result.boxes?.map((br) => {
         const box = task.boxes.find((b) => b.id === br.boxId);
@@ -70,7 +70,7 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
           </div>
           <div className="answer-comparison"><div><h4>Your answer</h4><div className="slot">{String(answers[w.id] ?? "")}</div></div>
           <div><h4>Mark scheme</h4>
-            {w.id === "q1a" || w.id === "q1b" ? <><p>Any {w.max} of: {paper.key[w.id].items.map(i => i.label).join("; ")}.</p><p>{w.id === "q1a" ? "Do not accept practical robots still being developed (carrying, flushing, tracking)." : "Do not accept legal responsibility or safety standards: these are not ethical issues in this mark scheme."}</p></> : <><p className="marking-criteria">{paper.marking?.[w.id as "q2" | "q3"]}</p><details><summary>Assessment criteria</summary><p className="marking-criteria">{paper.marking?.[w.id === "q2" ? "q2grid" : "q3grid"]}</p></details></>}
+            {w.id === "q1a" || w.id === "q1b" ? <><p>Any {w.max} of: {paper.key[w.id].items.map(i => i.label).join("; ")}.</p><p className="marking-criteria">{paper.q1Guidance?.[w.id]}</p></> : <><p className="marking-criteria">{paper.marking?.[w.id as "q2" | "q3"]}</p><details><summary>Assessment criteria</summary><p className="marking-criteria">{paper.marking?.[w.id === "q2" ? "q2grid" : "q3grid"]}</p></details></>}
           </div></div>
           {w.items && <div className="note">Matched: {w.matched?.length ? w.matched.join(", ") : "none"}</div>}
           {result.grades?.[w.id] && <GradeCard g={result.grades[w.id]} />}
