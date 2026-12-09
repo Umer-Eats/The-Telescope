@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { Doc } from "@/game/types";
+import { startSentenceTransfer } from "@/engine/sentence-transfer";
 
 export type Hl = { sid: string; start: number; end: number; color: number };
 export type NewHl = { sid: string; start: number; end: number; text: string };
@@ -14,6 +15,7 @@ type Props = {
   reveal: Set<string>;
   locked: boolean;
   onSentenceClick: (sid: string) => void;
+  onSentenceDrop: (boxId: string, sid: string) => boolean;
   onHighlight: (h: NewHl[]) => void;
 };
 
@@ -38,8 +40,10 @@ function Marked({ text, hls }: { text: string; hls: Hl[] }) {
 }
 
 /** The white-paper document with per-sentence interaction. */
-export function DocViewer({ doc, mode, picked, highlights, reveal, locked, onSentenceClick, onHighlight }: Props) {
+export function DocViewer({ doc, mode, picked, highlights, reveal, locked, onSentenceClick, onSentenceDrop, onHighlight }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const cancelDrag = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => cancelDrag.current?.(), [doc.id,mode,locked]);
 
   function handleMouseUp() {
     if (mode !== "highlight" || locked) return;
@@ -95,12 +99,15 @@ export function DocViewer({ doc, mode, picked, highlights, reveal, locked, onSen
                 <span
                   data-sid={s.id}
                   className={cls}
-                  draggable={mode === "drag" && !locked}
-                  onDragStart={(e) => {
-                    e.dataTransfer.setData("text/plain", s.id);
-                    e.dataTransfer.effectAllowed = "move";
+                  role={mode === "drag" && !locked ? "button" : undefined}
+                  tabIndex={mode === "drag" && !locked ? 0 : undefined}
+                  aria-pressed={mode === "drag" ? isPicked : undefined}
+                  onPointerDown={(e) => {
+                    if (mode !== "drag" || locked) return;
+                    cancelDrag.current?.();
+                    cancelDrag.current = startSentenceTransfer(e,s.id,s.text,onSentenceDrop,()=>onSentenceClick(s.id));
                   }}
-                  onClick={() => mode === "drag" && !locked && onSentenceClick(s.id)}
+                  onKeyDown={e => { if(mode === "drag" && !locked && (e.key === "Enter" || e.key === " ")){e.preventDefault();onSentenceClick(s.id);} }}
                 >
                   <Marked text={s.text} hls={hls} />
                 </span>{" "}

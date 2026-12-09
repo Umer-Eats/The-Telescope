@@ -70,16 +70,19 @@ export const ART_FRAGMENT = `
       q+=flow(p+vec2(-time*.03,time*.02),time)*.018*tail;
       light=.94+.12*sin((p.x-p.y)*29.-time*2.3)*tail;
     }
-    // Barred galaxy: differential rotation of stellar arms and dust about the nucleus.
+    // Rigid orbital coordinates: no cumulative winding, stretching or radial drift.
     if(kind>6.5){
-      vec2 d=p-.5;
+      // The original outer arms reach radius .655 in the deprojected disk.
+      // A .75 scale reserves enough transparent space for every orbital angle,
+      // including the quarter turns that previously crossed the canvas edges.
+      vec2 d=(p-.5)/.75;
       float c=cos(-.35),s=sin(-.35);
       d=mat2(c,-s,s,c)*d; d.y/=.58;
-      float radius=length(d);
-      float angle=time*(.028+.015/(radius+.18));
+      float phase=mod(time,48.)*(6.28318530718/48.);
+      float angle=phase;
       d=mat2(cos(angle),-sin(angle),sin(angle),cos(angle))*d;
       d.y*=.58; q=.5+mat2(c,s,-s,c)*d;
-      q+=flow(p,time*.4)*.002;
+      q+=vec2(sin(p.y*18.+phase),cos(p.x*17.+phase))*.001;
     }
     vec4 color=sampleArt(q);
     if(kind<2.5){

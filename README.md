@@ -1,4 +1,4 @@
-# The Darrin Schwartz Telescope (TDST)
+# The Telescope
 
 A space-themed study game for the **AICE Global Perspectives** written exam (Paper 1 style). Students fly a pixel-art
 spaceship through real galaxies while working through the exam's source-based questions in three escalating stages.
@@ -110,10 +110,26 @@ Run all catalog, sprite and guest-save checks with `node --test tests/*.test.cjs
 
 ## Live pixel animation
 
-All 50 formation entries now use a shared live material renderer. Planet surfaces rotate, gas bands and Earth clouds have separate currents, ring glints move, cluster stars scintillate, nebula gas and dust deform internally, comet tails stream, and supernova knots brighten along expanding fronts. The home galaxy uses differential rotation instead of a translated or CSS-rotated image. The existing astronomy artwork supplies texture and morphology; it is no longer displayed as a floating static image.
+All 50 formation entries now use a shared live material renderer. Planet surfaces rotate, gas bands and Earth clouds have separate currents, ring glints move, cluster stars scintillate, nebula gas and dust deform internally, comet tails stream, and supernova knots brighten along expanding fronts. The home galaxy uses a 48-second rigid disk rotation sampled from immutable source coordinates, preventing cumulative winding or thinning during long sessions. The existing astronomy artwork supplies texture and morphology; it is no longer displayed as a floating static image.
 
 The renderer shares one WebGL context and one 24fps animation clock, caches same-object frames, and pauses offscreen cards and hidden pages. A 96px sprite surface, color quantization and dither add a slightly grainier game-art finish. Reduced-motion settings freeze the animation. If WebGL is unavailable, the original artwork remains visible as a static fallback.
 
 The new Webb-inspired foreground is drawn from geometric pixel primitives every frame, including 18 mirror segments, five sunshield layers, the secondary mirror supports, spacecraft bus and solar array. Its projected optical axis points toward the center of the page. Structural reference: [NASA spacecraft diagram](https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/).
 
 The starfield moves vertically downward with fractional coordinates and continuous wrapping. Buttons, panels and tabs use a raised pixel-game HUD treatment.
+
+Galaxy shape regression: run `node tests/create-galaxy-regression.cjs`, then open `/__galaxy-regression.html` in the local app. It exercises the actual production GPU shader at timestamps from startup through 10,000,000 seconds and checks every second of a full rotation for edge clipping, repeatable area and bounds at matching orbital phases, bounded density, stable brightness, and continuing animation. Remove `public/__galaxy-regression.html` after verification.
+
+## Telescope identity and mission workspace
+
+The original pixel logo is shared by the header and favicon. Telescope Relay is a locally hosted custom font with original 5×7 glyphs; rebuild it with `node scripts/build-interface-font.cjs`. Exam papers retain Georgia.
+
+Small distant formations pass vertically through the background. The black mission map has irregularly placed formations and a Webb model that travels by task completion, eases between stops, and turns toward the nearest formation. Scroll the page or use **Expand reading view** to move the map above the reading workspace. Sentence dragging uses a text-only pointer layer with an animated drop, plus click and keyboard alternatives.
+
+Mission maps also show up to nine smaller formations from the current host galaxy, with faster live materials and subtle orbital movement. Home background depth changes size, brightness and travel speed; spatial placement favors natural gaps. The lowercase descenders in Telescope Relay share the normal x-height. Rebuild browser and search favicon assets from the logo with `node scripts/build-favicons.cjs`.
+
+## Space-travel effects
+
+The sky and mission map share bright and dim pixel stars, diagonal asteroid belts with clusters and singles, and changing color auras around formations. Boost starts a short foreground star tunnel immediately; Hyper Jump uses a longer, denser transition. Exiting a mission cancels pending jump timers and clears its visual effect. Reduced-motion preferences keep the travel announcement without moving tunnel particles.
+
+Sentence previews flip to the left near the right screen edge and clamp inside the viewport. Side hysteresis prevents flicker at the flip threshold. For visual checks, `node tests/create-travel-review.cjs` creates temporary `/__travel-review.html` and `/__drag-review.html` pages against the production render and drag functions; remove both generated HTML files after reviewing them.

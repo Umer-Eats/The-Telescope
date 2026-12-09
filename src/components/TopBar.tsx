@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthProvider";
+import { TelescopeLogo } from "./TelescopeLogo";
 
 const TABS = [
   { href: "/todays-mission", label: "Today's Mission" },
@@ -16,8 +17,9 @@ export function TopBar() {
   const { user, login, logout, loading } = useAuth();
   return (
     <header className="topbar">
-      <Link href="/" className="brand" aria-label="TDST home">
-        TDST
+      <Link href="/" className="brand" aria-label="The Telescope home">
+        <TelescopeLogo />
+        <span className="brand-name">The Telescope</span>
       </Link>
       <nav className="tabs" aria-label="Main navigation">
         {TABS.map((t) => {

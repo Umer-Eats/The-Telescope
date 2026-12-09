@@ -31,6 +31,7 @@ export function PickPanel({ paper, task, mode, picks, activeBox, setActiveBox, o
         return (
           <div
             key={b.id}
+            data-dropbox={disabled ? undefined : b.id}
             className={`box ${activeBox === b.id ? "active" : ""} ${over === b.id ? "over" : ""}`}
             onClick={() => setActiveBox(b.id)}
             onDragOver={(e) => {
@@ -55,7 +56,7 @@ export function PickPanel({ paper, task, mode, picks, activeBox, setActiveBox, o
             </div>
             {list.length === 0 && <div className="slot empty">Drop here</div>}
             {list.map((p, i) => (
-              <div key={`${p.sid}-${i}`} className="slot">
+              <div key={`${p.sid}-${i}`} className="slot" data-pick-sid={p.sid}>
                 <span className="slot-text">{mode === "drag" ? sentenceText(paper, p.sid) : `“${p.text}”`}</span>
                 {!disabled && (
                   <button

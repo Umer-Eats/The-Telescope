@@ -3,6 +3,7 @@
 import type { KeySentence, Paper, Pick, TaskResult } from "@/game/types";
 import { buildTasks } from "@/game/tasks";
 import { sentenceText } from "@/game/score";
+import { WindowBar, PixelIcon } from "./GameUI";
 
 function KeyList({ paper, list, title }: { paper: Paper; list: KeySentence[]; title: string }) {
   if (!list.length) return null;
@@ -28,8 +29,10 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
 
   return (
     <div className="result">
-      <div className="result-score">
-        <strong>{Math.round(result.score * 100)}%</strong> · ✦ +{result.stardust} Stardust
+      <div className="score-readout">
+        <WindowBar label="MISSION RESULT" detail="TRANSMISSION RECEIVED" />
+        <div className="result-score"><strong>{Math.round(result.score * 100)}<small>%</small></strong><span className="stardust-earned"><span><PixelIcon name="star"/> +{result.stardust}</span><small>STARDUST</small></span></div>
+        <div className="score-pips" role="img" aria-label={`Score: ${Math.round(result.score * 100)} percent`}>{Array.from({length:12},(_,i)=><i key={i} className={i < Math.round(Math.max(0,Math.min(1,result.score))*12) ? "filled" : ""} />)}</div>
       </div>
 
       {result.boxes?.map((br) => {
@@ -42,7 +45,7 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
               {br.picks.length === 0 && <div className="slot empty">Nothing selected</div>}
               {br.picks.map((p, i) => (
                 <div key={i} className={`slot ${p.correct ? (p.credit < 1 ? "part" : "ok") : "bad"}`}>
-                  <span className="verdict">{p.correct ? (p.credit < 1 ? "◐" : "✓") : "✗"}</span>{" "}
+                  <span className="verdict" aria-label={p.correct ? (p.credit < 1 ? "Partial credit" : "Correct") : "Incorrect"}><PixelIcon name={p.correct ? "check" : "cross"}/></span>{" "}
                   {mine[i]?.text ? `“${mine[i].text}”` : sentenceText(paper, p.sid)}
                   {p.note && <div className="note">{p.note}</div>}
                 </div>

@@ -10,3 +10,4 @@ local.db-*
 next-env.d.ts
 .vercel
 .next-preview
+.next-review

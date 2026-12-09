@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { subscribeAnimation, motionTime } from "@/engine/animation-clock";
 import { renderPixelArt } from "@/engine/art-renderer";
 
-/** Differential stellar orbits and dust currents, rebuilt within the galaxy every frame. */
+/** A 48-second disk rotation sampled from immutable art; no cumulative winding. */
 export function GalaxyArt() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {

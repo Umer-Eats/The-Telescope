@@ -34,27 +34,29 @@ function paintPoster(canvas: HTMLCanvasElement, formation: Formation, image: HTM
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(image, (slot % 3) * cellW, Math.floor(slot / 3) * cellH, cellW, cellH, 0, 0, SPRITE_SIZE, SPRITE_SIZE);
 }
-export function makeSprite(formation: Formation): HTMLCanvasElement {
-  const hit = cache.get(formation.id);
+const spriteKey = (formation: Formation, rate: number) => rate === 1 ? formation.id : `${formation.id}@${rate}`;
+export function makeSprite(formation: Formation, rate = 1): HTMLCanvasElement {
+  const key = spriteKey(formation,rate);
+  const hit = cache.get(key);
   if (hit) return hit.canvas;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = SPRITE_SIZE;
-  cache.set(formation.id, { canvas, formation, frame: -1 });
+  cache.set(key, { canvas, formation, frame: -1 });
   const image = loaded.get(formation.sprite.sheet);
   if (image) paintPoster(canvas, formation, image);
   else void prepareSprites(formation);
   return canvas;
 }
 /** Shared by the atlas, waypoints and stage background; one render per object per tick. */
-export function watchSprite(formation: Formation, onFrame: (canvas: HTMLCanvasElement) => void): () => void {
-  const canvas = makeSprite(formation);
+export function watchSprite(formation: Formation, onFrame: (canvas: HTMLCanvasElement) => void, rate = 1): () => void {
+  const canvas = makeSprite(formation,rate);
   let alive = true;
   let unsubscribe: (() => void) | undefined;
   void prepareSprites(formation).then(image => {
     if (!alive || !image) return;
     unsubscribe = subscribeAnimation(seconds => {
-      const time = motionTime(seconds);
-      const entry = cache.get(formation.id)!;
+      const time = motionTime(seconds)*rate;
+      const entry = cache.get(spriteKey(formation,rate))!;
       const frame = Math.floor(time * 24);
       if (entry.frame !== frame) {
         const { slot, sheet } = formation.sprite;

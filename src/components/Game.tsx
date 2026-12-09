@@ -13,6 +13,7 @@ import { FlightLane } from "./FlightLane";
 import { PickPanel, WritePanel } from "./TaskPanel";
 import { ResultPanel } from "./ResultPanel";
 import { readMissionDraft, saveMissionDraft } from "@/lib/mission-progress";
+import { PixelIcon } from "./GameUI";
 
 type Phase = "work" | "grading" | "result" | "jumping" | "done";
 
@@ -38,6 +39,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   const [draftReady, setDraftReady] = useState(false);
   const [localSave, setLocalSave] = useState<"saved" | "unavailable">("saved");
   const restoredTask = useRef<string | null>(null);
+  const jumpTimer = useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
 
   const mode = stage === 0 ? "drag" : stage === 1 ? "highlight" : "plain";
   const galaxy = GALAXIES[stage];
@@ -83,7 +85,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
     setLocalSave(ok ? "saved" : "unavailable");
   }, [draftReady, date, paper.id, stage, task, phase, activeDoc, activeBox, picks, writes, results, current]);
 
-  useEffect(() => () => space.setMode("idle"), [space]);
+  useEffect(() => () => {if(jumpTimer.current)clearTimeout(jumpTimer.current);space.setMode("idle");}, [space]);
 
   const pickedIds = useMemo(() => new Set(Object.values(picks).flat().map((p) => p.sid)), [picks]);
 
@@ -157,6 +159,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
 
   async function boost() {
     if (!ready || phase !== "work") return;
+    space.boost();
     setPhase("grading");
     const title = galaxy.tasks[task].name;
     let result: TaskResult;
@@ -199,7 +202,6 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
 
     setCurrent(result);
     setResults((r) => [...r, result]);
-    space.boost();
     setPhase("result");
     void save(result);
   }
@@ -235,7 +237,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
     } else if (stage < 2) {
       setPhase("jumping");
       space.setMode("hyper");
-      setTimeout(() => {
+      jumpTimer.current=setTimeout(() => {
         setStage((s) => s + 1);
         setTask(0);
         setPhase("work");
@@ -263,7 +265,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
 
   const totalStardust = results.reduce((a, r) => a + r.stardust, 0);
   const stageResults = results.filter((r) => r.stage === stage);
-  const progress = stageResults.reduce((a, r) => a + r.score, 0) / 3;
+  const progress = (task + (current ? 1 : task === 0 ? 0 : .12)) / 3;
   const lastOfStage = task === 2;
   const finalTask = lastOfStage && stage === 2;
   const doc = paper.documents.find((d) => d.id === activeDoc)!;
@@ -283,7 +285,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
         onExit={onExit}
       />
 
-      <div className="game-body">
+      <div className="game-body" id="mission-reading">
         <section className="paper-area" aria-label="Source documents">
           <div className="reading-label">SOURCE MATERIAL <span>Read, select, discover.</span></div><div className="doc-switch" role="tablist" aria-label="Document">
             <div className="thumb" style={{ transform: activeDoc === "A" ? "translateX(0)" : "translateX(100%)" }} />
@@ -302,6 +304,11 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
               reveal={reveal}
               locked={locked}
               onSentenceClick={clickSentence}
+              onSentenceDrop={(boxId,sid) => {
+                const box=taskDef.boxes.find(b=>b.id===boxId);
+                if(locked || !box || (picks[boxId]??[]).filter(p=>p.sid!==sid).length>=box.max)return false;
+                addPick(boxId,{sid}); return true;
+              }}
               onHighlight={addHighlights}
             />
           </div>
@@ -330,14 +337,14 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
               <details className="formation-task-reference">
                 <summary>About this formation</summary>
                 <p>{galaxy.tasks[task].colorNote}</p>
-                <a href={galaxy.tasks[task].sourceUrl} target="_blank" rel="noreferrer">Astronomy reference ↗</a>
+                <a href={galaxy.tasks[task].sourceUrl} target="_blank" rel="noreferrer">Astronomy reference <PixelIcon name="arrow"/></a>
               </details>
 
               {phase === "result" && current ? (
                 <>
                   <ResultPanel paper={paper} result={current} />
                   <div className="save-note">
-                    {saved === "saved" && "Saved to your Old Launches ✓"}
+                    {saved === "saved" && <><PixelIcon name="check"/> Saved to your Old Launches</>}
                     {saved === "guest" && "Progress saved on this device. Log in to sync results and join the rankings."}
                     {saved === "error" && "Could not save this result."}
                   </div>
@@ -347,7 +354,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
                   <div className="result-score">
                     <strong>Mission complete!</strong>
                   </div>
-                  <p>Total Stardust collected: ✦ {totalStardust}</p>
+                  <p>Total Stardust collected: <PixelIcon name="star"/> {totalStardust}</p>
                   <button className="btn btn-primary" onClick={onExit}>
                     Back to base
                   </button>
@@ -374,10 +381,10 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
             </div>
           )}
           {!collapsed && (
-            <div className="panel-foot"><div className="local-save" role="status">{localSave === "saved" ? "✓ Progress saved on this device" : "Browser storage unavailable · keep this tab open"}</div>
+            <div className="panel-foot"><div className="local-save" role="status">{localSave === "saved" ? <><PixelIcon name="check"/> Progress saved on this device</> : "Browser storage unavailable · keep this tab open"}</div>
               {phase === "work" || phase === "grading" ? (
                 <button className="btn btn-boost" disabled={!ready || phase === "grading"} onClick={boost}>
-                  {phase === "grading" ? "Scanning transmission…" : "🚀 BOOST"}
+                  {phase === "grading" ? "Scanning transmission…" : <><PixelIcon name="rocket"/> Boost</>}
                 </button>
               ) : phase === "result" ? (
                 <button className={`btn ${lastOfStage && !finalTask ? "btn-hyper" : "btn-boost"}`} onClick={next}>
@@ -391,7 +398,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
       </div>
 
       {phase === "jumping" && (
-        <div className="jump-banner">
+        <div className="jump-announcement" role="status">
           <div>ENGAGING HYPERDRIVE</div>
           <small>Destination: {GALAXIES[stage + 1].name}</small>
         </div>

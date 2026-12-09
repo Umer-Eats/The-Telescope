@@ -1,18 +1,20 @@
 import type { Formation, Galaxy } from "@/game/galaxies";
 import { makeSprite, watchSprite } from "./sprites";
-import { advanceVertical } from "./space-motion";
+import { makeStars, drawStars, makeAsteroids, drawAsteroids, drawFormationAura, type CosmicStar, type Asteroid } from "./cosmic-field";
+import { FORMATIONS } from "@/game/galaxies";
+import { placeBackdrop, backdropDepth } from "./space-layout";
 
 export type Mode = "idle" | "cruise" | "boost" | "hyper";
 const SPEED: Record<Mode, number> = { idle: 19, cruise: 30, boost: 85, hyper: 210 };
-type Star = { x: number; y: number; depth: number; phase: number; size: number };
-type Obj = { sprite: HTMLCanvasElement; x: number; y: number; size: number; phase: number; release: () => void };
+type Obj = { sprite: HTMLCanvasElement; x: number; y: number; size: number; opacity: number; speed: number; phase: number; release: () => void };
 
 /** Subpixel currents at native resolution; all expensive artwork is cached. */
 export class SpaceEngine {
   private ctx: CanvasRenderingContext2D;
   private w = 0;
   private h = 0;
-  private stars: Star[] = [];
+  private stars: CosmicStar[] = [];
+  private asteroids: Asteroid[] = [];
   private objs: Obj[] = [];
   private mode: Mode = "idle";
   private baseMode: Mode = "idle";
@@ -55,10 +57,8 @@ export class SpaceEngine {
     this.canvas.height = this.h * dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.ctx.imageSmoothingEnabled = false;
-    this.stars = Array.from({ length: Math.min(210, Math.floor(this.w * this.h / 5500)) }, () => ({
-      x: Math.random() * this.w, y: Math.random() * this.h,
-      depth: .2 + Math.random() * .8, phase: Math.random() * Math.PI * 2, size: Math.random() > .9 ? 2 : 1,
-    }));
+    this.stars = makeStars(this.w,this.h,Math.min(240,Math.floor(this.w*this.h/4200)));
+    this.asteroids = makeAsteroids(this.w,this.h);
     this.draw(0);
   };
   setMode(m: Mode) {
@@ -67,9 +67,12 @@ export class SpaceEngine {
       if (this.boostTimer) clearTimeout(this.boostTimer);
       this.objs.forEach(o => o.release());
       this.objs = [];
-      this.ambient = [];
-      this.ambientIn = 12;
+      this.ambient = [...FORMATIONS];
+      this.ambientIn = 5;
       this.onPass?.("");
+      for (let i = 0; i < 4; i++) {
+        this.spawn(this.ambient[Math.floor(Math.random() * this.ambient.length)], false, true);
+      }
     }
   }
   boost(ms = 2400) {
@@ -79,13 +82,13 @@ export class SpaceEngine {
     this.boostTimer = setTimeout(() => { this.mode = this.baseMode; }, ms);
   }
   setGalaxy(g: Galaxy) { this.ambient = [...g.ambient]; this.objs.forEach(o => o.release()); this.objs = []; this.ambientIn = 12; }
-  spawn(f: Formation, big = true) {
-    if (this.baseMode === "idle") return;
-    const size = big ? 140 : 80;
-    // Formations stay at the edges of the workspace, away from the reading surface.
-    this.objs.push({ release: watchSprite(f, () => {}), sprite: makeSprite(f), x: Math.random() < .5 ? -size * .4 : this.w - size * .6, y: -size, size, phase: Math.random() * 6 });
-    while (this.objs.length > 4) this.objs.shift()!.release();
-    this.onPass?.(f.name);
+  spawn(f: Formation, big = true, initial = false) {
+    const body = backdropDepth();
+    const size = big ? 65 : body.size;
+    const position = placeBackdrop(this.w,this.h,this.objs,size,initial);
+    this.objs.push({ release: watchSprite(f, () => {}), sprite: makeSprite(f), ...position, size, opacity:body.opacity, speed:body.speed, phase:Math.random()*6 });
+    while (this.objs.length > 7) this.objs.shift()!.release();
+    if (this.baseMode !== "idle") this.onPass?.(f.name);
   }
   private frame = (t: number) => {
     const dt = this.media.matches ? 0 : Math.min(.035, (t - (this.last || t)) / 1000);
@@ -98,25 +101,24 @@ export class SpaceEngine {
   private draw(dt: number) {
     const { ctx, w, h } = this;
     ctx.clearRect(0, 0, w, h);
-    if (this.baseMode !== "idle" && !this.media.matches) {
+    if (!this.media.matches) {
       this.ambientIn -= dt;
       if (this.ambientIn <= 0 && this.ambient.length) {
-        this.spawn(this.ambient[Math.floor(Math.random() * this.ambient.length)], false);
-        this.ambientIn = 18;
+        // Keep visible bodies until they leave naturally; density limits never
+        // evict a distant object halfway through its pass.
+        if (this.objs.length < 7) this.spawn(this.ambient[Math.floor(Math.random() * this.ambient.length)], false);
+        this.ambientIn = 7+Math.random()*10;
       }
     }
     for (const o of this.objs) {
-      o.y += this.speed * dt * .4;
-      ctx.globalAlpha = .35;
+      o.y += this.speed * dt * o.speed;
+      drawFormationAura(ctx,o.x+o.size/2,o.y+o.size/2,o.size,this.elapsed,o.phase);
+      ctx.globalAlpha = o.opacity;
       ctx.drawImage(o.sprite, o.x, o.y, o.size, o.size);
     }
     this.objs = this.objs.filter(o => { if (o.y < h + o.size) return true; o.release(); return false; });
-    for (const s of this.stars) {
-      s.y = advanceVertical(s.y, this.speed * s.depth * dt, h);
-      ctx.globalAlpha = (.18 + s.depth * .4) * (.85 + .15 * Math.sin(this.elapsed * .4 + s.phase));
-      ctx.fillStyle = s.depth > .7 ? "#eee6d7" : "#c5ced4";
-      ctx.fillRect(s.x, s.y, s.size, s.size);
-    }
+    drawStars(ctx,this.stars,this.elapsed,dt,h,this.speed);
+    drawAsteroids(ctx,this.asteroids,dt,w,h,this.mode==='hyper'?3:this.mode==='boost'?1.8:1);
     ctx.globalAlpha = 1;
   }
 }

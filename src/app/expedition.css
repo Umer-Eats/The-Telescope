@@ -1,0 +1,104 @@
+@font-face {
+  font-family:'Telescope Relay';
+  src:url('/fonts/telescope-relay.ttf?v=2') format('truetype');
+  font-display:swap;
+  font-weight:100 900;
+}
+:root { --font-pixel:'Telescope Relay',monospace; --font-body:'Telescope Relay',monospace; }
+body { font-family:var(--font-body); }
+.btn,.tab,.brand,.reading-label,.workspace-eyebrow,.task-name,.counter,.lane-galaxy,.lane-galaxy small,.lane-stardust,.node-name,.hero-coordinate,.hero-coordinate span,.observatory-footer,.galaxy-caption,.hint,.note,.save-note,.answer,.reading-label span,.local-save,.box-prompt,.grade { font-family:var(--font-body); }
+.brand::before { content:none; }
+.telescope-logo { width:32px;height:32px;flex:none;image-rendering:pixelated; }
+.brand { flex-direction:row;gap:10px;font-size:15px; }
+.brand-name { font-weight:400;letter-spacing:0; }
+.title { font-weight:400;letter-spacing:-1px;font-size:clamp(32px,4.3vw,62px); }
+.hero-coordinate { display:flex;align-items:center;gap:12px; }
+.hero-coordinate .telescope-logo { width:44px;height:44px; }
+.hero-coordinate span { letter-spacing:0;font-size:8px; }
+.hud-icon { display:inline-block;width:14px;height:13px;vertical-align:-2px;flex:none; }
+.btn-boost { display:flex;align-items:center;justify-content:center;gap:10px; }
+.verdict .hud-icon { width:12px;height:12px; }
+.local-save .hud-icon { width:10px;height:10px;margin-right:4px;color:#bdd3a5; }
+.game { height:auto;min-height:calc(100svh - var(--topbar-h));padding-top:18px; }
+.game-body { flex:none;height:calc(100svh - 24px);min-height:500px; }
+.game .panel,.game .paper-area { min-height:0; }
+.game .panel { height:100%; }
+.flight-map { background:#030609;border-color:#3e4b52;padding:14px 20px 10px;overflow:hidden;box-shadow:inset 0 0 0 2px #101a20,4px 4px #0008; }
+.flight-map .lane-head { position:relative;z-index:2; }
+.flight-map .lane-stardust { display:flex;align-items:center;gap:8px; }
+.flight-map .lane-track { height:155px;margin:6px 0 0; }
+.lane-starfield { position:absolute;inset:0;pointer-events:none; }
+.lane-starfield i { position:absolute;width:1px;height:1px;background:#d8e1e8; }
+.lane-starfield i:nth-child(9n) { width:2px;height:2px; }
+.lane-scenery { position:absolute;inset:0;pointer-events:none; }
+.lane-distant { position:absolute;opacity:.66;transform:translate(-50%,-50%);animation:scenery-orbit 8s linear infinite; }
+.waypoint-orbit { display:flex;animation:waypoint-orbit 9s linear infinite; }
+@keyframes scenery-orbit { 0%,100%{transform:translate(calc(-50% + 3px),-50%)}25%{transform:translate(-50%,calc(-50% + 2px))}50%{transform:translate(calc(-50% - 3px),-50%)}75%{transform:translate(-50%,calc(-50% - 2px))} }
+@keyframes waypoint-orbit { 0%,100%{transform:translate(3px,0)}25%{transform:translate(0,2px)}50%{transform:translate(-3px,0)}75%{transform:translate(0,-2px)} }
+.flight-map .node { transform:translate(-50%,-50%);opacity:.65;width:160px; }
+.flight-map .node.current,.flight-map .node.done { opacity:1; }
+.flight-map .node.current::before { content:none; }
+.flight-map .node-name { margin-top:2px;font-size:9px;color:#9bafba;max-width:160px;text-align:center;white-space:normal;line-height:1.6; }
+.flight-map .node.current .node-name { color:#edd397; }
+.flight-map .node>.hud-icon { position:absolute;right:-12px;top:18px;color:#bcd7a0;width:10px;height:10px; }
+.lane-webb { position:absolute;left:5%;top:53%;width:51px;height:61px;image-rendering:pixelated;z-index:3;will-change:left,transform; }
+.lane-caption { display:flex;justify-content:space-between;gap:12px;color:#6d8490;font:8px/1.6 var(--font-pixel);letter-spacing:.3px; }
+.lane-read { border:0;background:none;padding:0;color:#a6bcc7;font:inherit;letter-spacing:inherit;text-align:right; }
+.lane-read:hover { color:#edd397; }
+.sentence-transfer { position:fixed;z-index:1000;pointer-events:none;width:min(380px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:hidden;color:#e6cb83;font:14px/1.65 var(--font-pixel);text-shadow:1px 1px #03070b,-1px -1px #03070b,0 2px 4px #000;filter:drop-shadow(0 0 6px #03070b);will-change:transform,opacity; }
+.moving-sentence,.moving-sentence * { cursor:grabbing!important;user-select:none!important; }
+.paper .sent.grab { touch-action:pan-y; }
+.paper .sent.transferring { opacity:.45; }
+.box.transfer-over { background:#2b3522;border-color:#e7ce87;box-shadow:inset 0 0 0 2px #c5ac6b; }
+.box .slot[data-pick-sid] { animation:evidence-arrive .28s ease-out; }
+@keyframes evidence-arrive { from { opacity:.3;transform:translateY(6px); } to { opacity:1;transform:translateY(0); } }
+/* Exam papers deliberately retain their original book typography. */
+.paper { font-family:Georgia,serif; }
+.paper-title { font-family:Georgia,serif; }
+@media(max-width:1000px) {
+  .topbar { gap:22px; }
+  .tabs { gap:18px; }
+  .tab { font-size:9px; }
+  .brand { font-size:13px; }
+  .hero-coordinate { gap:8px;font-size:8px; }
+  .hero-coordinate .telescope-logo { width:30px;height:30px; }
+  .hero-coordinate span { font-size:6px; }
+}
+@media(max-width:760px) {
+  .game-body { height:auto;min-height:0; }
+  .game .paper-area { height:76svh;min-height:420px; }
+  .paper-scroll { max-height:none; }
+  .game .panel { height:auto; }
+  .lane-caption { font-size:7px; }
+  .flight-map .node-name { font-size:8px;max-width:100px; }
+  .flight-map .node { width:90px; }
+  .lane-distant:nth-child(n+6) { display:none; }
+  .flight-map .lane-track { height:155px; }
+  .lane-webb { width:42px;height:50px; }
+  .flight-map { padding:12px; }
+}
+@media(max-width:680px) {
+  .topbar { gap:0; }
+  .brand { font-size:14px;gap:8px; }
+  .telescope-logo { width:26px;height:26px; }
+  .tabs { gap:8px; }
+  .tab { font-size:8px; }
+  .title { font-size:37px;letter-spacing:-1px; }
+  .hero-coordinate { display:flex;position:absolute;top:14px;left:16px; }
+  .hero-coordinate>div { display:none; }
+  .hero-coordinate .telescope-logo { width:24px;height:24px; }
+  .hero-eyebrow { font-size:6px; }
+  .lane-galaxy { font-size:11px; }
+  .lane-caption>span:first-child { display:none; }
+  .lane-caption { justify-content:flex-end; }
+}
+@media(max-width:380px) {
+  .brand { font-size:12px; }
+  .tab { font-size:7px; }
+  .title { font-size:30px; }
+  .btn-play { font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .box .slot[data-pick-sid] { animation:none; }
+  .waypoint-orbit,.lane-distant { animation:none; }
+}

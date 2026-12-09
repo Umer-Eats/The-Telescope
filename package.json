@@ -1,8 +1,8 @@
 {
-  "name": "tdst",
+  "name": "the-telescope",
   "version": "0.1.0",
   "private": true,
-  "description": "The Darrin Schwartz Telescope - a space-themed AICE Global Perspectives study game",
+  "description": "The Telescope - a pixel-art AICE Global Perspectives study game",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

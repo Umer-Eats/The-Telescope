@@ -4,7 +4,7 @@ import type { Formation } from "@/game/galaxies";
 import { watchSprite, SPRITE_SIZE } from "@/engine/sprites";
 
 /** Visible artwork is reconstructed at 24fps; offscreen atlas cards do no animation work. */
-export function PixelSprite({ formation, size = 48 }: { formation: Formation; size?: number }) {
+export function PixelSprite({ formation, size = 48, motionRate = 1 }: { formation: Formation; size?: number; motionRate?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
@@ -16,12 +16,12 @@ export function PixelSprite({ formation, size = 48 }: { formation: Formation; si
         ctx.clearRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
         ctx.drawImage(sprite, 0, 0);
         if (canvas.dataset.renderer !== sprite.dataset.renderer) canvas.dataset.renderer = sprite.dataset.renderer || "poster";
-      });
+      }, motionRate);
       else if (!entry.isIntersecting && stop) { stop(); stop = undefined; }
     }, { rootMargin: "60px" });
     observer.observe(canvas);
     return () => { observer.disconnect(); stop?.(); };
-  }, [formation]);
+  }, [formation,motionRate]);
   return <canvas ref={ref} width={SPRITE_SIZE} height={SPRITE_SIZE} style={{ width: size, height: size, imageRendering: "pixelated" }} role="img" aria-label={`${formation.name}, animated pixel art`} />;
 }
 export function PixelShip({ scale = 4 }: { scale?: number }) {
