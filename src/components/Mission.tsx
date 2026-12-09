@@ -5,5 +5,5 @@ import { Game } from "./Game";
 
 export function Mission({ paper, date }: { paper: Paper; date: string }) {
   const router = useRouter();
-  return <Game paper={paper} date={date} onExit={() => router.push("/")} />;
+  return <Game paper={paper} date={date} onExit={() => router.push("/missions")} />;
 }

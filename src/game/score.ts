@@ -10,10 +10,15 @@ export function sentenceText(paper: Paper, sid: string): string {
 
 /** Has the student put enough into this box to boost? */
 export function boxReady(box: Box, picks: Pick[]): boolean {
-  if (picks.length >= box.min) return true;
+  const valid = picks.filter(p => p.sid.startsWith(box.doc));
+  const distinct = new Set(valid.map(p => p.sid));
+  if (distinct.size >= box.min) return true;
   if (!box.items) return false;
-  // One sentence naming several items may answer the whole box.
-  return picks.some((p) => (box.key.find((k) => k.id === p.sid)?.items?.length ?? 0) >= box.min);
+  const covered = new Set(valid.flatMap(p => {
+    const key = box.key.find(k => k.id === p.sid);
+    return (key?.items ?? []).filter(label => !p.text || box.items!.find(i => i.label === label)?.keywords.some(k => p.text!.toLowerCase().includes(k.toLowerCase())));
+  }));
+  return covered.size >= box.min;
 }
 
 export function scoreBox(paper: Paper, box: Box, picks: Pick[], mode: "drag" | "highlight"): BoxResult {
@@ -21,7 +26,8 @@ export function scoreBox(paper: Paper, box: Box, picks: Pick[], mode: "drag" | "
   const covered = new Map<string, number>();
 
   for (const p of picks) {
-    const k = box.key.find((x) => x.id === p.sid);
+    const duplicate = results.some(r => r.sid === p.sid);
+    const k = !duplicate && p.sid.startsWith(box.doc) ? box.key.find((x) => x.id === p.sid) : undefined;
     let credit = 0;
     if (k) {
       if (mode === "drag") credit = 1;
@@ -34,9 +40,13 @@ export function scoreBox(paper: Paper, box: Box, picks: Pick[], mode: "drag" | "
           credit = cov >= 0.35 ? 1 : 0.5;
         }
       }
-      for (const it of k.items ?? []) covered.set(it, Math.max(covered.get(it) ?? 0, credit));
+      if (mode === "highlight" && box.items && !(k.items ?? []).some(it => box.items!.find(i => i.label === it)?.keywords.some(word => p.text?.toLowerCase().includes(word.toLowerCase())))) credit = 0;
+      for (const it of k.items ?? []) {
+        if (mode === "highlight" && !box.items?.find(i => i.label === it)?.keywords.some(word => p.text?.toLowerCase().includes(word.toLowerCase()))) continue;
+        covered.set(it, Math.max(covered.get(it) ?? 0, credit));
+      }
     }
-    results.push({ sid: p.sid, credit, correct: credit > 0, note: k?.note });
+    results.push({ sid: p.sid, credit, correct: credit > 0, note: credit > 0 ? k?.note : "This selection does not identify an accepted answer for this box. Compare it with the mark scheme examples." });
   }
 
   let score: number;

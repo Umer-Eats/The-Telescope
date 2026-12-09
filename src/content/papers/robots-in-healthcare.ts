@@ -1,15 +1,22 @@
 import type { Paper, Sentence } from "@/game/types";
 
+import marking from "./robots-mark-scheme.json";
+
 const s = (id: string, text: string): Sentence => ({ id, text });
 
 /**
- * Example paper: "Medical ethics and priorities" (AICE Global Perspectives style).
+ * 2023 specimen paper: "Medical ethics and priorities" (AICE Global Perspectives style).
  * Documents are split into sentences; answer keys reference sentence ids.
  */
 export const robotsInHealthcare: Paper = {
   id: "robots-healthcare-2013",
   title: "Medical ethics and priorities",
   theme: "Robots in healthcare",
+  marking,
+  exam: "Cambridge 9239/01 · 2023 specimen",
+  markSchemeUrl: "/papers/9239-2023/mark-scheme.pdf",
+  questionPaperUrl: "/papers/9239-2023/question-paper.pdf",
+  documentsUrl: "/papers/9239-2023/documents.pdf",
   intro:
     "The documents below consider issues related to medical ethics and priorities. Read them both in order to answer all the questions on the paper.",
   documents: [
@@ -188,38 +195,47 @@ export const robotsInHealthcare: Paper = {
   key: {
     q1a: {
       items: [
-        { label: "Humanoid communication robot", keywords: ["humanoid", "communication robot", "40 cm", "sings", "dances", "quiz"] },
+        { label: "40 cm-tall humanoid robot", keywords: ["humanoid", "40 cm", "40cm"] },
+        { label: "Communication robot", keywords: ["communication robot"] },
         { label: "Baby seal robot", keywords: ["seal"] },
       ],
       sentences: [
-        { id: "A15", items: ["Humanoid communication robot"], note: "Describes the 40 cm humanoid robot already used at the Fuyouen home." },
+        { id: "A14", items: ["Communication robot"], note: "The mark scheme accepts communication robot as a type already in use." },
+        { id: "A20", items: ["Communication robot"], note: "First-hand report of communication robots in use.", alt: true },
+        { id: "A15", items: ["40 cm-tall humanoid robot"], note: "Describes the 40 cm humanoid robot already used at the Fuyouen home." },
         { id: "A18", items: ["Baby seal robot"], note: "A resident interacts with a baby seal robot." },
         { id: "A19", items: ["Baby seal robot"], note: "Describes how the baby seal robot responds.", alt: true },
       ],
     },
     q1b: {
       items: [
-        { label: "Legal responsibility", keywords: ["legal", "responsib", "liab", "blame"] },
-        { label: "Safety standards", keywords: ["safety", "standard"] },
-        { label: "Lack of trust", keywords: ["trust", "comfortable", "rely"] },
-        { label: "Psychological bonding", keywords: ["bond", "attach", "psycholog"] },
+        { label: "Potential risks", keywords: ["potential risk", "risks", "risk"] },
+        { label: "Psychological bonding", keywords: ["bond", "attachment", "attached"] },
+        { label: "Lack of trust", keywords: ["trust", "lack of trust", "not trust", "distrust", "mistrust", "fully trusted"] },
+        { label: "Desire for human interaction", keywords: ["human interaction", "human contact"] },
+        { label: "Can cause distress", keywords: ["distress"] },
+        { label: "Detrimental effect on mental well-being", keywords: ["mental well", "mental health", "mental wellbeing"] },
       ],
       sentences: [
-        { id: "B8", items: ["Safety standards", "Legal responsibility"], note: "Names both safety standards and legal responsibility, so one sentence can cover two of the three issues." },
-        { id: "B15", items: ["Lack of trust"], note: "Introduces the problem of trust." },
-        { id: "B21", items: ["Psychological bonding"], note: "Introduces the problem of psychological bonding." },
-        { id: "B26", items: ["Legal responsibility", "Safety standards", "Lack of trust", "Psychological bonding"], note: "The summary sentence lists every issue, so it answers the whole question." },
-        { id: "B9", items: ["Safety standards"], note: "Explains the safety standards issue.", alt: true },
-        { id: "B13", items: ["Legal responsibility"], note: "Asks who is responsible when a system malfunctions.", alt: true },
-        { id: "B14", items: ["Legal responsibility"], note: "Who could be blamed.", alt: true },
-        { id: "B16", items: ["Lack of trust"], note: "Robots will fail if not trusted.", alt: true },
-        { id: "B20", items: ["Lack of trust"], note: "Systems removed due to lack of trust.", alt: true },
-        { id: "B22", items: ["Psychological bonding"], note: "Patients project human qualities and bond.", alt: true },
-        { id: "B23", items: ["Psychological bonding"], note: "Distress if behaviour changes.", alt: true },
+        { id: "B4", items: ["Potential risks"], note: "Rapid development brings potential risks." },
+        { id: "B7", items: ["Potential risks"], note: "Potential risks can be overlooked.", alt: true },
+        { id: "B15", items: ["Lack of trust"], note: "Identifies the ethical issue of trust." },
+        { id: "B16", items: ["Lack of trust"], note: "Patients and practitioners must trust the robots.", alt: true },
+        { id: "B20", items: ["Lack of trust", "Desire for human interaction"], note: "Contains two accepted ethical issues." },
+        { id: "B21", items: ["Psychological bonding"], note: "Psychological bonding is an accepted ethical issue." },
+        { id: "B22", items: ["Psychological bonding"], note: "Patients form a bond with robots.", alt: true },
+        { id: "B23", items: ["Psychological bonding", "Can cause distress"], note: "Attachment may cause distress: two accepted issues." },
+        { id: "B24", items: ["Detrimental effect on mental well-being"], note: "Reprogramming or damage can harm mental well-being." },
+        { id: "B25", items: ["Psychological bonding"], note: "Warns of bonding problems.", alt: true },
+        { id: "B26", items: ["Lack of trust", "Psychological bonding"], note: "Only trust and bonding count here; legal responsibility and safety standards are explicitly excluded." },
       ],
     },
     q2: {
       strong: [
+        { id: "A10", note: "The deputy director of METI is an expert source with relevant knowledge of development and cost." },
+        { id: "A17", note: "First-hand experience from a resident can support the reported benefits; representativeness remains a limitation." },
+        { id: "A18", note: "A resident provides first-hand experience of interaction with a robot." },
+        { id: "A20", note: "The head of the home has direct experience of the robots: a first-hand source named in the mark scheme." },
         { id: "A3", note: "Specific, quantified projection (7 million more people aged 65+, 30% by 2025) attributed to the Japanese government, a credible and relevant source." },
         { id: "A4", note: "Specific government prediction (2.5 million caregivers) that supports the claimed need for robots." },
         { id: "A6", note: "A precise statistic (70% suffer back pain) from the government directly links the problem to the case for lifting robots." },
@@ -228,9 +244,13 @@ export const robotsInHealthcare: Paper = {
         { id: "A16", note: "Direct observation by caregivers of a positive effect, from people with first-hand knowledge.", alt: true },
       ],
       weak: [
+        { id: "A3", note: "The figures are estimates and lack total-population context; these are weaknesses identified by the mark scheme." },
+        { id: "A4", note: "The caregiver requirement is projected, rather than an observed result." },
+        { id: "A15", note: "One care home may not represent Japan or other countries." },
+        { id: "A16", note: "Positive observations from a single care home lack representativeness and balance." },
         { id: "A11", note: "States an aim rather than a result - a target is not evidence it will be achieved." },
         { id: "A12", note: "Prediction using ‘should’ - uncertain and speculative." },
-        { id: "A17", note: "A single resident’s comment - anecdotal, tiny sample, unverifiable." },
+        { id: "A17", note: "A single resident may lack a detailed understanding of the robots; the example is not representative." },
         { id: "A18", note: "One resident’s interaction with one robot - anecdotal, not generalisable." },
         { id: "A20", note: "The head of the home’s opinion - possible vested interest and not independent evidence." },
         { id: "A24", note: "A single caregiver’s conditional opinion (‘if robots are developed…’) - hypothetical.", alt: true },

@@ -2,7 +2,7 @@ import type { Paper } from "@/game/types";
 import { robotsInHealthcare } from "./papers/robots-in-healthcare";
 
 /**
- * Add new papers here. One paper is published per UTC day, rotating through this list.
+ * Add new papers here. Each paper appears as a playable mission in the mission catalogue.
  * See README.md ("Adding a daily paper") for the content format.
  */
 export const PAPERS: Paper[] = [robotsInHealthcare];

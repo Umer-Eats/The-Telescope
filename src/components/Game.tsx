@@ -35,6 +35,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   const [current, setCurrent] = useState<TaskResult | null>(null);
   const [saved, setSaved] = useState<"idle" | "saved" | "guest" | "error">("idle");
   const [width, setWidth] = useState(390);
+  const [validation, setValidation] = useState("");
   const [collapsed, setCollapsed] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   const [localSave, setLocalSave] = useState<"saved" | "unavailable">("saved");
@@ -59,6 +60,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
     space.spawn(galaxy.tasks[task], true);
     if (restoredTask.current === `${stage}:${task}`) return;
     restoredTask.current = null;
+    setValidation("");
     setPicks({});
     setActiveBox(tasks[task].boxes[0].id);
     setActiveDoc(stage < 2 ? tasks[task].boxes[0].doc : "A");
@@ -104,6 +106,11 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   function addPick(boxId: string, p: Pick) {
     const box = taskDef.boxes.find((b) => b.id === boxId);
     if (!box || locked) return;
+    if (!paper.documents.find(d => d.id === box.doc)?.paragraphs.flat().some(s => s.id === p.sid)) {
+      setValidation(`${box.title}: choose sentences from Document ${box.doc} only.`);
+      return;
+    }
+    setValidation("");
     setPicks((prev) => {
       const next = { ...prev };
       if (mode === "drag") for (const k of Object.keys(next)) next[k] = next[k].filter((x) => x.sid !== p.sid);
@@ -117,9 +124,15 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   function addHighlights(list: NewHl[]) {
     const box = taskDef.boxes.find((b) => b.id === activeBox);
     if (!box || locked) return;
+    const allowed = new Set(paper.documents.find(d => d.id === box.doc)?.paragraphs.flat().map(s => s.id));
+    if (list.some(h => !allowed.has(h.sid))) {
+      setValidation(`${box.title}: highlight Document ${box.doc} only.`);
+      return;
+    }
+    setValidation("");
     setPicks((prev) => {
       const arr = [...(prev[box.id] ?? [])];
-      for (const h of list) if (arr.length < box.max) arr.push({ sid: h.sid, start: h.start, end: h.end, text: h.text });
+      for (const h of list) if (arr.length < box.max && !arr.some(p => p.sid === h.sid)) arr.push({ sid: h.sid, start: h.start, end: h.end, text: h.text });
       return { ...prev, [box.id]: arr };
     });
   }
@@ -158,7 +171,14 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   }
 
   async function boost() {
-    if (!ready || phase !== "work") return;
+    if (phase !== "work") return;
+    if (!ready) {
+      setValidation(stage < 2
+        ? taskDef.boxes.filter(b => !boxReady(b, picks[b.id] ?? [])).map(b => `${b.title}: add ${b.min === 1 ? "at least one sentence" : `at least ${b.min} different sentences`} from Document ${b.doc}${b.items ? `, or selections identifying ${b.min} distinct answers` : ""}.`).join(" ")
+        : task === 0 ? "Answer both Question 1(a) and Question 1(b) before boosting." : "Write at least 15 words before boosting.");
+      return;
+    }
+    setValidation("");
     space.boost();
     setPhase("grading");
     const title = galaxy.tasks[task].name;
@@ -285,7 +305,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
         onExit={onExit}
       />
 
-      <div className="game-body" id="mission-reading">
+      <div className={`game-body ${phase === "done" ? "mission-finished" : ""}`} id="mission-reading">
         <section className="paper-area" aria-label="Source documents">
           <div className="reading-label">SOURCE MATERIAL <span>Read, select, discover.</span></div><div className="doc-switch" role="tablist" aria-label="Document">
             <div className="thumb" style={{ transform: activeDoc === "A" ? "translateX(0)" : "translateX(100%)" }} />
@@ -306,6 +326,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
               onSentenceClick={clickSentence}
               onSentenceDrop={(boxId,sid) => {
                 const box=taskDef.boxes.find(b=>b.id===boxId);
+                if (box && !sid.startsWith(box.doc)) { setValidation(`${box.title}: choose sentences from Document ${box.doc} only.`); return false; }
                 if(locked || !box || (picks[boxId]??[]).filter(p=>p.sid!==sid).length>=box.max)return false;
                 addPick(boxId,{sid}); return true;
               }}
@@ -355,8 +376,16 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
                     <strong>Mission complete!</strong>
                   </div>
                   <p>Total Stardust collected: <PixelIcon name="star"/> {totalStardust}</p>
+                  <div className="mission-review">
+                    <h3>Your answers and the mark scheme</h3>
+                    {paper.markSchemeUrl && <a className="btn" href={paper.markSchemeUrl} target="_blank" rel="noreferrer">Open official mark scheme</a>}
+                    {results.map((r, i) => <details className="game-window" key={i}>
+                      <summary>Stage {r.stage + 1} · Question {r.task + 1} · {r.title} · {Math.round(r.score * 100)}%</summary>
+                      <ResultPanel paper={paper} result={r} />
+                    </details>)}
+                  </div>
                   <button className="btn btn-primary" onClick={onExit}>
-                    Back to base
+                    Back to missions
                   </button>
                 </div>
               ) : stage < 2 ? (
@@ -382,8 +411,9 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
           )}
           {!collapsed && (
             <div className="panel-foot"><div className="local-save" role="status">{localSave === "saved" ? <><PixelIcon name="check"/> Progress saved on this device</> : "Browser storage unavailable · keep this tab open"}</div>
+              {validation && <p id="boost-requirements" className="notice" role="alert">{validation}</p>}
               {phase === "work" || phase === "grading" ? (
-                <button className="btn btn-boost" disabled={!ready || phase === "grading"} onClick={boost}>
+                <button className="btn btn-boost" disabled={phase === "grading"} aria-describedby={validation ? "boost-requirements" : undefined} onClick={boost}>
                   {phase === "grading" ? "Scanning transmission…" : <><PixelIcon name="rocket"/> Boost</>}
                 </button>
               ) : phase === "result" ? (

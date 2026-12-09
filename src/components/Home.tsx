@@ -15,15 +15,15 @@ export function Home({ date, paper, difficulty }: { date: string; paper: Paper; 
   useEffect(() => { space.setMode("idle"); }, [space]);
 
   return (
-    <section className="hero" aria-label="Today's mission">
+    <section className="hero" aria-label="Mission launchpad">
       <div className="hero-content">
-        <div className="hero-eyebrow">THE DAILY GLOBAL PERSPECTIVES EXPEDITION</div>
+        <div className="hero-eyebrow">THE GLOBAL PERSPECTIVES EXPEDITION</div>
         <h1 className="title"><span className="title-name">The Telescope</span></h1>
         <p className="sub">A little further into space. A little closer to exam-ready.</p>
         <div className="galaxy-art" aria-hidden="true"><GalaxyArt /><span className="galaxy-caption">FIG. 001 <i /> MILKY WAY</span></div>
         <div className="mission-card">
-          <div className="mission-meta"><span>TODAY’S FLIGHT PLAN</span><span>{date}</span></div>
-          <div className="mission-details"><div><h2>{paper.theme}</h2><div className="difficulty" title={difficulty.reasons.join(" · ")}><span className="diff-pips" aria-label={`Difficulty ${difficulty.level} of 5`}>{[1,2,3,4,5].map(n => <i key={n} className={n <= difficulty.level ? "on" : ""} />)}</span>{difficulty.name} difficulty <span className="meta-divider">/</span> 3 stages · 9 tasks</div></div><Link className="btn btn-play" href="/todays-mission">Launch mission <span aria-hidden="true"><PixelIcon name="arrow"/></span></Link></div>
+          <div className="mission-meta"><span>YOUR NEXT EXPEDITION</span><span>{date}</span></div>
+          <div className="mission-details"><div><h2>{paper.theme}</h2><div className="difficulty" title={difficulty.reasons.join(" · ")}><span className="diff-pips" aria-label={`Difficulty ${difficulty.level} of 5`}>{[1,2,3,4,5].map(n => <i key={n} className={n <= difficulty.level ? "on" : ""} />)}</span>{difficulty.name} difficulty <span className="meta-divider">/</span> 3 stages · 9 tasks</div></div><Link className="btn btn-play" href="/missions">Launch mission <span aria-hidden="true"><PixelIcon name="arrow"/></span></Link></div>
         </div>
       </div>
       <Telescope />

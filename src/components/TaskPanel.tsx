@@ -52,9 +52,9 @@ export function PickPanel({ paper, task, mode, picks, activeBox, setActiveBox, o
             </div>
             <div className="box-prompt">{b.prompt}</div>
             <div className="counter">
-              {list.length}/{b.max} · need {b.min === b.max ? b.min : `at least ${b.min}`}
+              {new Set(list.map(p => p.sid)).size}/{b.max} sentences · {b.items ? `identify ${b.min} distinct answers` : `need at least ${b.min}`} · Document {b.doc} only
             </div>
-            {list.length === 0 && <div className="slot empty">Drop here</div>}
+            {list.length === 0 && <div className="slot empty">{`Drop Document ${b.doc} sentences here`}</div>}
             {list.map((p, i) => (
               <div key={`${p.sid}-${i}`} className="slot" data-pick-sid={p.sid}>
                 <span className="slot-text">{mode === "drag" ? sentenceText(paper, p.sid) : `“${p.text}”`}</span>

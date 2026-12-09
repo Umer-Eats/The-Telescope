@@ -7,7 +7,7 @@ spaceship through real galaxies while working through the exam's source-based qu
 - **Galaxy 2 – Andromeda Galaxy:** highlight the answers yourself.
 - **Galaxy 3 – Large Magellanic Cloud:** type answers from scratch; Questions 2 and 3 are marked by Gemini against a mark-scheme rubric.
 
-Routes: **Home** (`/`, the observatory landing page) · **Today's Mission** (`/todays-mission`, the daily game) · **Deepest in Space** (all-time Stardust ranking) · **Old Launches** (saved results, answers and keys) · **Atlas** (`/field-guide`, 50 real objects grouped by host galaxy).
+Routes: **Home** (`/`, the observatory landing page) · **Missions** (`/missions`, paper selection; `/missions/[id]`, the selected game) · **Deepest in Space** (all-time Stardust ranking) · **Old Launches** (saved results, answers and keys) · **Atlas** (`/field-guide`, 50 real objects grouped by host galaxy).
 
 ## Stack
 
@@ -50,18 +50,18 @@ launch is chosen from the UTC date.
 ## Project layout
 
 ```
-src/app                 routes: Today's Mission (/), /deepest-in-space, /old-launches[/date], api/*
+src/app                 routes: Home (/), /missions[/id], /deepest-in-space, /old-launches[/date], api/*
 src/components          Home, Game (orchestrator), DocViewer, TaskPanel, FlightLane, ResultPanel, TopBar, AuthProvider
 src/engine              canvas space renderer (space.ts), pixel sprite generator (sprites.ts), SpaceProvider
 src/game                types, galaxies/formations, task definitions, scoring
-src/content             daily papers (src/content/papers/*) and the date → paper rotation
+src/content             mission papers (src/content/papers/*); catalogue in PAPERS
 src/lib                 db (Turso), auth (Firebase Admin), gemini + rubric, difficulty
 db/schema.sql           database schema reference
 ```
 
 ## How it works
 
-- **Daily launch:** `paperForDate(todayUTC())` rotates through `PAPERS` in `src/content/index.ts`.
+- **Mission selection:** `/missions` lists `PAPERS` from `src/content/index.ts`, with two reserved slots. Each paper opens at `/missions/[id]`. The old `/todays-mission` route redirects to the catalogue.
 - **Difficulty:** `src/lib/difficulty.ts` scores reading grade, long-word ratio and the density of figures to weigh, on a
   1–5 scale (Cadet → Admiral). Level 1 is the standard AICE level; it is never easier than that.
 - **Scoring:** each task is scored 0–1 from fixed answer keys (galaxies 1–2) or keywords/Gemini (galaxy 3). Stardust =
@@ -71,7 +71,7 @@ db/schema.sql           database schema reference
 - **Space art:** formations are drawn as procedural pixel art (`src/engine/sprites.ts`), deterministic per formation.
   Real objects per galaxy are listed in `src/game/galaxies.ts`.
 
-## Adding a daily paper
+## Adding a mission paper
 
 Copy `src/content/papers/robots-in-healthcare.ts`, then:
 
@@ -79,12 +79,12 @@ Copy `src/content/papers/robots-in-healthcare.ts`, then:
 2. Fill the `key`: Q1(a)/(b) items and the sentences that evidence them (a sentence listing several items can answer a whole
    box), Q2 strong/weak evidence, and Q3 argument sentences. Mark extra acceptable answers with `alt: true`; they appear as
    "Other acceptable answers".
-3. Add it to `PAPERS` in `src/content/index.ts`.
+3. Add the exam label, source PDF paths, and paper-specific `marking` guidance and assessment grids. Put the PDFs under `public/papers/`.
+4. Add it to `PAPERS` in `src/content/index.ts` and replace a reserved catalogue slot when ready. Verify document restrictions, answer exclusions, and required selections in `buildTasks`.
 
 ## Grading rubric
 
-`src/lib/rubric.ts` contains the Q2 (15) and Q3 (25) level descriptors sent to Gemini. They follow the AICE structure but
-are an approximation; replace them with the official mark scheme text for faithful marking.
+The Robots in healthcare mission uses the supplied 2023 specimen mark scheme: Q2 has three assessment aspects out of 5, and Q3 has five out of 5. Paper-specific grids and indicative content are in `src/content/papers/robots-mark-scheme.json`; Gemini receives these ahead of the generic fallback in `src/lib/rubric.ts`. Results show AI practice feedback, the student answer, marking guidance, and a link to the original mark scheme.
 
 ## Credits / notes
 
@@ -94,7 +94,7 @@ Pixel art is generated in code; no third-party image assets are bundled.
 
 ## Guest progress
 
-Mission progress saves automatically on the current browser, including the current stage and task, document selection, selected evidence, essay drafts, and results. Refreshing or returning to `/todays-mission` resumes the same dated paper. Different papers and dates have separate saves.
+Mission progress saves automatically on the current browser, including the current stage and task, document selection, selected evidence, essay drafts, and results. Refreshing or returning to `/missions/[id]` resumes that paper for the current UTC date. Different papers and dates have separate saves.
 
 The `tdst_guest_progress` cookie contains only a small mission marker (30 days, SameSite=Lax, Secure on HTTPS). Full answers remain in localStorage so essays can exceed the cookie size limit. Signing in is optional; it enables the existing server-side result history and rankings. Browser saves do not sync between devices and are removed when the visitor clears site data. If storage is blocked or full, the mission remains usable and displays a save warning.
 
@@ -133,3 +133,7 @@ Mission maps also show up to nine smaller formations from the current host galax
 The sky and mission map share bright and dim pixel stars, diagonal asteroid belts with clusters and singles, and changing color auras around formations. Boost starts a short foreground star tunnel immediately; Hyper Jump uses a longer, denser transition. Exiting a mission cancels pending jump timers and clears its visual effect. Reduced-motion preferences keep the travel announcement without moving tunnel particles.
 
 Sentence previews flip to the left near the right screen edge and clamp inside the viewport. Side hysteresis prevents flicker at the flip threshold. For visual checks, `node tests/create-travel-review.cjs` creates temporary `/__travel-review.html` and `/__drag-review.html` pages against the production render and drag functions; remove both generated HTML files after reviewing them.
+
+Saved results use `mission_attempts`, keyed by student, date, paper, stage, and task. Initialization copies legacy `attempts` records without deleting them; repeat initialization does not overwrite newer records. Old Launches links include the paper ID to keep reviews separate.
+
+Run exam and migration regression checks with `node --test tests/exam-missions.test.cjs`.

@@ -12,6 +12,7 @@ export async function gradeAnswer(paper: Paper, qid: "q2" | "q3", answer: string
   if (!apiKey) return ungraded(qid, "GEMINI_API_KEY is not set, so this answer could not be graded.");
 
   const rubric = RUBRICS[qid];
+  const officialGrid = paper.marking?.[qid === "q2" ? "q2grid" : "q3grid"];
   const docs = paper.documents
     .map((d) => `${d.label} - ${d.source}\n${d.paragraphs.map((p) => p.map((s) => s.text).join(" ")).join("\n\n")}`)
     .join("\n\n=====\n\n");
@@ -23,7 +24,11 @@ Mark the student's answer out of ${rubric.max} using the level descriptors below
 Focus: ${rubric.focus}
 
 Level descriptors:
-${rubric.bands}
+${officialGrid ?? rubric.bands}
+
+Award each assessment aspect separately out of 5 and sum them. Q2 has three aspects (15 total); Q3 has five (25 total).
+Indicative content (accept other valid reasoned evaluations):
+${paper.marking?.[qid] ?? ""}
 
 Respond with JSON only, matching exactly:
 {"mark": <integer 0-${rubric.max}>, "level": "<e.g. Level 3>", "summary": "<2-3 sentence overall comment>", "strengths": ["..."], "improvements": ["... concrete, actionable ..."]}`;

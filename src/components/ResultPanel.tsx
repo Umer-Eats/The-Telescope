@@ -35,13 +35,15 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
         <div className="score-pips" role="img" aria-label={`Score: ${Math.round(result.score * 100)} percent`}>{Array.from({length:12},(_,i)=><i key={i} className={i < Math.round(Math.max(0,Math.min(1,result.score))*12) ? "filled" : ""} />)}</div>
       </div>
 
+      {paper.markSchemeUrl && <a className="btn" href={paper.markSchemeUrl} target="_blank" rel="noreferrer">Official mark scheme · 9239/01</a>}
+      {result.stage < 2 && <p className="hint">Selection practice based on the mark scheme. Essay questions also require analysis and evaluation; selecting a sentence alone is not a full exam answer.</p>}
       {result.boxes?.map((br) => {
         const box = task.boxes.find((b) => b.id === br.boxId);
         const mine = (answers[br.boxId] ?? []) as Pick[];
         return (
           <div key={br.boxId} className="result-box">
             <div className="box-title">{br.title}</div>
-            <div className="mine">
+            <div className="answer-comparison"><div className="mine"><h4>Your selections</h4>
               {br.picks.length === 0 && <div className="slot empty">Nothing selected</div>}
               {br.picks.map((p, i) => (
                 <div key={i} className={`slot ${p.correct ? (p.credit < 1 ? "part" : "ok") : "bad"}`}>
@@ -51,12 +53,12 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
                 </div>
               ))}
             </div>
-            {box && (
+            <div>{box && (
               <>
-                <KeyList paper={paper} list={box.key.filter((k) => !k.alt)} title="Correct answers" />
+                <KeyList paper={paper} list={box.key.filter((k) => !k.alt)} title={result.task === 1 ? "Supported examples · explain their impact" : "Mark scheme answers"} />
                 <KeyList paper={paper} list={box.key.filter((k) => k.alt)} title="Other acceptable answers" />
               </>
-            )}
+            )}</div></div>
           </div>
         );
       })}
@@ -66,7 +68,10 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
           <div className="box-title">
             {w.label} · {w.got}/{w.max}
           </div>
-          <div className="slot">{String(answers[w.id] ?? "")}</div>
+          <div className="answer-comparison"><div><h4>Your answer</h4><div className="slot">{String(answers[w.id] ?? "")}</div></div>
+          <div><h4>Mark scheme</h4>
+            {w.id === "q1a" || w.id === "q1b" ? <><p>Any {w.max} of: {paper.key[w.id].items.map(i => i.label).join("; ")}.</p><p>{w.id === "q1a" ? "Do not accept practical robots still being developed (carrying, flushing, tracking)." : "Do not accept legal responsibility or safety standards: these are not ethical issues in this mark scheme."}</p></> : <><p className="marking-criteria">{paper.marking?.[w.id as "q2" | "q3"]}</p><details><summary>Assessment criteria</summary><p className="marking-criteria">{paper.marking?.[w.id === "q2" ? "q2grid" : "q3grid"]}</p></details></>}
+          </div></div>
           {w.items && <div className="note">Matched: {w.matched?.length ? w.matched.join(", ") : "none"}</div>}
           {result.grades?.[w.id] && <GradeCard g={result.grades[w.id]} />}
         </div>
@@ -74,11 +79,11 @@ export function ResultPanel({ paper, result }: { paper: Paper; result: TaskResul
 
       {result.written && (
         <div className="result-box">
-          <div className="box-title">Model answers for this task</div>
+          <div className="box-title">Guided sentence examples for this task</div>
           {task.boxes.map((b) => (
             <div key={b.id}>
               <div className="box-prompt">{b.title}</div>
-              <KeyList paper={paper} list={b.key.filter((k) => !k.alt)} title="Correct answers" />
+              <KeyList paper={paper} list={b.key.filter((k) => !k.alt)} title={result.task === 1 ? "Supported examples · explain their impact" : "Mark scheme answers"} />
               <KeyList paper={paper} list={b.key.filter((k) => k.alt)} title="Other acceptable answers" />
             </div>
           ))}
@@ -93,7 +98,7 @@ function GradeCard({ g }: { g: NonNullable<TaskResult["grades"]>[string] }) {
   return (
     <div className="grade">
       <div className="grade-head">
-        Examiner mark: <strong>{g.mark}/{g.max}</strong> {g.level && <span>· {g.level}</span>}
+        AI practice mark: <strong>{g.mark}/{g.max}</strong> {g.level && <span>· {g.level}</span>}
       </div>
       <p>{g.summary}</p>
       {g.strengths.length > 0 && (

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { ResultPanel } from "@/components/ResultPanel";
@@ -13,6 +13,7 @@ import type { TaskResult } from "@/game/types";
 type Row = { paper_id: string; stage: number; task: number; score: number; stardust: number; answers: unknown; feedback: Partial<TaskResult> | null };
 export default function LaunchDetail() {
   const { date } = useParams<{ date: string }>();
+  const paperId = useSearchParams().get("paper");
   const { user, getToken, loading, login } = useAuth();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
@@ -21,12 +22,12 @@ export default function LaunchDetail() {
     let active = true;
     (async () => {
       const token = await getToken();
-      const r = await fetch(`/api/attempts?date=${encodeURIComponent(date)}`, { headers: { Authorization: `Bearer ${token}` } });
+      const r = await fetch(`/api/attempts?date=${encodeURIComponent(date)}${paperId ? `&paper=${encodeURIComponent(paperId)}` : ""}`, { headers: { Authorization: `Bearer ${token}` } });
       const j = await r.json();
       if (active) { setRows(j.attempts ?? []); setError(j.error ?? ""); }
     })().catch(() => { if (active) { setRows([]); setError("Could not retrieve this flight record."); } });
     return () => { active = false; };
-  }, [user, getToken, date]);
+  }, [user, getToken, date, paperId]);
   const paper = rows?.[0] ? getPaper(rows[0].paper_id) : undefined;
   return (
     <section className="page game-page">

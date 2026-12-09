@@ -6,7 +6,7 @@ import { useAuth } from "./AuthProvider";
 import { TelescopeLogo } from "./TelescopeLogo";
 
 const TABS = [
-  { href: "/todays-mission", label: "Today's Mission" },
+  { href: "/missions", label: "Missions" },
   { href: "/deepest-in-space", label: "Deepest in Space" },
   { href: "/old-launches", label: "Old Launches" },
   { href: "/field-guide", label: "Atlas" },

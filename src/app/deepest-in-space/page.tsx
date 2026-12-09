@@ -28,7 +28,7 @@ export default function DeepestInSpace() {
       <div className="game-window leaderboard-window">
         <WindowBar label="ALL-TIME STARDUST" detail={rows === null ? "SCANNING" : `${rows.length} EXPLORERS`} />
         {rows === null ? <GameEmptyState icon="signal" title="Scanning the cosmos" loading>Picking up explorer signals…</GameEmptyState> : rows.length === 0 ? (
-          <GameEmptyState icon="trophy" title={error ? "Signal interrupted" : "The first rank is yours to claim"} actions={<Link href="/todays-mission" className="btn btn-primary">Launch a mission <PixelIcon name="arrow"/></Link>}>
+          <GameEmptyState icon="trophy" title={error ? "Signal interrupted" : "The first rank is yours to claim"} actions={<Link href="/missions" className="btn btn-primary">Launch a mission <PixelIcon name="arrow"/></Link>}>
             {error ? "The rankings are temporarily out of range. Your next mission is ready." : "No explorers on the board yet. Finish a mission while logged in to start collecting Stardust."}
           </GameEmptyState>
         ) : (

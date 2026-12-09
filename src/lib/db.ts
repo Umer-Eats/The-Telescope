@@ -37,6 +37,18 @@ export async function db(): Promise<Client> {
            created_at TEXT NOT NULL DEFAULT (datetime('now')),
            UNIQUE (uid, launch_date, stage, task)
          )`,
+        // Preserve the legacy table while copying its records into paper-specific storage.
+        `CREATE TABLE IF NOT EXISTS mission_attempts (
+           id INTEGER PRIMARY KEY AUTOINCREMENT,
+           uid TEXT NOT NULL, launch_date TEXT NOT NULL, paper_id TEXT NOT NULL,
+           stage INTEGER NOT NULL, task INTEGER NOT NULL, score REAL NOT NULL,
+           stardust INTEGER NOT NULL, answers TEXT NOT NULL, feedback TEXT,
+           created_at TEXT NOT NULL DEFAULT (datetime('now')),
+           UNIQUE (uid, launch_date, paper_id, stage, task)
+         )`,
+        `INSERT OR IGNORE INTO mission_attempts (uid, launch_date, paper_id, stage, task, score, stardust, answers, feedback, created_at)
+         SELECT uid, launch_date, paper_id, stage, task, score, stardust, answers, feedback, created_at FROM attempts`,
+        `CREATE INDEX IF NOT EXISTS idx_mission_attempts_uid ON mission_attempts (uid, launch_date, paper_id)`,
         `CREATE INDEX IF NOT EXISTS idx_users_stardust ON users (total_stardust DESC)`,
         `CREATE INDEX IF NOT EXISTS idx_attempts_uid ON attempts (uid, launch_date)`,
       ],

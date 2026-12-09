@@ -34,7 +34,7 @@ export function FieldGuide() {
           </article>
         ))}
       </div>
-      <footer className="atlas-footer"><Link className="back" href="/">← Back to the observatory</Link><Link className="btn" href="/todays-mission">Launch today’s mission <PixelIcon name="arrow"/></Link></footer>
+      <footer className="atlas-footer"><Link className="back" href="/">← Back to the observatory</Link><Link className="btn" href="/missions">Browse missions <PixelIcon name="arrow"/></Link></footer>
     </section>
   );
 }

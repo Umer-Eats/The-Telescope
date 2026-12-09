@@ -14,12 +14,14 @@ export async function GET(req: Request) {
   if (!me) return Response.json({ error: "Please log in." }, { status: 401 });
   try {
     const c = await db();
-    const date = new URL(req.url).searchParams.get("date");
+    const params = new URL(req.url).searchParams;
+    const date = params.get("date");
+    const paperId = params.get("paper");
     if (date) {
       if (!DATE_RE.test(date)) return Response.json({ error: "Bad date." }, { status: 400 });
       const r = await c.execute({
-        sql: "SELECT paper_id, stage, task, score, stardust, answers, feedback FROM attempts WHERE uid = ? AND launch_date = ? ORDER BY stage, task",
-        args: [me.uid, date],
+        sql: `SELECT paper_id, stage, task, score, stardust, answers, feedback FROM mission_attempts WHERE uid = ? AND launch_date = ?${paperId ? " AND paper_id = ?" : ""} ORDER BY paper_id, stage, task`,
+        args: paperId ? [me.uid, date, paperId] : [me.uid, date],
       });
       return Response.json({
         attempts: r.rows.map((x) => ({
@@ -34,7 +36,7 @@ export async function GET(req: Request) {
       });
     }
     const r = await c.execute({
-      sql: "SELECT launch_date, paper_id, SUM(stardust) AS stardust, COUNT(*) AS tasks FROM attempts WHERE uid = ? GROUP BY launch_date, paper_id ORDER BY launch_date DESC",
+      sql: "SELECT launch_date, paper_id, SUM(stardust) AS stardust, COUNT(*) AS tasks FROM mission_attempts WHERE uid = ? GROUP BY launch_date, paper_id ORDER BY launch_date DESC",
       args: [me.uid],
     });
     return Response.json({
@@ -84,14 +86,14 @@ export async function POST(req: Request) {
           args: [me.uid, me.name],
         },
         {
-          sql: `INSERT INTO attempts (uid, launch_date, paper_id, stage, task, score, stardust, answers, feedback)
+          sql: `INSERT INTO mission_attempts (uid, launch_date, paper_id, stage, task, score, stardust, answers, feedback)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(uid, launch_date, stage, task) DO UPDATE SET
+                ON CONFLICT(uid, launch_date, paper_id, stage, task) DO UPDATE SET
                   score = excluded.score, stardust = excluded.stardust, answers = excluded.answers, feedback = excluded.feedback`,
           args: [me.uid, launchDate, paperId, stage, task, score, stardust, answers, feedback],
         },
         {
-          sql: "UPDATE users SET total_stardust = (SELECT COALESCE(SUM(stardust), 0) FROM attempts WHERE uid = ?) WHERE uid = ?",
+          sql: "UPDATE users SET total_stardust = (SELECT COALESCE(SUM(stardust), 0) FROM mission_attempts WHERE uid = ?) WHERE uid = ?",
           args: [me.uid, me.uid],
         },
       ],

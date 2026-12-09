@@ -26,6 +26,11 @@ export type Paper = {
   id: string;
   title: string;
   theme: string;
+  exam?: string;
+  marking?: { q2: string; q3: string; q2grid: string; q3grid: string };
+  markSchemeUrl?: string;
+  questionPaperUrl?: string;
+  documentsUrl?: string;
   intro: string;
   documents: Doc[];
   questions: {
