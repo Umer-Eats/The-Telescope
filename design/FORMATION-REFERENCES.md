@@ -1,6 +1,6 @@
 # Reference-based pixel artwork
 
-50 distinct named objects: 30 in the Milky Way, 5 in Andromeda and 15 in the Large Magellanic Cloud. Each is mapped to a unique cell in six newly generated PNG atlases in `public/art/formations-natural-1.png` through `formations-natural-6.png`. Full built-in ImageGen prompts are saved in `formation-prompts.json`. No generic sprite recoloring is used.
+77 distinct illustrated entries across eleven real galaxy hosts. The original 50 entries occupy atlases 1–6; 27 additional entries occupy atlases 7–9. All use original built-in ImageGen artwork with transparency, 3×3 cell layouts, optical color cues, detailed pixel clusters and dithering. The fourth original atlas was used as the style reference for the expansion. Prompts are saved in `formation-prompts.json` and `expanded-formation-prompts.json`. No generic sprite recoloring or procedural replacement art is used. The existing live material renderer animates all entries. Exoplanet surfaces are artist concepts; M51-ULS-1b is an unconfirmed candidate. The Centaurus A jet illustrates a high-energy structure.
 
 ## Color interpretation
 
@@ -68,3 +68,35 @@ The Milky Way hero is an exterior artist reconstruction, explicitly labeled in t
 The six source atlases now act as texture/material inputs to live shader animation, rather than being moved as whole images. The shader varies by formation kind and object identity; visible shapes and source colors remain grounded in the catalog above. A grainier 96px render surface and limited-color dithering give a less polished pixel-game finish. Animation speeds are illustrative and time-compressed.
 
 The foreground Webb-inspired observatory is generated in code from scratch in `src/engine/webb-model.ts`, with 18 gold mirror segments, five shield layers and an optical axis directed up-left toward the central art. Structural reference: [NASA Webb spacecraft diagram](https://science.nasa.gov/asset/webb/webb-telescope-spacecraft-diagram/).
+
+## Additional galaxy objects and regions
+
+| Object / region | Host | Reference |
+|---|---|---|
+| Triangulum Galaxy (M33) | triangulum | [Source](https://esahubble.org/news/heic1901/) |
+| NGC 604 | triangulum | [Source](https://esahubble.org/news/heic1901/) |
+| NGC 595 | triangulum | [Source](https://esahubble.org/news/heic1901/) |
+| Small Magellanic Cloud | smc | [Source](https://science.nasa.gov/asset/hubble/infant-stars-in-the-small-magellanic-cloud/) |
+| NGC 346 | smc | [Source](https://science.nasa.gov/asset/hubble/infant-stars-in-the-small-magellanic-cloud/) |
+| NGC 602 | smc | [Source](https://science.nasa.gov/asset/hubble/star-cluster-ngc-602/) |
+| Whirlpool Galaxy (M51) | whirlpool | [Source](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/) |
+| M51 central region | whirlpool | [Source](https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/) |
+| M51 spiral-arm star fields | whirlpool | [Source](https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/) |
+| Pinwheel Galaxy (M101) | pinwheel | [Source](https://iopscience.iop.org/article/10.1086/426538/pdf) |
+| NGC 5461 | pinwheel | [Source](https://iopscience.iop.org/article/10.1086/426538/pdf) |
+| NGC 5471 | pinwheel | [Source](https://iopscience.iop.org/article/10.1086/426538/pdf) |
+| Bode's Galaxy (M81) | bodes | [Source](https://science.nasa.gov/asset/hubble/detailed-images-of-spiral-galaxy-m81/) |
+| M81 bulge and nucleus | bodes | [Source](https://science.nasa.gov/asset/hubble/detailed-images-of-spiral-galaxy-m81/) |
+| M81 star-forming arms | bodes | [Source](https://science.nasa.gov/asset/hubble/detailed-images-of-spiral-galaxy-m81/) |
+| Cigar Galaxy (M82) | cigar | [Source](https://science.nasa.gov/missions/webb/nasas-webb-pinpoints-millions-of-stars-within-cigar-galaxy/) |
+| M82 starburst core | cigar | [Source](https://science.nasa.gov/missions/xrism/nasa-jaxas-xrism-telescope-clocks-hot-wind-of-galaxy-m82/) |
+| M82 galactic wind | cigar | [Source](https://science.nasa.gov/missions/xrism/nasa-jaxas-xrism-telescope-clocks-hot-wind-of-galaxy-m82/) |
+| Sombrero Galaxy (M104) | sombrero | [Source](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/) |
+| M104 dust ring | sombrero | [Source](https://science.nasa.gov/asset/hubble/sombrero-galaxy/) |
+| M104 central bulge | sombrero | [Source](https://science.nasa.gov/asset/hubble/sombrero-galaxy/) |
+| Centaurus A (NGC 5128) | centaurus-a | [Source](https://www.chandra.cfa.harvard.edu/photo/2023/cena/index.html) |
+| Centaurus A dust lane | centaurus-a | [Source](https://www.chandra.cfa.harvard.edu/photo/2023/cena/index.html) |
+| Centaurus A jet | centaurus-a | [Source](https://www.chandra.cfa.harvard.edu/photo/2023/cena/index.html) |
+| Proxima Centauri b | milky-way | [Source](https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/) |
+| M51-ULS-1b (unconfirmed candidate) | whirlpool | [Source](https://science.nasa.gov/universe/exoplanets/exoplanet-discoveries/first-evidence-of-a-planet-identified-beyond-our-galaxy/) |
+| M104 globular-cluster halo | sombrero | [Source](https://science.nasa.gov/wp-content/uploads/2023/07/hubble-litho-m104-sombrero-galaxy.pdf) |

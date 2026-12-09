@@ -17,11 +17,42 @@ function load(file) {
 const { pastPapers } = load('src/content/papers/past-papers.ts');
 const { buildTasks } = load('src/game/tasks.ts');
 const { scoreBox, boxReady, keywordScore } = load('src/game/score.ts');
+const { GALAXIES, MISSION_GALAXIES, missionGalaxy } = load('src/game/galaxies.ts');
 
-test('five distinct complete current-syllabus packs cover 2023 through 2025', () => {
-  assert.equal(pastPapers.length, 5);
-  assert.equal(new Set(pastPapers.map(p => p.id)).size, 5);
-  assert.equal(new Set(pastPapers.map(p => p.theme)).size, 5);
+test('every mission has a distinct stable galaxy and all waypoints belong to that host', () => {
+  const ids = ['robots-healthcare-2013', ...pastPapers.map(p => p.id)];
+  assert.equal(ids.length, 11);
+  assert.equal(GALAXIES.length, 11);
+  const hosts = ids.map(id => missionGalaxy(id));
+  assert.equal(new Set(hosts.map(g => g.id)).size, ids.length);
+  for (const id of ids.reverse()) {
+    const host = missionGalaxy(id);
+    assert.equal(host.id, MISSION_GALAXIES[id]);
+    assert.equal(host.tasks.length, 3);
+    for (const f of [...host.tasks,...host.ambient]) assert.equal(f.galaxyId, host.id);
+  }
+  assert.throws(() => missionGalaxy('unassigned-paper'), /explicit galaxy assignment/);
+});
+
+test('planet additions retain correct hosts and distinguish a confirmed planet from a candidate', () => {
+  const { FORMATIONS } = load('src/game/galaxies.ts');
+  const proxima = FORMATIONS.find(f => f.id === 'proxima-b');
+  const candidate = FORMATIONS.find(f => f.id === 'm51-uls-1b');
+  assert.equal(proxima.galaxyId, 'milky-way');
+  assert.equal(candidate.galaxyId, 'whirlpool');
+  assert.equal(candidate.kind, 'planet-candidate');
+  assert.match(candidate.name, /unconfirmed candidate/);
+  for (const f of [proxima,candidate]) {
+    assert.equal(f.colorBasis, 'artist-concept');
+    assert.match(f.colorNote, /not been directly imaged/);
+  }
+  assert.ok(missionGalaxy('9239-s25-13').ambient.some(f => f.id === candidate.id));
+});
+
+test('ten distinct complete current-syllabus packs cover 2023 through 2025', () => {
+  assert.equal(pastPapers.length, 10);
+  assert.equal(new Set(pastPapers.map(p => p.id)).size, 10);
+  assert.equal(new Set(pastPapers.map(p => p.theme)).size, 10);
   for (const paper of pastPapers) {
     assert.equal(paper.q1Marks.q1a + paper.q1Marks.q1b, 5);
     for (const field of ['documentsUrl', 'questionPaperUrl', 'markSchemeUrl']) {

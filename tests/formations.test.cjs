@@ -6,14 +6,14 @@ const ts=require('typescript');
 const sharp=require('sharp');
 const formations=require('../src/game/formations.json');
 
-test('exactly 50 individually illustrated formations have unique identities and atlas cells',()=>{
-  assert.equal(formations.length,50);
-  assert.equal(new Set(formations.map(f=>f.id)).size,50);
-  assert.equal(new Set(formations.map(f=>`${f.sprite.sheet}:${f.sprite.slot}`)).size,50);
-  assert.deepEqual(formations.reduce((groups,f)=>(groups[f.galaxyId]=(groups[f.galaxyId]||0)+1,groups),{}),{'milky-way':30,andromeda:5,lmc:15});
+test('77 individually illustrated formations have unique identities and atlas cells',()=>{
+  assert.equal(formations.length,77);
+  assert.equal(new Set(formations.map(f=>f.id)).size,77);
+  assert.equal(new Set(formations.map(f=>`${f.sprite.sheet}:${f.sprite.slot}`)).size,77);
+  assert.deepEqual(formations.reduce((groups,f)=>(groups[f.galaxyId]=(groups[f.galaxyId]||0)+1,groups),{}),{'milky-way':31,andromeda:5,lmc:15,triangulum:3,smc:3,whirlpool:4,pinwheel:3,bodes:3,cigar:3,sombrero:4,'centaurus-a':3});
   for(const f of formations){assert.match(f.sourceUrl,/^https:\/\//);assert.ok(f.blurb&&f.colorNote);}
 });
-test('mission scenes contain only objects belonging to their host galaxy and expose all 50',()=>{
+test('mission scenes contain only objects belonging to their host galaxy and expose all 77',()=>{
   const output=ts.transpileModule(fs.readFileSync('src/game/galaxies.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText;
   const context={exports:{},require:()=>formations};vm.runInNewContext(output,context);
   const seen=new Set();
@@ -21,7 +21,7 @@ test('mission scenes contain only objects belonging to their host galaxy and exp
     assert.equal(galaxy.tasks.length,3);
     for(const f of [...galaxy.tasks,...galaxy.ambient]){assert.equal(f.galaxyId,galaxy.id);assert.equal(seen.has(f.id),false);seen.add(f.id);}
   }
-  assert.equal(seen.size,50);
+  assert.equal(seen.size,77);
   assert.equal(formations.find(f=>f.id==='47-tuc').galaxyId,'milky-way');
   assert.equal(formations.find(f=>f.id==='ngc-206').galaxyId,'andromeda');
   assert.equal(formations.find(f=>f.id==='tarantula').galaxyId,'lmc');

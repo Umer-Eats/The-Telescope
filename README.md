@@ -3,9 +3,9 @@
 A space-themed study game for the **AICE Global Perspectives** written exam (Paper 1 style). Students fly a pixel-art
 spaceship through real galaxies while working through the exam's source-based questions in three escalating stages.
 
-- **Galaxy 1 – Milky Way:** drag pre-highlighted sentences into answer boxes.
-- **Galaxy 2 – Andromeda Galaxy:** highlight the answers yourself.
-- **Galaxy 3 – Large Magellanic Cloud:** type answers from scratch; Questions 2 and 3 are marked by Gemini against a mark-scheme rubric.
+- **Stage 1:** drag pre-highlighted sentences into answer boxes.
+- **Stage 2:** highlight the answers yourself.
+- **Stage 3:** type answers from scratch; Questions 2 and 3 are marked by Gemini against a mark-scheme rubric.
 
 Routes: **Home** (`/`, the observatory landing page) · **Missions** (`/missions`, paper selection; `/missions/[id]`, the selected game) · **Deepest in Space** (all-time Stardust ranking) · **Old Launches** (saved results, answers and keys) · **Atlas** (`/field-guide`, 50 real objects grouped by host galaxy).
 
@@ -31,7 +31,7 @@ used; without a Gemini key, Stage 3 essays show "ungraded".
 | `NEXT_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_APP_ID` | Firebase web login (client) |
 | `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` | Server-side verification of login tokens |
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Database (blank = local SQLite file) |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Stage 3 grading (default model `gemini-2.5-flash`) |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Stage 3 grading (default model `gemini-3.5-flash-lite`) |
 
 Setup notes:
 
@@ -61,7 +61,7 @@ db/schema.sql           database schema reference
 
 ## How it works
 
-- **Mission selection:** `/missions` lists `PAPERS` from `src/content/index.ts`, with two reserved slots. Each paper opens at `/missions/[id]`. The old `/todays-mission` route redirects to the catalogue.
+- **Mission selection:** `/missions` lists eleven playable papers from `PAPERS` in `src/content/index.ts`, with question paper, documents and mark scheme links. Each paper opens at `/missions/[id]`. The old `/todays-mission` route redirects to the catalogue.
 - **Difficulty:** `src/lib/difficulty.ts` scores reading grade, long-word ratio and the density of figures to weigh, on a
   1–5 scale (Cadet → Admiral). Level 1 is the standard AICE level; it is never easier than that.
 - **Scoring:** each task is scored 0–1 from fixed answer keys (galaxies 1–2) or keywords/Gemini (galaxy 3). Stardust =
@@ -80,7 +80,9 @@ Copy `src/content/papers/robots-in-healthcare.ts`, then:
    box), Q2 strong/weak evidence, and Q3 argument sentences. Mark extra acceptable answers with `alt: true`; they appear as
    "Other acceptable answers".
 3. Add the exam label, source PDF paths, and paper-specific `marking` guidance and assessment grids. Put the PDFs under `public/papers/`.
-4. Add it to `PAPERS` in `src/content/index.ts` and replace a reserved catalogue slot when ready. Verify document restrictions, answer exclusions, and required selections in `buildTasks`.
+4. Add it to `PAPERS` in `src/content/index.ts`. Set `q1Marks` if Question 1 uses a different split from the default 2/3, and add paper-specific `q1Guidance`. Verify document restrictions, answer exclusions, and required selections in `buildTasks`.
+
+The first five PapaCambridge missions cover youth justice, universal healthcare and international aid (May/June 2023), tourism (October/November 2024), and lithium extraction (May/June 2025). All have complete inserts, matching question papers and mark schemes under `public/papers/`. Sources and selection notes are recorded in [public/papers/SOURCES.md](public/papers/SOURCES.md). These papers use the current 45-mark format; Question 1's 3/2 or 2/3 mark split follows each original paper. Run content and scoring checks with `node --test tests/past-papers.test.cjs`.
 
 ## Grading rubric
 
@@ -102,7 +104,7 @@ Run persistence checks with `node --test tests/mission-progress.test.cjs`.
 
 ## Natural-color field atlas
 
-The field atlas at `/field-guide` contains 50 distinct illustrated objects: 30 in the Milky Way, 5 in Andromeda and 15 in the Large Magellanic Cloud. Mission waypoints and ambient objects use this same host-scoped catalog, so unrelated galaxies do not share formations. Every object has a unique artwork cell, description, color-basis note and astronomy reference.
+The field atlas at `/field-guide` contains 77 illustrated entries across eleven real galaxies: 31 in the Milky Way, 5 in Andromeda, 15 in the Large Magellanic Cloud, 4 each in Whirlpool and Sombrero, and 3 each in Triangulum, the Small Magellanic Cloud, Pinwheel, Bode’s Galaxy, Cigar and Centaurus A. Entries include objects, regions and one explicitly unconfirmed planetary candidate, M51-ULS-1b. Proxima Centauri b is a confirmed Milky Way exoplanet; both planetary additions use artist concepts with unknown surface appearance clearly noted. Mission waypoints and ambient objects use this same host-scoped catalog, so unrelated galaxies do not share formations. Every object has a unique artwork cell, description, color-basis note and astronomy reference.
 
 Planetary colors approximate reflected sunlight. Deep-space illustrations interpret optical emission and starlight; they are not calibrated photographs or naked-eye views. The home galaxy is labeled as an artist reconstruction. Full references and generation prompts are in `design/FORMATION-REFERENCES.md` and `design/formation-prompts.json`.
 
@@ -110,7 +112,7 @@ Run all catalog, sprite and guest-save checks with `node --test tests/*.test.cjs
 
 ## Live pixel animation
 
-All 50 formation entries now use a shared live material renderer. Planet surfaces rotate, gas bands and Earth clouds have separate currents, ring glints move, cluster stars scintillate, nebula gas and dust deform internally, comet tails stream, and supernova knots brighten along expanding fronts. The home galaxy uses a 48-second rigid disk rotation sampled from immutable source coordinates, preventing cumulative winding or thinning during long sessions. The existing astronomy artwork supplies texture and morphology; it is no longer displayed as a floating static image.
+All 77 formation entries use a shared live material renderer. Planet surfaces rotate, gas bands and Earth clouds have separate currents, ring glints move, cluster stars scintillate, nebula gas and dust deform internally, comet tails stream, and supernova knots brighten along expanding fronts. The home galaxy uses a 48-second rigid disk rotation sampled from immutable source coordinates, preventing cumulative winding or thinning during long sessions. The existing astronomy artwork supplies texture and morphology; it is no longer displayed as a floating static image.
 
 The renderer shares one WebGL context and one 24fps animation clock, caches same-object frames, and pauses offscreen cards and hidden pages. A 96px sprite surface, color quantization and dither add a slightly grainier game-art finish. Reduced-motion settings freeze the animation. If WebGL is unavailable, the original artwork remains visible as a static fallback.
 
@@ -137,3 +139,11 @@ Sentence previews flip to the left near the right screen edge and clamp inside t
 Saved results use `mission_attempts`, keyed by student, date, paper, stage, and task. Initialization copies legacy `attempts` records without deleting them; repeat initialization does not overwrite newer records. Old Launches links include the paper ID to keep reviews separate.
 
 Run exam and migration regression checks with `node --test tests/exam-missions.test.cjs`.
+
+## Mission galaxies and second paper expansion
+
+Five more complete PapaCambridge packs add population and migration (February/March 2023), hosting the Olympics (October/November 2023), the global coffee trade (February/March 2024), trophy hunting (February/March 2025), and climate activism (October/November 2025). The catalogue now has ten past papers plus the original specimen mission.
+
+Every mission has a unique, explicit galaxy assignment in `MISSION_GALAXIES` in `src/game/galaxies.ts`. Catalogue order does not affect it. The catalogue card, active game, stage transitions and debrief use `missionGalaxy(paper.id)`. All three learning stages explore the assigned host; the three landmarks are revisited with increasing independence. Objects from other hosts are never relabeled or borrowed.
+
+The 27 new artwork cells use the same built-in ImageGen technique as the original set: transparent 3×3 atlases, detailed pixel clusters, stepped silhouettes, natural optical colors and dithering. The original fourth atlas was supplied as a style reference. Prompts are preserved in `design/expanded-formation-prompts.json`; assets are `public/art/formations-natural-7.png` through `formations-natural-9.png`. The existing shared animated-material pipeline remains in use. `scripts/build-expanded-catalog.py` registers metadata only and never repaints the generated images.

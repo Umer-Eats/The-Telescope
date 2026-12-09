@@ -25,6 +25,13 @@ test('Boost and Hyper Jump render valid geometry even at early and final frames'
  for(const kind of ['boost','hyper'])for(const p of [-.02,0,.25,.5,.75,1,1.1])drawTravelFrame(ctx,p,kind,432,272);
  assert.equal(arcs,2*7*36);
 });
+test('travel streaks use neutral starlight and flyby objects grow as they approach',()=>{
+ const {drawTravelFrame,drawTravelBodies}=moduleFor('src/engine/travel-renderer.ts');const colors=[],draws=[];
+ const ctx=new Proxy({drawImage(...args){draws.push(args);}}, {get:(target,key)=>key in target?target[key]:()=>{},set:(target,key,value)=>{if(key==='strokeStyle')colors.push(value);target[key]=value;return true;}});
+ drawTravelFrame(ctx,.5,'hyper',432,272);
+ assert.ok(colors.length>100);for(const color of colors){const rgb=color.match(/^rgba\((\d+),(\d+),(\d+),/);assert.ok(rgb);const values=rgb.slice(1).map(Number);assert.ok(Math.max(...values)-Math.min(...values)<=20);}
+ drawTravelBodies(ctx,[{}],.2,'boost',432,272);const small=draws[0][3];draws.length=0;drawTravelBodies(ctx,[{}],.5,'boost',432,272);assert.ok(draws[0][3]>small);draws.length=0;drawTravelBodies(ctx,[{}],1,'boost',432,272);assert.equal(draws.length,0);
+});
 test('sentence previews flip left near the right edge and stay inside all edges',()=>{
  const right=dragPreviewPosition(1100,300,380,130,1280,720);assert.equal(right.side,'left');assert.ok(right.x+380<1100);
  for(const [w,h] of [[1280,720],[390,844]])for(const x of [0,20,w/2,w-1])for(const y of [0,h/2,h-1]){const pw=Math.min(380,w-24),p=dragPreviewPosition(x,y,pw,180,w,h);assert.ok(p.x>=12&&p.y>=12&&p.x+pw<=w-12&&p.y+180<=h-12);}

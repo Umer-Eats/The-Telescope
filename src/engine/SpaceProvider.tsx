@@ -3,16 +3,17 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Formation, Galaxy } from "@/game/galaxies";
 import { SpaceEngine, type Mode } from "./space";
-import { TravelEffect,type TravelEvent } from "@/components/TravelEffect";
+import { TravelEffect,type TravelEvent,type BoostReward } from "@/components/TravelEffect";
 
 type SpaceApi = {
   setMode: (m: Mode) => void;
   boost: (ms?: number) => void;
+  boostReward: (reward:BoostReward) => void;
   setGalaxy: (g: Galaxy) => void;
   spawn: (f: Formation, big?: boolean) => void;
 };
 
-const Ctx = createContext<SpaceApi>({ setMode() {}, boost() {}, setGalaxy() {}, spawn() {} });
+const Ctx = createContext<SpaceApi>({ setMode() {}, boost() {}, boostReward() {}, setGalaxy() {}, spawn() {} });
 export const useSpace = () => useContext(Ctx);
 
 /** Renders the pixel-art space background behind the whole app and exposes controls to the game. */
@@ -42,7 +43,7 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setMode = useCallback((m: Mode) => {
-    if(m==='hyper')setTravel({id:++travelId.current,kind:'hyper',duration:4200});
+    if(m==='hyper')setTravel({id:++travelId.current,kind:'hyper',duration:4200,formations:desiredGalaxy.current?[...desiredGalaxy.current.tasks,...desiredGalaxy.current.ambient].slice(0,5):[]});
     if(m==='idle')setTravel(null);
     desiredMode.current = m;
     if (m === "idle") { desiredGalaxy.current = null; queuedSpawn.current = null; }
@@ -53,7 +54,8 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
   const api = useMemo<SpaceApi>(
     () => ({
       setMode,
-      boost: (ms=1900) => {engine.current?.boost(ms);setTravel({id:++travelId.current,kind:'boost',duration:ms});},
+      boost: (ms=1900) => {engine.current?.boost(ms);setTravel({id:++travelId.current,kind:'boost',duration:ms,formations:desiredGalaxy.current?.tasks});},
+      boostReward: reward => {engine.current?.boost(2800);setTravel({id:++travelId.current,kind:'boost',duration:2800,reward,formations:desiredGalaxy.current?.tasks});},
       setGalaxy: (g) => { desiredGalaxy.current = g; engine.current?.setGalaxy(g); },
       spawn: (f, big) => { queuedSpawn.current = { formation: f, big }; engine.current?.spawn(f, big); },
     }),

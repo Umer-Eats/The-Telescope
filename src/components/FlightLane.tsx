@@ -48,7 +48,7 @@ export function FlightLane({ galaxy, stage, task, progress, completed, stardust,
   }, []);
   useEffect(() => { redraw.current?.(); }, [stage,progress]);
   return <div className={`lane flight-map ${hyper ? "lane-hyper" : ""}`}>
-    <div className="lane-head"><span className="lane-galaxy"><small>Galaxy {stage+1}/3</small>{galaxy.name}</span><span className="lane-stardust"><PixelIcon name="star"/>{stardust}</span><button className="btn btn-small" onClick={onExit}>Exit</button></div>
+    <div className="lane-head"><span className="lane-galaxy"><small>Stage {stage+1}/3</small>{galaxy.name}</span><span className="lane-stardust"><PixelIcon name="star"/>{stardust}</span><button className="btn btn-small" onClick={onExit}>Exit</button></div>
     <div className="lane-track" ref={track} role="progressbar" aria-label={`Expedition through ${galaxy.name}`} aria-valuemin={0} aria-valuemax={3} aria-valuenow={completed} aria-valuetext={`${completed} of 3 formations explored. Next: ${galaxy.tasks[task].name}`}>
       <LaneAtmosphere/>
       <div className="lane-scenery" aria-hidden="true">{scenery.map(f=><div className="lane-distant" key={f.formation.id} style={{left:`${f.x}%`,top:`${f.y}%`,animationDelay:`${f.delay}s`}}><PixelSprite formation={f.formation} size={f.size} motionRate={1.8}/></div>)}</div>

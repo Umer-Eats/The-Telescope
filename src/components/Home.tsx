@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import type { Paper } from "@/game/types";
 import type { Difficulty } from "@/lib/difficulty";
+import { FORMATIONS } from "@/game/galaxies";
 import { useSpace } from "@/engine/SpaceProvider";
 
 import { GalaxyArt } from "./GalaxyArt";
@@ -27,7 +28,7 @@ export function Home({ date, paper, difficulty }: { date: string; paper: Paper; 
         </div>
       </div>
       <Telescope />
-      <footer className="observatory-footer"><span>RA 17h 45m <span className="footer-location"> / DEC −29° 00′</span></span><Link href="/field-guide" className="footer-location atlas-home-link">EXPLORE 50 REAL OBJECTS <PixelIcon name="arrow"/></Link></footer>
+      <footer className="observatory-footer"><span>RA 17h 45m <span className="footer-location"> / DEC −29° 00′</span></span><Link href="/field-guide" className="footer-location atlas-home-link">EXPLORE {FORMATIONS.length} ATLAS ENTRIES <PixelIcon name="arrow"/></Link></footer>
     </section>
   );
 }

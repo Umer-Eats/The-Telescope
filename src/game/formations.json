@@ -748,5 +748,410 @@
       "sheet": 6,
       "slot": 4
     }
+  },
+  {
+    "id": "m33",
+    "name": "Triangulum Galaxy (M33)",
+    "galaxyId": "triangulum",
+    "kind": "galaxy",
+    "blurb": "A nearby spiral galaxy with many regions where young stars illuminate gas.",
+    "appearance": "spiral",
+    "sourceUrl": "https://esahubble.org/news/heic1901/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 0
+    }
+  },
+  {
+    "id": "ngc-604",
+    "name": "NGC 604",
+    "galaxyId": "triangulum",
+    "kind": "nebula",
+    "blurb": "A giant star-forming nebula within the Triangulum Galaxy.",
+    "appearance": "cavity",
+    "sourceUrl": "https://esahubble.org/news/heic1901/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 1
+    }
+  },
+  {
+    "id": "ngc-595",
+    "name": "NGC 595",
+    "galaxyId": "triangulum",
+    "kind": "nebula",
+    "blurb": "A diffuse star-forming nebula in the Triangulum Galaxy.",
+    "appearance": "cloud",
+    "sourceUrl": "https://esahubble.org/news/heic1901/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 2
+    }
+  },
+  {
+    "id": "smc-wide",
+    "name": "Small Magellanic Cloud",
+    "galaxyId": "smc",
+    "kind": "galaxy",
+    "blurb": "An irregular satellite galaxy of the Milky Way with scattered stellar nurseries.",
+    "appearance": "irregular",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/infant-stars-in-the-small-magellanic-cloud/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 3
+    }
+  },
+  {
+    "id": "ngc-346",
+    "name": "NGC 346",
+    "galaxyId": "smc",
+    "kind": "nebula",
+    "blurb": "A young stellar nursery surrounded by gas in the Small Magellanic Cloud.",
+    "appearance": "arc",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/infant-stars-in-the-small-magellanic-cloud/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 4
+    }
+  },
+  {
+    "id": "ngc-602",
+    "name": "NGC 602",
+    "galaxyId": "smc",
+    "kind": "nebula",
+    "blurb": "A young star cluster and surrounding gas in the outskirts of the Small Magellanic Cloud.",
+    "appearance": "cavity",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/star-cluster-ngc-602/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 5
+    }
+  },
+  {
+    "id": "m51",
+    "name": "Whirlpool Galaxy (M51)",
+    "galaxyId": "whirlpool",
+    "kind": "galaxy",
+    "blurb": "NGC 5194 has conspicuous spiral arms rich in young stars and glowing gas.",
+    "appearance": "spiral",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 6
+    }
+  },
+  {
+    "id": "m51-core",
+    "name": "M51 central region",
+    "galaxyId": "whirlpool",
+    "kind": "cluster",
+    "blurb": "Older stars create the bright central region of the Whirlpool Galaxy.",
+    "appearance": "core",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 7
+    }
+  },
+  {
+    "id": "m51-arms",
+    "name": "M51 spiral-arm star fields",
+    "galaxyId": "whirlpool",
+    "kind": "galaxy",
+    "blurb": "Young star groups and gas trace the sweeping spiral arms of M51.",
+    "appearance": "arms",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 7,
+      "slot": 8
+    }
+  },
+  {
+    "id": "m101",
+    "name": "Pinwheel Galaxy (M101)",
+    "galaxyId": "pinwheel",
+    "kind": "galaxy",
+    "blurb": "A face-on spiral galaxy whose arms contain large ionised-gas regions.",
+    "appearance": "spiral",
+    "sourceUrl": "https://iopscience.iop.org/article/10.1086/426538/pdf",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 0
+    }
+  },
+  {
+    "id": "ngc-5461",
+    "name": "NGC 5461",
+    "galaxyId": "pinwheel",
+    "kind": "nebula",
+    "blurb": "A giant ionised-hydrogen region belonging to the Pinwheel Galaxy.",
+    "appearance": "cloud",
+    "sourceUrl": "https://iopscience.iop.org/article/10.1086/426538/pdf",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 1
+    }
+  },
+  {
+    "id": "ngc-5471",
+    "name": "NGC 5471",
+    "galaxyId": "pinwheel",
+    "kind": "nebula",
+    "blurb": "A bright complex of star formation in the outer part of M101.",
+    "appearance": "knots",
+    "sourceUrl": "https://iopscience.iop.org/article/10.1086/426538/pdf",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 2
+    }
+  },
+  {
+    "id": "m81",
+    "name": "Bode's Galaxy (M81)",
+    "galaxyId": "bodes",
+    "kind": "galaxy",
+    "blurb": "A spiral galaxy with a bright central bulge and distinct arms.",
+    "appearance": "spiral",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/detailed-images-of-spiral-galaxy-m81/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 3
+    }
+  },
+  {
+    "id": "m81-core",
+    "name": "M81 bulge and nucleus",
+    "galaxyId": "bodes",
+    "kind": "cluster",
+    "blurb": "A concentration of stars surrounds the nucleus of M81, threaded by fine dust lanes.",
+    "appearance": "core",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/detailed-images-of-spiral-galaxy-m81/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 4
+    }
+  },
+  {
+    "id": "m81-arms",
+    "name": "M81 star-forming arms",
+    "galaxyId": "bodes",
+    "kind": "galaxy",
+    "blurb": "M81 contains areas of new star formation along its spiral arms.",
+    "appearance": "arms",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/detailed-images-of-spiral-galaxy-m81/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 5
+    }
+  },
+  {
+    "id": "m82",
+    "name": "Cigar Galaxy (M82)",
+    "galaxyId": "cigar",
+    "kind": "galaxy",
+    "blurb": "A galaxy seen nearly edge-on, with intense star formation near its centre.",
+    "appearance": "edge",
+    "sourceUrl": "https://science.nasa.gov/missions/webb/nasas-webb-pinpoints-millions-of-stars-within-cigar-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 6
+    }
+  },
+  {
+    "id": "m82-core",
+    "name": "M82 starburst core",
+    "galaxyId": "cigar",
+    "kind": "cluster",
+    "blurb": "Dense central star formation supplies energy to the galaxy-wide wind.",
+    "appearance": "starburst",
+    "sourceUrl": "https://science.nasa.gov/missions/xrism/nasa-jaxas-xrism-telescope-clocks-hot-wind-of-galaxy-m82/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 7
+    }
+  },
+  {
+    "id": "m82-wind",
+    "name": "M82 galactic wind",
+    "galaxyId": "cigar",
+    "kind": "nebula",
+    "blurb": "Gas flows away from the starburst region in a large-scale galactic outflow.",
+    "appearance": "wind",
+    "sourceUrl": "https://science.nasa.gov/missions/xrism/nasa-jaxas-xrism-telescope-clocks-hot-wind-of-galaxy-m82/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 8,
+      "slot": 8
+    }
+  },
+  {
+    "id": "m104",
+    "name": "Sombrero Galaxy (M104)",
+    "galaxyId": "sombrero",
+    "kind": "galaxy",
+    "blurb": "A nearly edge-on galaxy with a bright bulge and a dark encircling dust lane.",
+    "appearance": "sombrero",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 0
+    }
+  },
+  {
+    "id": "m104-dust",
+    "name": "M104 dust ring",
+    "galaxyId": "sombrero",
+    "kind": "nebula",
+    "blurb": "The dust-rich disc is seen in silhouette against the Sombrero Galaxy bulge.",
+    "appearance": "dust",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/sombrero-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 1
+    }
+  },
+  {
+    "id": "m104-bulge",
+    "name": "M104 central bulge",
+    "galaxyId": "sombrero",
+    "kind": "cluster",
+    "blurb": "A broad, luminous central population of stars gives M104 its distinctive profile.",
+    "appearance": "core",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/sombrero-galaxy/",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 2
+    }
+  },
+  {
+    "id": "ngc-5128",
+    "name": "Centaurus A (NGC 5128)",
+    "galaxyId": "centaurus-a",
+    "kind": "galaxy",
+    "blurb": "An active galaxy with a prominent band of dust across its stellar body.",
+    "appearance": "elliptical",
+    "sourceUrl": "https://www.chandra.cfa.harvard.edu/photo/2023/cena/index.html",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 3
+    }
+  },
+  {
+    "id": "cena-dust",
+    "name": "Centaurus A dust lane",
+    "galaxyId": "centaurus-a",
+    "kind": "nebula",
+    "blurb": "A dark, structured band of dust crosses the bright body of Centaurus A.",
+    "appearance": "dust",
+    "sourceUrl": "https://www.chandra.cfa.harvard.edu/photo/2023/cena/index.html",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 4
+    }
+  },
+  {
+    "id": "cena-jet",
+    "name": "Centaurus A jet",
+    "galaxyId": "centaurus-a",
+    "kind": "nebula",
+    "blurb": "A jet powered by the active galactic nucleus extends away from the centre.",
+    "appearance": "jet",
+    "sourceUrl": "https://www.chandra.cfa.harvard.edu/photo/2023/cena/index.html",
+    "colorBasis": "artist-concept",
+    "colorNote": "Original ImageGen pixel illustration. Warm starlight, blue young stars and pink emitting gas are approximate optical cues; geometry and motion are stylised. The jet is an illustrative high-energy feature, not a naked-eye view.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 5
+    }
+  },
+  {
+    "id": "proxima-b",
+    "name": "Proxima Centauri b",
+    "galaxyId": "milky-way",
+    "kind": "rocky",
+    "blurb": "A confirmed exoplanet orbiting Proxima Centauri in the Milky Way. Its surface and atmosphere have not been imaged.",
+    "appearance": "planet",
+    "sourceUrl": "https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/",
+    "colorBasis": "artist-concept",
+    "colorNote": "Artist concept: appearance, surface and atmosphere have not been directly imaged. The M51 interpretation is unconfirmed; this picture is not evidence of a detected surface or composition.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 6
+    }
+  },
+  {
+    "id": "m51-uls-1b",
+    "name": "M51-ULS-1b (unconfirmed candidate)",
+    "galaxyId": "whirlpool",
+    "kind": "planet-candidate",
+    "blurb": "An X-ray transit in the Whirlpool Galaxy may indicate a planet. The planetary interpretation remains unconfirmed; the artwork is an artist concept.",
+    "appearance": "candidate",
+    "sourceUrl": "https://science.nasa.gov/universe/exoplanets/exoplanet-discoveries/first-evidence-of-a-planet-identified-beyond-our-galaxy/",
+    "colorBasis": "artist-concept",
+    "colorNote": "Artist concept: appearance, surface and atmosphere have not been directly imaged. The M51 interpretation is unconfirmed; this picture is not evidence of a detected surface or composition.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 7
+    }
+  },
+  {
+    "id": "m104-clusters",
+    "name": "M104 globular-cluster halo",
+    "galaxyId": "sombrero",
+    "kind": "cluster",
+    "blurb": "Old globular star clusters populate the extended halo of the Sombrero Galaxy.",
+    "appearance": "halo",
+    "sourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/07/hubble-litho-m104-sombrero-galaxy.pdf",
+    "colorBasis": "optical-interpretation",
+    "colorNote": "Original ImageGen pixel illustration using approximate optical starlight and gas-emission colors. Geometry, scale and motion are stylised; this is not a photograph.",
+    "sprite": {
+      "sheet": 9,
+      "slot": 8
+    }
   }
 ]

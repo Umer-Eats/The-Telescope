@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Grade, Paper, Pick, TaskResult } from "@/game/types";
-import { GALAXIES } from "@/game/galaxies";
+import { missionGalaxy } from "@/game/galaxies";
 import { buildTasks } from "@/game/tasks";
 import { boxReady, keywordScore, scoreBox, STAGE_BASE } from "@/game/score";
 import { RUBRICS } from "@/lib/rubric";
@@ -41,9 +41,10 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   const [localSave, setLocalSave] = useState<"saved" | "unavailable">("saved");
   const restoredTask = useRef<string | null>(null);
   const jumpTimer = useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+  const missionActive = useRef(true);
 
   const mode = stage === 0 ? "drag" : stage === 1 ? "highlight" : "plain";
-  const galaxy = GALAXIES[stage];
+  const galaxy = missionGalaxy(paper.id);
   const taskDef = tasks[task];
   const locked = phase !== "work";
 
@@ -87,7 +88,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
     setLocalSave(ok ? "saved" : "unavailable");
   }, [draftReady, date, paper.id, stage, task, phase, activeDoc, activeBox, picks, writes, results, current]);
 
-  useEffect(() => () => {if(jumpTimer.current)clearTimeout(jumpTimer.current);space.setMode("idle");}, [space]);
+  useEffect(() => {missionActive.current=true;return()=>{missionActive.current=false;if(jumpTimer.current)clearTimeout(jumpTimer.current);space.setMode("idle");};}, [space]);
 
   const pickedIds = useMemo(() => new Set(Object.values(picks).flat().map((p) => p.sid)), [picks]);
 
@@ -222,6 +223,8 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
       };
     }
 
+    if(!missionActive.current)return;
+    space.boostReward({earned:result.stardust,possible:STAGE_BASE[stage],task:title,ungraded:Object.values(result.grades??{}).some(g=>Boolean(g.error))});
     setCurrent(result);
     setResults((r) => [...r, result]);
     setPhase("result");
@@ -432,7 +435,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
       {phase === "jumping" && (
         <div className="jump-announcement" role="status">
           <div>ENGAGING HYPERDRIVE</div>
-          <small>Destination: {GALAXIES[stage + 1].name}</small>
+          <small>{galaxy.name} · Stage {stage + 2} of 3</small>
         </div>
       )}
     </div>

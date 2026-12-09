@@ -7,7 +7,7 @@ export const SPRITE_SIZE = 96;
 const sheets = new Map<number, Promise<HTMLImageElement | null>>();
 const loaded = new Map<number, HTMLImageElement>();
 const cache = new Map<string, { canvas: HTMLCanvasElement; formation: Formation; frame: number }>();
-const KIND = { gas: 0, rocky: 1, ringed: 2, nebula: 3, cluster: 4, supernova: 5, comet: 6 };
+const KIND = { gas: 0, rocky: 1, ringed: 2, nebula: 3, cluster: 4, supernova: 5, comet: 6, galaxy: 7, "planet-candidate": 0 };
 
 export function prepareSprites(formation: Formation): Promise<HTMLImageElement | null> {
   const sheet = formation.sprite.sheet;

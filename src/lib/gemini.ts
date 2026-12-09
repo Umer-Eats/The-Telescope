@@ -38,9 +38,13 @@ Respond with JSON only, matching exactly:
   try {
     const ai = new GoogleGenAI({ apiKey });
     const resp = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       contents: user,
-      config: { systemInstruction: system, temperature: 0, responseMimeType: "application/json" },
+      config: {
+        systemInstruction: system,
+        responseMimeType: "application/json",
+        maxOutputTokens: 2048,
+      },
     });
     const parsed = JSON.parse(resp.text ?? "{}");
     const mark = Math.max(0, Math.min(rubric.max, Math.round(Number(parsed.mark) || 0)));
