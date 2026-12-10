@@ -232,9 +232,9 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
   }
 
   async function save(r: TaskResult) {
-    const token = await getToken();
-    if (!token) return setSaved("guest");
     try {
+      const token = await getToken();
+      if (!token) return setSaved("guest");
       const res = await fetch("/api/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
@@ -372,7 +372,7 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
                   <div className="save-note">
                     {saved === "saved" && <><PixelIcon name="check"/> Saved to your Old Launches</>}
                     {saved === "guest" && "Progress saved on this device. Log in to sync results and join the rankings."}
-                    {saved === "error" && "Could not save this result."}
+                    {saved === "error" && <>Could not save this result. <button className="btn" onClick={() => current && void save(current)}>Retry save</button></>}
                   </div>
                 </>
               ) : phase === "done" ? (

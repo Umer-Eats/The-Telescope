@@ -10,23 +10,27 @@ export default function OldLaunches() {
   const { user, getToken, loading, login } = useAuth();
   const [launches, setLaunches] = useState<Launch[] | null>(null);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (!user) return;
+    if (!user) { setLaunches(null); setError(""); return; }
+    setLaunches(null);
+    setError("");
     let active = true;
     (async () => {
-      const token = await getToken();
       try {
+        const token = await getToken();
         const r = await fetch("/api/attempts", { headers: { Authorization: `Bearer ${token}` } });
         const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Request failed.");
         if (active) { setLaunches(j.launches ?? []); setError(j.error ?? ""); }
       } catch { if (active) { setLaunches([]); setError("Could not load your launches. Try again shortly."); } }
     })();
     return () => { active = false; };
-  }, [user, getToken]);
+  }, [user?.uid, getToken, retry]);
   return (
     <section className="page game-page">
       <GamePageHeader code="03 / FLIGHT ARCHIVE" title="Old Launches" description="Your past expeditions, collected Stardust, and the answers that got you there." icon="archive" />
-      {error && <p className="notice" role="alert">{error}</p>}
+      {error && <div className="notice" role="alert">{error} <button className="btn" onClick={() => setRetry(value => value + 1)}>Try again</button></div>}
       <div className="game-window">
         <WindowBar label="PERSONAL FLIGHT RECORD" detail={user ? `${launches?.length ?? "—"} LAUNCHES` : "EXPLORER LOGIN"} />
         {!user ? (

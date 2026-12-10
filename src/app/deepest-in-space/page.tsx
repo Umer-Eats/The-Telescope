@@ -9,22 +9,26 @@ export default function DeepestInSpace() {
   const { getToken, user } = useAuth();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
   useEffect(() => {
+    setRows(null);
+    setError("");
     let active = true;
     (async () => {
-      const token = await getToken();
       try {
+        const token = await getToken();
         const r = await fetch("/api/leaderboard", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
         const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Request failed.");
         if (active) { setRows(j.rows ?? []); setError(j.error ?? ""); }
       } catch { if (active) { setRows([]); setError("Could not reach the rankings. Try again shortly."); } }
     })();
     return () => { active = false; };
-  }, [getToken, user]);
+  }, [getToken, user?.uid, retry]);
   return (
     <section className="page game-page">
       <GamePageHeader code="02 / EXPLORER RANKINGS" title="Deepest in Space" description="Every mission takes you further. Collect Stardust and climb the all-time rankings." icon="trophy" />
-      {error && <p className="notice" role="alert">{error}</p>}
+      {error && <div className="notice" role="alert">{error} <button className="btn" onClick={() => setRetry(value => value + 1)}>Try again</button></div>}
       <div className="game-window leaderboard-window">
         <WindowBar label="ALL-TIME STARDUST" detail={rows === null ? "SCANNING" : `${rows.length} EXPLORERS`} />
         {rows === null ? <GameEmptyState icon="signal" title="Scanning the cosmos" loading>Picking up explorer signals…</GameEmptyState> : rows.length === 0 ? (

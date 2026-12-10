@@ -15,7 +15,8 @@ export async function GET(req: Request) {
         you: me?.uid === String(x.uid),
       })),
     });
-  } catch (e) {
-    return Response.json({ rows: [], error: "Rankings are unavailable (database not reachable)." }, { status: 200 });
+  } catch (error) {
+    console.error("[leaderboard GET] Database read failed", error);
+    return Response.json({ error: "Rankings are temporarily unavailable. Please try again." }, { status: 503 });
   }
 }

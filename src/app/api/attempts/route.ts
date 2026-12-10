@@ -47,8 +47,9 @@ export async function GET(req: Request) {
         tasks: Number(x.tasks),
       })),
     });
-  } catch {
-    return Response.json({ launches: [], attempts: [], error: "Database not reachable." });
+  } catch (error) {
+    console.error("[attempts GET] Database read failed", error);
+    return Response.json({ error: "Flight records are temporarily unavailable. Please try again." }, { status: 503 });
   }
 }
 
@@ -100,7 +101,8 @@ export async function POST(req: Request) {
       "write"
     );
     return Response.json({ ok: true, stardust });
-  } catch {
-    return Response.json({ error: "Could not save." }, { status: 500 });
+  } catch (error) {
+    console.error("[attempts POST] Database save failed", error);
+    return Response.json({ error: "Could not save. Please try again." }, { status: 503 });
   }
 }
