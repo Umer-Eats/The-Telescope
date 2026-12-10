@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 import "./expedition.css";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main className="main">{children}</main>
           </SpaceProvider>
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
