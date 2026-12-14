@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { verifyRequest } from "@/lib/auth";
+import { authenticate } from "@/lib/auth";
 import { getPaper, todayUTC } from "@/content";
 import { STAGE_BASE } from "@/game/score";
 
@@ -10,8 +10,9 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** GET /api/attempts            -> the user's launches (grouped by day)
  *  GET /api/attempts?date=YYYY-MM-DD -> every saved task of that launch, with answers and feedback */
 export async function GET(req: Request) {
-  const me = await verifyRequest(req);
-  if (!me) return Response.json({ error: "Please log in." }, { status: 401 });
+  const auth = await authenticate(req);
+  if (!auth.ok) return Response.json({ error: auth.error }, { status: auth.status });
+  const me = auth.user;
   try {
     const c = await db();
     const params = new URL(req.url).searchParams;
@@ -55,8 +56,9 @@ export async function GET(req: Request) {
 
 /** Saves (or replaces) one task result and refreshes the user's Stardust total. */
 export async function POST(req: Request) {
-  const me = await verifyRequest(req);
-  if (!me) return Response.json({ error: "Please log in." }, { status: 401 });
+  const auth = await authenticate(req);
+  if (!auth.ok) return Response.json({ error: auth.error }, { status: auth.status });
+  const me = auth.user;
 
   let b: Record<string, unknown>;
   try {

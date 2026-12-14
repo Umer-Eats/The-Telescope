@@ -14,7 +14,7 @@ type Row = { paper_id: string; stage: number; task: number; score: number; stard
 export default function LaunchDetail() {
   const { date } = useParams<{ date: string }>();
   const paperId = useSearchParams().get("paper");
-  const { user, getToken, loading, login } = useAuth();
+  const { user, authFetch, loading, login } = useAuth();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
@@ -24,14 +24,13 @@ export default function LaunchDetail() {
     setError("");
     let active = true;
     (async () => {
-      const token = await getToken();
-      const r = await fetch(`/api/attempts?date=${encodeURIComponent(date)}${paperId ? `&paper=${encodeURIComponent(paperId)}` : ""}`, { headers: { Authorization: `Bearer ${token}` } });
-      const j = await r.json();
+      const r = await authFetch(`/api/attempts?date=${encodeURIComponent(date)}${paperId ? `&paper=${encodeURIComponent(paperId)}` : ""}`);
+      const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Request failed.");
       if (active) { setRows(j.attempts ?? []); setError(j.error ?? ""); }
-    })().catch(() => { if (active) { setRows([]); setError("Could not retrieve this flight record."); } });
+    })().catch((e: unknown) => { if (active) { setRows([]); setError(e instanceof Error && e.message ? e.message : "Could not retrieve this flight record."); } });
     return () => { active = false; };
-  }, [user?.uid, getToken, date, paperId, retry]);
+  }, [user?.uid, authFetch, date, paperId, retry]);
   const paper = rows?.[0] ? getPaper(rows[0].paper_id) : undefined;
   return (
     <section className="page game-page">

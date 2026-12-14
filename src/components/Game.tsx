@@ -21,7 +21,7 @@ const words = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
 
 export function Game({ paper, date, onExit }: { paper: Paper; date: string; onExit: () => void }) {
   const space = useSpace();
-  const { getToken } = useAuth();
+  const { getToken, authFetch } = useAuth();
   const tasks = useMemo(() => buildTasks(paper), [paper]);
 
   const [stage, setStage] = useState(0);
@@ -233,11 +233,10 @@ export function Game({ paper, date, onExit }: { paper: Paper; date: string; onEx
 
   async function save(r: TaskResult) {
     try {
-      const token = await getToken();
-      if (!token) return setSaved("guest");
-      const res = await fetch("/api/attempts", {
+      if (!(await getToken())) return setSaved("guest");
+      const res = await authFetch("/api/attempts", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           launchDate: date,
           paperId: paper.id,

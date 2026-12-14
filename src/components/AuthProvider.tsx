@@ -10,7 +10,9 @@ type AuthState = {
   loading: boolean;
   login: () => Promise<void>;
   logout: () => Promise<void>;
-  getToken: () => Promise<string | null>;
+  getToken: (forceRefresh?: boolean) => Promise<string | null>;
+  /** fetch with the ID token attached; retries once with a refreshed token on 401. */
+  authFetch: (input: string, init?: RequestInit) => Promise<Response>;
 };
 
 const Ctx = createContext<AuthState>({
@@ -20,6 +22,7 @@ const Ctx = createContext<AuthState>({
   login: async () => {},
   logout: async () => {},
   getToken: async () => null,
+  authFetch: (input, init) => fetch(input, init),
 });
 export const useAuth = () => useContext(Ctx);
 
@@ -37,7 +40,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const getToken = useCallback(async () => (ref.current ? ref.current.getIdToken() : null), []);
+  const getToken = useCallback(async (forceRefresh = false) => (ref.current ? ref.current.getIdToken(forceRefresh) : null), []);
+
+  const authFetch = useCallback(async (input: string, init: RequestInit = {}) => {
+    const send = async (force: boolean) => {
+      const token = await getToken(force);
+      const headers = new Headers(init.headers);
+      if (token) headers.set("Authorization", `Bearer ${token}`);
+      return fetch(input, { ...init, headers });
+    };
+    const res = await send(false);
+    return res.status === 401 && ref.current ? send(true) : res;
+  }, [getToken]);
 
   const value: AuthState = {
     user: fbUser ? { uid: fbUser.uid, name: fbUser.displayName || "Cadet" } : null,
@@ -58,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (firebaseConfigured) await fb.logout();
     },
     getToken,
+    authFetch,
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

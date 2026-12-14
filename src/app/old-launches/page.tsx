@@ -7,7 +7,7 @@ import { GamePageHeader, GameEmptyState, WindowBar, PixelIcon } from "@/componen
 
 type Launch = { launch_date: string; paper_id: string; stardust: number; tasks: number };
 export default function OldLaunches() {
-  const { user, getToken, loading, login } = useAuth();
+  const { user, authFetch, loading, login } = useAuth();
   const [launches, setLaunches] = useState<Launch[] | null>(null);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
@@ -18,15 +18,14 @@ export default function OldLaunches() {
     let active = true;
     (async () => {
       try {
-        const token = await getToken();
-        const r = await fetch("/api/attempts", { headers: { Authorization: `Bearer ${token}` } });
-        const j = await r.json();
+        const r = await authFetch("/api/attempts");
+        const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || "Request failed.");
         if (active) { setLaunches(j.launches ?? []); setError(j.error ?? ""); }
-      } catch { if (active) { setLaunches([]); setError("Could not load your launches. Try again shortly."); } }
+      } catch (e) { if (active) { setLaunches([]); setError(e instanceof Error && e.message ? e.message : "Could not load your launches. Try again shortly."); } }
     })();
     return () => { active = false; };
-  }, [user?.uid, getToken, retry]);
+  }, [user?.uid, authFetch, retry]);
   return (
     <section className="page game-page">
       <GamePageHeader code="03 / FLIGHT ARCHIVE" title="Old Launches" description="Your past expeditions, collected Stardust, and the answers that got you there." icon="archive" />
